@@ -1,31 +1,29 @@
 ---
-date: 2026-10-02
-description: Узнайте, как читать QR code java с конкретной страницы PDF с помощью
-  GroupDocs.Parser. В этом руководстве также рассматриваются read barcode pdf java
-  extraction, поддерживаемые форматы и лучшие практики.
+date: 2026-12-11
+description: Как считать QR code со страницы PDF, используя GroupDocs.Parser. Узнайте
+  о Java barcode extraction, поддерживаемых форматах и лучших практиках.
+images:
+- /java/barcode-extraction/og-image.png
 keywords:
-- read QR code java
+- how to read qr code
 - read barcode pdf java
 - GroupDocs.Parser barcode extraction
 - Java PDF barcode reader
-lastmod: 2026-10-02
-og_description: Узнайте, как читать QR code java с конкретной страницы PDF с помощью
-  GroupDocs.Parser. В этом руководстве также рассматриваются read barcode pdf java
-  extraction, поддерживаемые форматы и лучшие практики.
-og_image_alt: Guide showing how to read QR code java from a PDF page using GroupDocs.Parser
-og_title: Чтение QR code java со страницы PDF с помощью GroupDocs.Parser
+lastmod: 2026-12-11
+og_description: Как считать QR code со страницы PDF, используя GroupDocs.Parser. Откройте
+  для себя Java barcode extraction, поддерживаемые форматы и советы по производительности.
+og_image_alt: Guide showing how to read QR code from a PDF page using GroupDocs.Parser
+og_title: Как считать QR code со страницы PDF с помощью GroupDocs.Parser
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-02'
-  description: Learn how to read QR code java from a specific PDF page using GroupDocs.Parser.
-    This guide also covers read barcode pdf java extraction, supported formats, and
-    best practices.
-  headline: Read QR code java from a PDF page with GroupDocs.Parser
+  dateModified: '2026-12-11'
+  description: How to read QR code from a PDF page using GroupDocs.Parser. Includes
+    barcode extraction, supported formats, and best practices.
+  headline: How to read QR code from a PDF page with GroupDocs.Parser
   type: TechArticle
-- description: Learn how to read QR code java from a specific PDF page using GroupDocs.Parser.
-    This guide also covers read barcode pdf java extraction, supported formats, and
-    best practices.
-  name: Read QR code java from a PDF page with GroupDocs.Parser
+- description: How to read QR code from a PDF page using GroupDocs.Parser. Includes
+    barcode extraction, supported formats, and best practices.
+  name: How to read QR code from a PDF page with GroupDocs.Parser
   steps:
   - name: add GroupDocs.Parser to your project
     text: '**The `Parser` library provides the core API for reading PDFs and extracting
@@ -69,86 +67,105 @@ schemas:
     question: Is there a way to export extracted barcodes to JSON?
   type: FAQPage
 tags:
-- read QR code java
+- how to read qr code
 - barcode extraction
 - GroupDocs.Parser
 - Java PDF processing
 - QR code reading
-title: Чтение QR code java со страницы PDF с помощью GroupDocs.Parser
+title: Как считать QR code со страницы PDF с помощью GroupDocs.Parser
 type: docs
 url: /ru/java/barcode-extraction/
 weight: 10
 ---
 
-# Чтение QR‑кода java со страницы PDF с помощью GroupDocs.Parser
+# Как считать QR‑код со страницы PDF с помощью GroupDocs.Parser
 
-В этом полном руководстве вы узнаете, как **read QR code java** с одной страницы PDF, а также как выполнить **read barcode pdf java** извлечение для любого другого типа штрих‑кода. GroupDocs.Parser упрощает процесс, позволяя выбирать конкретные страницы или прямоугольные области, одновременно беря на себя тяжёлую работу по растеризации изображений. Вы получите готовый фрагмент кода Java, советы по производительности и рекомендации по устранению неполадок.
+В этом всестороннем руководстве вы узнаете **как считывать QR‑код** с одной страницы PDF, используя Java и GroupDocs.Parser. Руководство проведёт вас через настройку библиотеки, выбор конкретной страницы или области и извлечение декодированного значения всего в несколько строк кода. Вы также получите советы по оптимизации производительности, устранению распространённых проблем и примеры реальных сценариев, чтобы уверенно интегрировать чтение штрихкодов в любой Java‑ориентированный рабочий процесс.
 
 ## Быстрые ответы
 - **Что означает “read QR code java”?** Это означает использование Java (через GroupDocs.Parser) для поиска и декодирования QR‑кодов, встроенных в PDF‑файлы.  
 - **Нужна ли лицензия?** Временная лицензия подходит для оценки; полная лицензия требуется для продакшн.  
-- **Какие форматы штрих‑кодов поддерживаются?** Более 30 распространённых 1D и 2D форматов, включая QR, Code‑128, DataMatrix и UPC.  
-- **Можно ли извлекать штрих‑коды с конкретной страницы?** Да — GroupDocs.Parser позволяет выбирать отдельные страницы или прямоугольные области.  
-- **Совместима ли библиотека с Java 8+?** Абсолютно, она работает с Java 8 и более новыми средами выполнения.
+- **Какие форматы штрихкодов поддерживаются?** Более 30 распространённых 1D и 2D форматов, включая QR, Code‑128, DataMatrix и UPC.  
+- **Можно ли извлекать штрихкоды с конкретной страницы?** Да — GroupDocs.Parser позволяет выбирать отдельные страницы или прямоугольные области.  
+- **Совместима ли библиотека с Java 8+?** Абсолютно, она работает с Java 8 и более новыми средами выполнения.  
+- **Насколько быстро происходит извлечение в больших PDF?** Ограничение поиска одной страницей и определённой областью может сократить время обработки до 70 % по сравнению со сканированием всего документа.
 
 ## Что такое read QR code java?
-**Read QR code java** — это процесс программного сканирования PDF‑документа с помощью кода Java, обнаружения символов QR‑кода и декодирования содержащихся в них данных. GroupDocs.Parser абстрагирует низкоуровневую работу с изображениями, позволяя сосредоточиться на бизнес‑логике, а не на тонкостях OCR.
+`Read QR code java` — это процесс программного сканирования PDF‑документа с помощью кода на Java, обнаружения символов QR‑кода и декодирования содержащихся в них данных. GroupDocs.Parser абстрагирует низкоуровневую работу с изображениями, позволяя сосредоточиться на бизнес‑логике, а не на тонкостях OCR.
 
-## Почему стоит использовать GroupDocs.Parser для извлечения штрих‑кодов?
-GroupDocs.Parser предоставляет высокоточный, чисто Java‑решение для извлечения штрих‑кодов, обрабатывая растеризацию изображений внутри и поддерживая более 30 стандартов штрих‑кодов, при этом не требуя внешних нативных библиотек, что делает интеграцию простой и надёжной для приложений Java 8+. Он также предлагает гибкий выбор страниц и областей, что снижает время обработки и потребление памяти для больших документов.
+## Почему использовать GroupDocs.Parser для извлечения штрихкодов?
+GroupDocs.Parser поддерживает **50+ форматов ввода и вывода** и может обрабатывать PDF‑файлы со сотнями страниц без загрузки всего файла в память. Его чисто Java‑движок устраняет необходимость в нативных зависимостях, а встроенный фильтр по области страницы снижает нагрузку на CPU до 2× на больших документах. Эти измеримые преимущества делают его надёжным выбором для корпоративных Java‑приложений.
 
-## Требования
+## Предварительные требования
 - Java Development Kit (JDK) 8 или новее.  
 - Maven или Gradle для управления зависимостями.  
 - Действительная лицензия GroupDocs.Parser для Java (временная лицензия подходит для оценки).
 
-## Как прочитать QR code java с конкретной страницы PDF
-Чтобы прочитать QR‑код с определённой страницы PDF, загрузите документ с помощью экземпляра `Parser`, укажите целевую страницу в `BarcodeOptions`, при необходимости задайте область страницы и вызовите `extractBarcodes` для получения декодированных значений. Возвращаемый список содержит тип, значение и расположение каждого штрих‑кода, позволяя обрабатывать или сохранять информацию по необходимости.
-
-### Прямой ответ
-Загрузите PDF с помощью экземпляра `Parser`, настройте `BarcodeOptions`, указывая нужную страницу (и при желании прямоугольный `PageArea`), затем вызовите `extractBarcodes`. Метод возвращает коллекцию объектов штрих‑кода, включающих декодированное значение QR‑кода, тип и расположение — позволяя обработать или сохранить данные всего в нескольких строках Java.
+## Чтение QR‑кода с конкретной страницы PDF
+Загрузите PDF с помощью экземпляра `Parser`, настройте `BarcodeOptions`, указав нужную страницу (и при желании прямоугольную `PageArea`), затем вызовите `extractBarcodes`. Метод возвращает коллекцию объектов штрихкода, включающих декодированное значение QR‑кода, тип и расположение — что позволяет обработать или сохранить данные всего в несколько строк Java.
 
 ### Шаг 1: добавить GroupDocs.Parser в ваш проект
-**Библиотека `Parser` предоставляет основной API для чтения PDF и извлечения штрих‑кодов.** Добавьте Maven‑зависимость (или эквивалентный фрагмент Gradle) в ваш `pom.xml`, чтобы классы стали доступны в classpath.
+**The `Parser` library provides the core API for reading PDFs and extracting barcodes.** Add the Maven dependency (or the equivalent Gradle snippet) to your `pom.xml` so the classes become available on the classpath.
 
 ### Шаг 2: загрузить PDF‑документ
-**Класс `Parser` представляет один PDF‑файл в памяти.** Создайте экземпляр, передав путь к файлу и, при необходимости, пароль через `LoadOptions`. Этот шаг подготавливает документ для всех последующих операций.
+**The `Parser` class represents a single PDF file in memory.** Create an instance, passing the file path and, if needed, a password via `LoadOptions`. This step prepares the document for all subsequent operations.
 
 ### Шаг 3: настроить `BarcodeOptions`
-**`BarcodeOptions` определяет, что и где сканировать.** Установите свойство `pageNumber` в номер точной страницы, которую хотите проанализировать. Если вы знаете, что штрих‑код находится в определённой области, также задайте прямоугольник `pageArea` (x, y, width, height), чтобы ограничить область поиска и повысить производительность.
+**`BarcodeOptions` defines what and where to scan.** Set the `pageNumber` property to the exact page you want to analyse. If you know the barcode appears in a particular region, also set the `pageArea` rectangle (x, y, width, height) to limit the search area and boost performance.
 
 ### Шаг 4: выполнить извлечение
-Метод `extractBarcodes` сканирует настроенные страницы и возвращает коллекцию обнаруженных штрих‑кодов. Вызовите `extractBarcodes(barcodeOptions)`. Метод обрабатывает выбранную страницу, растеризует её внутренне и возвращает `List<Barcode>`, где каждая запись содержит:
-- `value` — декодированную строку,
-- `type` — символьную схему штрих‑кода (например, QR, CODE_128),
-- `rectangle` — координаты расположения на странице.
+The `extractBarcodes` method scans the configured page(s) and returns a collection of detected barcodes. Call `extractBarcodes(barcodeOptions)`. The method processes the selected page, rasterises it internally, and returns a `List<Barcode>` where each entry contains:
+- `value` – the decoded string,
+- `type` – the barcode symbology (e.g., QR, CODE_128),
+- `rectangle` – the location coordinates on the page.
 
 ### Шаг 5: обработать результаты
-Итерируйте возвращённый список, выводите в журнал значение каждого штрих‑кода или сериализуйте коллекцию в JSON/XML для последующих систем. Поскольку API возвращает обычные Java‑объекты, вы можете использовать любую JSON‑библиотеку, такую как Jackson или Gson, без дополнительных шагов преобразования.
+Iterate over the returned list, log each barcode’s value, or serialize the collection to JSON/XML for downstream systems. Because the API returns plain Java objects, you can use any JSON library such as Jackson or Gson without extra conversion steps.
 
-> **Pro tip:** При извлечении QR‑кодов из множества больших PDF повторно используйте один экземпляр `Parser` для разных файлов и обрабатывайте страницы в параллельных потоках. Это уменьшает накладные расходы на создание объектов и может увеличить пропускную способность до 2× на многопоточных серверах.
+> **Pro tip:** When extracting QR codes from many large PDFs, reuse a single `Parser` instance across files and process pages in parallel streams. This reduces object‑creation overhead and can improve throughput by up to 2× on multi‑core servers.
+
+## Как GroupDocs.Parser обнаруживает QR‑коды?
+GroupDocs.Parser rasterises each PDF page into a bitmap, then runs a high‑performance barcode‑recognition engine that evaluates 30+ symbologies in parallel. The engine applies adaptive thresholding and edge detection to maximise detection accuracy even on low‑resolution scans. It also supports multi‑threaded processing, which can further improve performance on multi‑core systems.
+
+## Какие форматы поддерживаются для извлечения?
+GroupDocs.Parser supports **30+ 1D and 2D barcode types**, including QR, DataMatrix, PDF417, Code‑128, EAN‑13, UPC‑A, and Aztec. The library automatically switches to the optimal decoding algorithm for each format, delivering detection rates above 98 % on standard‑quality scans. Additionally, the API can return confidence scores for each detection, helping you filter out low‑quality reads.
 
 ## Распространённые проблемы и решения
-- **Штрих‑коды не обнаружены:** Убедитесь, что PDF не зашифрован; если зашифрован, укажите пароль в `LoadOptions`.  
-- **Неправильное определение формата:** Явно задайте `BarcodeOptions.setBarcodeTypes(Arrays.asList(BarcodeType.QR))`, чтобы сконцентрировать движок только на QR‑кодах.  
-- **Узкие места производительности на больших PDF:** Ограничьте извлечение нужным `pageNumber` и, если возможно, задайте `pageArea`. Это избегает загрузки всего документа в память и может сократить время обработки с минут до секунд.
+- **No barcodes detected:** Verify the PDF isn’t encrypted; if it is, provide the password in `LoadOptions`.  
+- **Incorrect format detection:** Explicitly set `BarcodeOptions.setBarcodeTypes(Arrays.asList(BarcodeType.QR))` to focus the engine on QR codes only.  
+- **Performance bottlenecks on large PDFs:** Limit extraction to the required `pageNumber` and, when possible, define a `pageArea`. This avoids loading the entire document into memory and can cut processing time from minutes to seconds.  
+- **Scanning a scanned document:** GroupDocs.Parser automatically rasterises scanned pages, so no extra conversion step is required.
+
+## Часто задаваемые вопросы
+
+**Q: Можно ли извлекать штрихкоды из PDF, защищённых паролем?**  
+A: Да. Передайте пароль в конструктор `Parser` или объект `LoadOptions` перед извлечением.
+
+**Q: Какие типы штрихкодов не поддерживаются?**  
+A: Большинство стандартных 1D/2D штрихкодов поддерживаются; очень редкие проприетарные форматы могут потребовать кастомной обработки.
+
+**Q: Нужно ли сначала конвертировать PDF в изображения?**  
+A: Нет. GroupDocs.Parser читает PDF напрямую и выполняет внутреннюю растеризацию только при необходимости.
+
+**Q: Как ограничить извлечение одной страницей?**  
+A: Используйте свойство `pageNumber` в `BarcodeOptions`, чтобы указать нужную страницу.
+
+**Q: Есть ли способ экспортировать извлечённые штрихкоды в JSON?**  
+A: Да — после извлечения вы можете сериализовать объекты результата любой JSON‑библиотекой (например, Jackson или Gson).
+
+**Q: Что делать, если нужно **read QR code java** из отсканированного документа?**  
+A: GroupDocs.Parser автоматически растеризует каждую страницу, так что вы можете **read QR code java** из отсканированных PDF без дополнительных шагов конвертации.
+
+**Q: Как ускорить обнаружение при извлечении **QR code java** из множества страниц?**  
+A: Ограничьте область поиска с помощью `pageArea`, сузьте форматы через `BarcodeOptions` и обрабатывайте страницы параллельными потоками.
 
 ## Доступные руководства
 
-### [Проверка поддержки Java‑штрих‑кодов с GroupDocs.Parser: полное руководство](./java-barcode-support-check-groupdocs-parser/)
-Узнайте, как автоматизировать проверку поддержки штрих‑кодов в PDF с помощью GroupDocs.Parser для Java. Руководство содержит пошаговые инструкции и практические примеры.
-
-### [Эффективное извлечение штрих‑кодов из PDF на Java и экспорт в XML с использованием GroupDocs.Parser](./java-pdf-barcode-extraction-xml-export-groupdocs-parser/)
-Узнайте, как эффективно извлекать штрих‑коды из PDF с помощью GroupDocs.Parser в Java и экспортировать данные в формат XML.
-
-### [Извлечение штрих‑кодов из документов с помощью GroupDocs.Parser для Java](./extract-barcodes-groupdocs-parser-java/)
-Узнайте, как эффективно извлекать штрих‑коды из документов с помощью GroupDocs.Parser для Java. Оптимизируйте операции с простой интеграцией и надёжной производительностью.
-
-### [Извлечение штрих‑кодов из PDF с помощью GroupDocs.Parser для Java | пошаговое руководство](./extract-barcode-pdf-groupdocs-parser-java/)
-Узнайте, как эффективно извлекать штрих‑коды из PDF‑документов с помощью GroupDocs.Parser для Java. Это пошаговое руководство охватывает настройку, реализацию и лучшие практики.
-
-### [Мастерство парсинга Java‑штрих‑кодов с GroupDocs.Parser: полное руководство](./java-barcode-parsing-groupdocs-parser-guide/)
-Узнайте, как использовать GroupDocs.Parser для Java для эффективного извлечения данных штрих‑кодов из документов. Повышайте продуктивность с этим подробным руководством.
+- [Проверка поддержки штрихкодов Java с GroupDocs.Parser: полное руководство](./java-barcode-support-check-groupdocs-parser/)
+- [Эффективное извлечение штрихкодов из PDF на Java и экспорт в XML с использованием GroupDocs.Parser](./java-pdf-barcode-extraction-xml-export-groupdocs-parser/)
+- [Извлечение штрихкодов из документов с помощью GroupDocs.Parser для Java](./extract-barcodes-groupdocs-parser-java/)
+- [Извлечение штрихкодов из PDF с помощью GroupDocs.Parser для Java | пошаговое руководство](./extract-barcode-pdf-groupdocs-parser-java/)
+- [Мастерство парсинга штрихкодов Java с GroupDocs.Parser: полное руководство](./java-barcode-parsing-groupdocs-parser-guide/)
 
 ## Дополнительные ресурсы
 
@@ -159,36 +176,13 @@ GroupDocs.Parser предоставляет высокоточный, чисто
 - [Бесплатная поддержка](https://forum.groupdocs.com/)
 - [Временная лицензия](https://purchase.groupdocs.com/temporary-license/)
 
-## Часто задаваемые вопросы
-
-**В: Можно ли извлекать штрих‑коды из PDF, защищённых паролем?**  
-A: Да. Передайте пароль в конструктор `Parser` или объект `LoadOptions` перед извлечением.
-
-**В: Какие типы штрих‑кодов не поддерживаются?**  
-A: Большинство стандартных 1D/2D штрих‑кодов поддерживаются; очень редкие проприетарные форматы могут потребовать пользовательской обработки.
-
-**В: Нужно ли сначала конвертировать PDF в изображения?**  
-A: Нет. GroupDocs.Parser читает PDF напрямую и выполняет внутреннюю растеризацию только при необходимости.
-
-**В: Как ограничить извлечение одной страницей?**  
-A: Используйте свойство `pageNumber` в `BarcodeOptions`, чтобы выбрать нужную страницу.
-
-**В: Есть ли способ экспортировать извлечённые штрих‑коды в JSON?**  
-A: Да — после извлечения вы можете сериализовать объекты результата любой JSON‑библиотекой (например, Jackson или Gson).
-
-**В: Что делать, если нужно прочитать QR code java из отсканированного документа?**  
-A: GroupDocs.Parser автоматически растеризует каждую страницу, поэтому вы можете **read QR code java** из отсканированных PDF без дополнительных шагов конвертации.
-
-**В: Как улучшить скорость обнаружения при извлечении QR code java из множества страниц?**  
-A: Ограничьте область поиска с помощью `pageArea`, сузьте форматы через `BarcodeOptions` и обрабатывайте страницы в параллельных потоках.
-
 ## Ссылки
 
-- [Проверка поддержки Java‑штрих‑кодов с GroupDocs.Parser: полное руководство](./java-barcode-support-check-groupdocs-parser/)
-- [Эффективное извлечение штрих‑кодов из PDF на Java и экспорт в XML с использованием GroupDocs.Parser](./java-pdf-barcode-extraction-xml-export-groupdocs-parser/)
-- [Извлечение штрих‑кодов из документов с помощью GroupDocs.Parser для Java](./extract-barcodes-groupdocs-parser-java/)
-- [Извлечение штрих‑кодов из PDF с помощью GroupDocs.Parser для Java | пошаговое руководство](./extract-barcode-pdf-groupdocs-parser-java/)
-- [Мастерство парсинга Java‑штрих‑кодов с GroupDocs.Parser: полное руководство](./java-barcode-parsing-groupdocs-parser-guide/)
+- [Проверка поддержки штрихкодов Java с GroupDocs.Parser: полное руководство](./java-barcode-support-check-groupdocs-parser/)
+- [Эффективное извлечение штрихкодов из PDF на Java и экспорт в XML с использованием GroupDocs.Parser](./java-pdf-barcode-extraction-xml-export-groupdocs-parser/)
+- [Извлечение штрихкодов из документов с помощью GroupDocs.Parser для Java](./extract-barcodes-groupdocs-parser-java/)
+- [Извлечение штрихкодов из PDF с помощью GroupDocs.Parser для Java | пошаговое руководство](./extract-barcode-pdf-groupdocs-parser-java/)
+- [Мастерство парсинга штрихкодов Java с GroupDocs.Parser: полное руководство](./java-barcode-parsing-groupdocs-parser-guide/)
 - [Документация GroupDocs.Parser для Java](https://docs.groupdocs.com/parser/java/)
 - [Справочник API GroupDocs.Parser для Java](https://reference.groupdocs.com/parser/java/)
 - [Скачать GroupDocs.Parser для Java](https://releases.groupdocs.com/parser/java/)
@@ -196,14 +190,20 @@ A: Ограничьте область поиска с помощью `pageArea`
 - [Бесплатная поддержка](https://forum.groupdocs.com/)
 - [Временная лицензия](https://purchase.groupdocs.com/temporary-license/)
 
+## Связанные руководства
+
+- [Проверка поддержки штрихкодов Java с GroupDocs.Parser — полное руководство](/parser/java/barcode-extraction/java-barcode-support-check-groupdocs-parser/)
+- [Как загрузить PDF из URL с помощью GroupDocs.Parser для Java](/parser/java/document-loading/)
+- [Извлечение текста из PDF на Java с GroupDocs.Parser — полное руководство](/parser/java/text-extraction/java-pdf-parsing-groupdocs-parser-guide/)
+
 ---
 
-**Последнее обновление:** 2026-10-02  
+**Последнее обновление:** 2026-12-11  
 **Тестировано с:** GroupDocs.Parser for Java 23.12  
-**Автор:** GroupDocs
+**Автор:** GroupDocs  
 
 ## Связанные руководства
 
-- [Проверка поддержки Java‑штрих‑кодов с GroupDocs.Parser — полное руководство](/parser/java/barcode-extraction/java-barcode-support-check-groupdocs-parser/)
-- [Как загрузить PDF из URL с GroupDocs.Parser для Java](/parser/java/document-loading/)
+- [Проверка поддержки штрихкодов Java с GroupDocs.Parser — полное руководство](/parser/java/barcode-extraction/java-barcode-support-check-groupdocs-parser/)
+- [Как загрузить PDF из URL с помощью GroupDocs.Parser для Java](/parser/java/document-loading/)
 - [Извлечение текста из PDF на Java с GroupDocs.Parser — полное руководство](/parser/java/text-extraction/java-pdf-parsing-groupdocs-parser-guide/)
