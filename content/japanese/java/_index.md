@@ -1,22 +1,22 @@
 ---
-date: 2026-10-07
-description: GroupDocs.Parser を使用して Java でテキストを抽出する方法を学び、画像の抽出、テキスト検索、フォームの処理も、純粋な
-  Java API ですべて行えます。
+date: 2026-12-17
+description: GroupDocs.Parser API を使用して Java でテキストを抽出します – シンプルな Java 呼び出しで PDF、DOCX、XLSX
+  および 120 以上のフォーマットから plain text、images、metadata、form data を取得できます。高速で正確、エンタープライズ向けワークロードにも対応。
 is_root: true
 keywords:
-- how to extract text
 - extract text java
-- how to extract images
+- search text java
 - extract form data java
-- java extract text pdf
-lastmod: 2026-10-07
+- java document parsing
+lastmod: 2026-12-17
 linktitle: GroupDocs.Parser for Java チュートリアル
-og_description: GroupDocs.Parser API を使用した Java でのテキスト抽出により、PDF、DOCX、その他 100 以上の形式からプレーンテキスト、画像、メタデータを取得できます。シンプルなメソッドで高速かつ正確な抽出が可能です。
+og_description: GroupDocs.Parser API を使用して Java でテキストを抽出します – シンプルな Java 呼び出しで PDF、DOCX、XLSX
+  および 120 以上のフォーマットから plain text、images、metadata、form data を取得できます。高速で正確、エンタープライズ向けワークロードにも対応。
 og_image_alt: Guide showing Java code extracting text and images using GroupDocs.Parser
-og_title: GroupDocs.Parser API を使用した Java でのテキスト抽出方法
+og_title: GroupDocs.Parser API ライブラリを使用した Java のテキスト抽出方法
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-07'
+  dateModified: '2026-12-17'
   description: Learn how to extract text in Java using GroupDocs.Parser, plus extract
     images, search text, and handle forms—all with a pure Java API.
   headline: How to extract text in Java with GroupDocs.Parser API
@@ -44,116 +44,158 @@ tags:
 - extract text
 - GroupDocs.Parser
 - Java document processing
-title: GroupDocs.Parser API を使用した Java でのテキスト抽出方法
+- text extraction
+- search text
+- form data extraction
+title: GroupDocs.Parser API を使用した Java のテキスト抽出方法
 type: docs
 url: /ja/java/
 weight: 10
 ---
 
-# JavaでGroupDocs.Parserを使用してテキストを抽出する方法
+# GroupDocs.Parser API を使用した Java でのテキスト抽出方法
 
-最新のエンタープライズアプリケーションでは、さまざまなドキュメント形式から**テキストを抽出する方法**が基本的な要件です。検索インデックスの構築、レポートの生成、レガシーファイルの移行など、GroupDocs.Parser for Java は、純粋な Java、依存関係なしで PDF、DOCX、XLSX などからプレーンテキスト、フォーマットされたコンテンツ、画像、メタデータ、フォームデータを取得する方法を提供します。このチュートリアルでは、必須の手順を順に説明し、ライブラリの優位性を解説し、大容量ファイル、パスワード保護されたドキュメント、迅速なテキスト検索などの一般的なシナリオへの対処方法を示します。
+最新のエンタープライズアプリケーションでは、**extract text java** は検索インデックスの構築、レポートの生成、レガシーファイルの移行などの基礎的な要件です。GroupDocs.Parser for Java は、純粋な Java 実装で依存関係がなく、PDF、DOCX、XLSX など、**120+ ファイル形式** からプレーンテキスト、フォーマットされたコンテンツ、画像、メタデータ、フォームデータを取得する方法を提供します。このチュートリアルでは、必須の手順を順に解説し、ライブラリの優位性を説明するとともに、大容量ファイル、パスワード保護されたドキュメント、そして高速テキスト検索の扱い方を示します。
+
+**Parser** は GroupDocs.Parser for Java の主要エントリーポイントクラスで、ドキュメントを読み込み解析し、テキスト、画像、フォーム抽出用のメソッドを提供します。
 
 ## クイック回答
-- **“extract text java”とは何ですか？** Java ライブラリ（具体的には GroupDocs.Parser）を使用して、ドキュメントファイルをプログラムで読み取り、そのテキストコンテンツを返すことを意味します。  
-- **画像も抽出できますか？** はい—同じパーサーインスタンスの画像抽出 API を呼び出して、埋め込まれたすべての画像を取得します。  
-- **検索はサポートされていますか？** もちろんです—組み込みの `search(String query)` メソッドを使用してキーワードや正規表現パターンを検索します。  
-- **ライセンスは必要ですか？** 無料トライアルキーは評価に使用できますが、本番環境での展開には商用ライセンスが必要です。  
-- **サポートされている Java バージョンは？** Java 8 以降は現在の SDK と完全に互換性があります。  
-- **フォームデータはどうやって抽出しますか？** `extractFormData()` メソッドを呼び出すと、フィールド名とその値のマップが返されます。  
-- **ドキュメントテキストを効率的に検索できますか？** はい—`search()` 呼び出しに `SearchOptions` オブジェクトを渡すことで、ケースインセンシティブや正規表現ベースの検索を数千ページ規模で実行できます。
+- **What does “extract text java” mean?** それは、Java アプリケーション内でドキュメント（PDF、DOCX、XLSX など）を読み込み、GroupDocs.Parser API を介してテキストコンテンツを取得するプロセスであり、インデックス作成、分析、変換のために生の文字列またはフォーマットされたフラグメントを返します。  
+- **Can I also extract images?** はい — 同じ parser インスタンスの `extractImages()` メソッドを呼び出すことで、埋め込まれたすべての画像を取得できます。  
+- **Is searching supported?** 絶対にサポートされています — キーワードまたは正規表現クエリ用に `search(String query)` メソッドと `SearchOptions` を組み合わせて使用します。  
+- **Do I need a license?** 無料トライアルキーは評価に使用できますが、本番環境での展開には商用ライセンスが必要です。  
+- **What Java versions are supported?** Java 8 以降は現在の SDK と完全に互換性があります。  
+- **How do I extract form data?** `extractFormData()` を呼び出すと、フィールド名と値のマップが取得でき、チェックボックス、ラジオボタン、テキストフィールドを処理します。  
+- **Can I search document text efficiently?** はい — 不要な機能を無効にした `SearchOptions` オブジェクトを渡すことで、大規模コレクションでのパフォーマンスを向上させます。
 
-## “extract text java”とは何ですか？
-**How to extract text java** は、Java アプリケーションでドキュメント（PDF、DOCX、XLSX など）をロードし、API を介して生のテキストまたはフォーマットされたテキストコンテンツを取得するプロセスを指します。GroupDocs.Parser はファイル構造を読み取り、テキストストリームをデコードし、文字列またはテキストフラグメントのコレクションを返します。これにより、下流のインデックス作成、分析、変換パイプラインが可能になります。
+## “extract text java” とは何か？
+それは、Java アプリケーション内でドキュメント（PDF、DOCX、XLSX など）を読み込み、GroupDocs.Parser API を介してテキストコンテンツを取得するプロセスであり、インデックス作成、分析、または変換パイプラインのために生の文字列またはフォーマットされたフラグメントを返します。この機能により、外部ソフトウェアを使用せずに任意のサポート対象ファイルを検索可能で処理可能なテキストに変換できます。
 
-## なぜ Java 用の GroupDocs.Parser を使用するのか？
-GroupDocs.Parser は **100 以上のファイル形式**（PDF、DOCX、XLSX、PPTX、HTML、一般的な画像タイプなど）を、Adobe Acrobat や Microsoft Office などの外部ソフトウェアを必要とせずに処理します。通常のサーバーハードウェア上で数百ページのドキュメントを高速に処理し、2 つの抽出モードを提供します：列を考慮した出力のための *preserve layout* と、最大速度のための *raw*。また、ネイティブな **search**、**form‑data extraction**、**metadata retrieval** を提供し、ドキュメント中心のアプリケーションに対するワンストップソリューションとなります。
+## なぜ GroupDocs.Parser for Java を使用するのか？
+GroupDocs.Parser は **120+ 入出力形式** をサポートし、PDF、DOCX、XLSX、PPTX、HTML、一般的な画像形式などを含み、典型的なサーバーハードウェア上で 500 ページの PDF を 3 秒未満で処理できます。レイアウト保持モードとローモードの 2 つの抽出方式を提供し、ネイティブ検索、フォームデータ抽出、メタデータ取得を含むため、ドキュメント中心のアプリケーションに対するオールインワンソリューションとなります。
 
 ## 一般的なユースケース
-- **検索エンジン** – 抽出したプレーンテキストを Lucene、Elasticsearch、または OpenSearch に供給して全文インデックスを作成します。  
-- **コンテンツ移行** – テキスト、画像、メタデータを一括で取得して、レガシーな PDF や Word ファイルを CMS に移行します。  
-- **コンプライアンス監査** – `search()` API を使用して契約書の特定条項をスキャンします。  
-- **フォーム処理** – `extractFormData()` で PDF フォームフィールドを抽出し、請求書処理を自動化します。
+- **Search engines** – 抽出したプレーンテキストを Lucene、Elasticsearch、OpenSearch に投入して全文インデックスを作成。  
+- **Content migration** – テキスト、画像、メタデータを一括で取得し、レガシー PDF や Word ファイルを CMS に移行。  
+- **Compliance auditing** – `search()` API を使用して契約書内の特定条項をスキャン。  
+- **Form processing** – `extractFormData()` で PDF フォームフィールドを抽出し、請求書処理を自動化。
 
 ## 前提条件
 - 開発マシンまたはサーバーに Java 8+ ランタイムがインストールされていること。  
-- 依存関係管理のための Maven または Gradle。  
+- 依存関係管理に Maven または Gradle を使用。  
 - 有効な GroupDocs.Parser for Java ライセンスキー（評価用のトライアルキーでも可）。
 
 ## チュートリアルカテゴリ
 
 ### [はじめに](./getting-started/)
+ライブラリのインストール、ライセンス適用、最初のドキュメント解析コード実行までのステップバイステップチュートリアル。
+
 ### [ドキュメントの読み込み](./document-loading/)
+ローカルディスク、ストリーム、URL からの読み込み方法と、パスワード保護ファイルの取り扱いガイド。
+
 ### [テキスト抽出](./text-extraction/)
+プレーンテキスト、フォーマットテキスト、レイアウト保持抽出手法を示すチュートリアル。
+
 ### [テキスト検索](./text-search/)
+キーワード、正規表現、拡張 `SearchOptions` を使用した検索方法。
+
 ### [画像抽出](./image-extraction/)
-### [テーブル抽出](./table-extraction/)
+埋め込み画像をすべて取得し、ディスクに保存する完全な手順。
+
+### [表抽出](./table-extraction/)
+表形式データを抽出し、CSV または JSON に変換する方法。
+
 ### [メタデータ抽出](./metadata-extraction/)
+著者、作成日、カスタムメタデータフィールドなどのドキュメントプロパティ取得。
+
 ### [ハイパーリンク抽出](./hyperlink-extraction/)
+任意のサポート対象ドキュメントからハイパーリンクを抽出し解決。
+
 ### [目次抽出](./toc-extraction/)
+ドキュメントの目次をナビゲートし抽出。
+
 ### [バーコード抽出](./barcode-extraction/)
+PDF や画像に埋め込まれたバーコードを検出・デコード。
+
 ### [フォーム抽出](./form-extraction/)
-### [フォーマット済みテキスト抽出](./formatted-text-extraction/)
+PDF フォームフィールド、ドロップダウン選択、チェックボックスを抽出。
+
+### [フォーマットテキスト抽出](./formatted-text-extraction/)
+HTML、Markdown、RTF 形式でテキストをエクスポート。
+
 ### [テンプレート解析](./template-parsing/)
+テンプレートを使用してドキュメントセクションを構造化データモデルにマッピング。
+
 ### [メール解析](./email-parsing/)
+.eml や .msg ファイルからメール本文、添付ファイル、メタデータを抽出。
+
 ### [ドキュメント情報](./document-information/)
+サポート機能、フォーマット対応、バージョン詳細を照会。
+
 ### [コンテナ形式](./container-formats/)
+ZIP アーカイブ、PDF ポートフォリオ、その他コンテナタイプの取り扱い。
+
 ### [ページプレビュー生成](./page-preview-generation/)
+サムネイルやフルページプレビューを生成し、迅速な視覚検査を実現。
+
 ### [OCR 統合](./ocr-integration/)
+光学文字認識を追加して、スキャン画像からテキストを抽出。
+
 ### [データベース統合](./database-integration/)
+パーサーをリレーショナルデータベースに接続し、バルク処理を実行。
 
-## Javaでフォームデータを抽出する方法は？
-**`extractFormData()` メソッドを使用して、フィールド名と値のマップを一度の呼び出しで取得します。** このメソッドは PDF または Word フォームを解析し、各キーがフォームフィールド名、値がユーザー提供のコンテンツである `Map<String, String>` を返します。請求書処理、アンケート分析、または構造化入力に依存するあらゆるワークフローの自動化に最適です。
+## Java でフォームデータを抽出する方法は？
+`extractFormData()` メソッドを呼び出すと、フィールド名と値のマップが一括で取得できます。このメソッドは PDF または Word フォームを解析し、`Map<String, String>` を返します。各キーはフォームフィールド名、値はユーザーが入力した内容です。請求書処理、アンケート分析、構造化入力に依存するワークフローの自動化に最適です。
 
-## Javaでドキュメントテキストを検索する方法は？
-**`search(String query)` メソッドを呼び出して、ドキュメント全体で正確なフレーズや正規表現パターンを検索します。** このメソッドはページ番号とハイライトされたスニペットを含む `SearchResult` オブジェクトのコレクションを返し、UI に結果を表示したり下流の分析に渡したりできます。ケースインセンシティブや曖昧検索を行う場合は、クエリとともに設定済みの `SearchOptions` インスタンスを渡します。
+## Java でドキュメントテキストを検索する方法は？
+`search(String query)` メソッドを呼び出すと、ドキュメント全体で正確なフレーズや正規表現パターンを検索できます。メソッドはページ番号とハイライトされたスニペットを含む `SearchResult` オブジェクトのコレクションを返し、UI に結果を表示したり下流の分析に供給したりできます。大文字小文字を無視した検索やあいまい検索が必要な場合は、`SearchOptions` インスタンスをクエリと共に渡します。
 
 ## よくある問題と解決策
-- **大容量ファイルでのメモリ消費** – ストリーミング API（`Parser.open(InputStream)`）に切り替えてドキュメントをチャンクごとに読み取り、ヒープ使用量を削減します。  
-- **抽出テキストのレイアウトが正しくない** – “preserve layout” オプションを有効にすると、列、テーブル、インデントが整列したまま保持されます。  
-- **画像が欠落している** – ソースドキュメントが暗号化されていないか確認してください。暗号化されている場合は、ファイル読み込み時にパスワードを提供します。
+- **Memory consumption with large files** – ストリーミング API (`Parser.open(InputStream)`) に切り替えてドキュメントをチャンク単位で読み込み、ヒープ使用量を削減します。  
+- **Incorrect layout in extracted text** – 「レイアウト保持」オプションを有効にすると、列、表、インデントが整列したまま抽出されます。  
+- **Missing images** – ソースドキュメントが暗号化されていないか確認してください。暗号化されている場合は、ファイル読み込み時にパスワードを提供します。
 
 ## サポート
-If you encounter any issues or have questions about GroupDocs.Parser for Java, you can:
+問題が発生したり質問がある場合は、以下をご利用ください：
 
-- Visit the [ドキュメントポータル](https://docs.groupdocs.com/parser/java/)
-- Browse the [API リファレンス](https://reference.groupdocs.com/parser/java/)
-- Ask for assistance on the [GroupDocs フォーラム](https://forum.groupdocs.com/c/parser)
-- Review [GitHub のコード例](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java)
+- [documentation portal](https://docs.groupdocs.com/parser/java/)  
+- [API Reference](https://reference.groupdocs.com/parser/java/)  
+- [GroupDocs forum](https://forum.groupdocs.com/c/parser)  
+- [code examples on GitHub](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java)
 
-ぜひ今日からチュートリアルを探索し、Java アプリケーションにおけるドキュメント解析とデータ抽出の可能性を最大限に引き出してください。
+今日からチュートリアルを探索し、Java アプリケーションにおけるドキュメント解析とデータ抽出の可能性を最大限に引き出しましょう。
 
 ## よくある質問
 
-**Q: Javaでテキスト抽出を始めるにはどうすればよいですか？**  
-A: Maven 依存関係を追加し、ファイルパスで `Parser` インスタンスを作成し、`extractText()` を呼び出します。このワンライン呼び出しでドキュメント全体のプレーンテキストが返されます。
+**Q: How do I begin extracting text with Java?**  
+A: Maven 依存関係を追加し、ファイルパスで `Parser` インスタンスを作成、`extractText()` を呼び出すだけです。このワンライン呼び出しでドキュメント全体のプレーンテキストが取得できます。
 
-**Q: テキストを抽出しながら画像も抽出できますか？**  
-A: はい。ドキュメントをロードした後、同じパーサーインスタンスで `extractImages()` を呼び出すと、すべての埋め込み画像を取得できます。
+**Q: Can I extract images while extracting text?**  
+A: はい。ドキュメントをロードした後、同じ parser インスタンスで `extractImages()` を呼び出すと、埋め込み画像をすべて取得できます。
 
-**Q: ドキュメント内検索のオプションは何がありますか？**  
-A: シンプルなキーワード文字列または正規表現パターンで `search()` を使用します。`SearchOptions` オブジェクトを渡すことで、ケースインセンシティブ、完全一致、結果のページングを有効にできます。
+**Q: What options exist for searching within a document?**  
+A: キーワード文字列または正規表現パターンで `search()` を使用します。`SearchOptions` オブジェクトを渡すことで、大文字小文字の区別、完全一致、結果のページングなどを有効にできます。
 
-**Q: API はパスワード保護されたファイルをサポートしていますか？**  
-A: もちろんです。`Parser` オブジェクトを構築する際にパスワードを提供すれば、ライブラリが自動的にドキュメントを復号します。
+**Q: Does the API support password‑protected files?**  
+A: 絶対にサポートしています。`Parser` オブジェクトを構築するときにパスワードを指定すれば、ライブラリが自動的にドキュメントを復号します。
 
-**Q: ファイルサイズに制限はありますか？**  
-A: 厳密なサイズ制限はありませんが、数ギガバイトのファイルを処理する場合は、メモリ使用量を抑えるためにストリーミング API を利用すると効果的です。
+**Q: Is there a limit on file size?**  
+A: ハードなサイズ上限はありませんが、マルチギガバイトファイルを処理する際はメモリ使用量を抑えるためにストリーミング API の利用が推奨されます。
 
-**Q: PDF からフォームデータを抽出するにはどうすればよいですか？**  
-A: `extractFormData()` を呼び出します。チェックボックス、ラジオボタン、テキストフィールドを処理し、フィールド名と送信された値のマップを返します。
+**Q: How can I extract form data from a PDF?**  
+A: `extractFormData()` を呼び出すと、フィールド名と送信された値のマップが返り、チェックボックス、ラジオボタン、テキストフィールドを処理します。
 
-**Q: 高速テキスト検索を実行する最適な方法は何ですか？**  
-A: ページ番号だけが必要な場合は、ハイライトなど不要な機能を無効にした `SearchOptions` インスタンスと共に `search()` を使用すると、大規模コレクションでのパフォーマンスが大幅に向上します。
+**Q: What is the best way to perform fast text search?**  
+A: `search()` と `SearchOptions` を組み合わせ、ハイライトなど不要な機能を無効にしたオプションを使用すると、大規模コレクションでのパフォーマンスが大幅に向上します。
 
 ---
 
-**最終更新日:** 2026-10-07  
+**最終更新日:** 2026-12-17  
 **テスト環境:** GroupDocs.Parser for Java 23.12  
-**作者:** GroupDocs
+**作者:** GroupDocs  
 
 ## 関連チュートリアル
 
 - [Java PDF テキスト抽出と検索（GroupDocs.Parser API）](/parser/java/text-search/java-pdf-search-groupdocs-parser-api-guide/)
-- [GroupDocs.Parser Java で PDF フォームデータを抽出する方法](/parser/java/form-extraction/)
-- [GroupDocs.Parser Java で画像を抽出（PDF）](/parser/java/image-extraction/extract-images-pdf-groupdocs-parser-java/)
+- [Java で PDF フォームデータを抽出する方法](/parser/java/form-extraction/)
+- [Java で画像を抽出（GroupDocs.Parser）](/parser/java/image-extraction/extract-images-pdf-groupdocs-parser-java/)

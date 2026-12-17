@@ -1,23 +1,22 @@
 ---
-date: 2026-10-07
-description: GroupDocs.Parser를 사용하여 Java에서 텍스트를 추출하는 방법을 배우고, 이미지 추출, 텍스트 검색 및 양식
-  처리를 순수 Java API만으로 수행하는 방법을 알아보세요.
+date: 2026-12-17
+description: GroupDocs.Parser API를 사용하여 Java로 텍스트를 추출합니다 – 간단한 Java 호출로 PDF, DOCX,
+  XLSX 및 120개 이상의 형식에서 일반 텍스트, 이미지, 메타데이터 및 양식 데이터를 가져옵니다. 빠르고 정확하며 엔터프라이즈 워크로드에 적합합니다.
 is_root: true
 keywords:
-- how to extract text
 - extract text java
-- how to extract images
+- search text java
 - extract form data java
-- java extract text pdf
-lastmod: 2026-10-07
-linktitle: Java용 GroupDocs.Parser 튜토리얼
-og_description: Java에서 GroupDocs.Parser API를 사용하면 PDF, DOCX 및 100개 이상의 형식에서 일반 텍스트,
-  이미지 및 메타데이터를 추출할 수 있습니다. 간단한 메서드를 사용하여 빠르고 정확하게 추출하세요.
+- java document parsing
+lastmod: 2026-12-17
+linktitle: GroupDocs.Parser for Java 튜토리얼
+og_description: GroupDocs.Parser API를 사용하여 Java로 텍스트를 추출합니다 – 간단한 Java 호출로 PDF, DOCX,
+  XLSX 및 120개 이상의 형식에서 일반 텍스트, 이미지, 메타데이터 및 양식 데이터를 가져옵니다. 빠르고 정확하며 엔터프라이즈 워크로드에 적합합니다.
 og_image_alt: Guide showing Java code extracting text and images using GroupDocs.Parser
-og_title: Java에서 GroupDocs.Parser API를 사용하여 텍스트 추출하는 방법
+og_title: GroupDocs.Parser API 라이브러리를 사용한 Java 텍스트 추출 방법
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-07'
+  dateModified: '2026-12-17'
   description: Learn how to extract text in Java using GroupDocs.Parser, plus extract
     images, search text, and handle forms—all with a pure Java API.
   headline: How to extract text in Java with GroupDocs.Parser API
@@ -45,41 +44,46 @@ tags:
 - extract text
 - GroupDocs.Parser
 - Java document processing
-title: Java에서 GroupDocs.Parser API를 사용하여 텍스트 추출하는 방법
+- text extraction
+- search text
+- form data extraction
+title: GroupDocs.Parser API를 사용한 Java 텍스트 추출 방법
 type: docs
 url: /ko/java/
 weight: 10
 ---
 
-# Java에서 GroupDocs.Parser를 사용하여 텍스트 추출하는 방법
+# GroupDocs.Parser API를 사용한 Java 텍스트 추출 방법
 
-현대 기업 애플리케이션에서는 다양한 문서 형식에서 **텍스트 추출 방법**을 구현하는 것이 기본적인 요구 사항입니다. 검색 인덱스를 구축하든, 보고서를 생성하든, 레거시 파일을 마이그레이션하든, GroupDocs.Parser for Java는 순수 Java, 종속성 없는 방식으로 PDF, DOCX, XLSX 등에서 일반 텍스트, 포맷된 콘텐츠, 이미지, 메타데이터 및 폼 데이터를 추출할 수 있게 해줍니다. 이 튜토리얼은 필수 단계를 안내하고, 라이브러리의 장점을 설명하며, 대용량 파일, 암호 보호 문서, 빠른 텍스트 검색과 같은 일반적인 시나리오를 처리하는 방법을 보여줍니다.
+In modern enterprise applications, **extract text java**는 검색 인덱스 구축, 보고서 생성, 레거시 파일 마이그레이션을 위한 기본 요구 사항입니다. GroupDocs.Parser for Java는 순수‑Java, 종속성‑무료 방식으로 PDF, DOCX, XLSX 및 **120+ file formats** 이상의 파일에서 일반 텍스트, 서식 있는 콘텐츠, 이미지, 메타데이터 및 양식 데이터를 추출합니다. 이 튜토리얼은 필수 단계들을 안내하고, 라이브러리의 장점을 설명하며, 대용량 파일, 암호 보호 문서 및 빠른 텍스트 검색을 처리하는 방법을 보여줍니다.
+
+**Parser**는 GroupDocs.Parser for Java에서 문서를 로드하고 구문 분석하며 텍스트, 이미지 및 양식 추출 메서드를 제공하는 주요 진입점 클래스입니다.
 
 ## 빠른 답변
-- **“extract text java”는 무엇을 의미합니까?** Java 라이브러리—특히 GroupDocs.Parser—를 사용하여 프로그래밍 방식으로 문서 파일을 읽고 텍스트 콘텐츠를 반환한다는 의미입니다.  
-- **이미지도 추출할 수 있나요?** 예—같은 파서 인스턴스의 이미지‑추출 API를 호출하면 모든 삽입된 그림을 가져올 수 있습니다.  
-- **검색이 지원되나요?** 물론—내장된 `search(String query)` 메서드를 사용해 키워드나 정규식 패턴을 찾을 수 있습니다.  
-- **라이선스가 필요합니까?** 평가용 무료 체험 키로 사용 가능하며, 프로덕션 배포에는 상용 라이선스가 필요합니다.  
-- **지원되는 Java 버전은 무엇입니까?** Java 8 이상이면 현재 SDK와 완전히 호환됩니다.  
-- **폼 데이터를 어떻게 추출합니까?** `extractFormData()` 메서드를 호출하면 필드 이름과 값의 맵을 반환합니다.  
-- **문서 텍스트를 효율적으로 검색할 수 있나요?** 예—`SearchOptions` 객체를 `search()` 호출에 전달하면 대소문자 구분 없이 또는 정규식 기반 검색을 수행하여 수천 페이지까지 확장할 수 있습니다.
+- **What does “extract text java” mean?** Java 애플리케이션에서 문서(PDF, DOCX, XLSX 등)를 로드하고 GroupDocs.Parser API를 통해 텍스트 콘텐츠를 가져오는 과정이며, 인덱싱, 분석 또는 변환을 위해 원시 문자열이나 서식 있는 조각을 반환합니다.  
+- **Can I also extract images?** 예—동일한 parser 인스턴스의 `extractImages()` 메서드를 호출하여 모든 삽입된 그림을 가져옵니다.  
+- **Is searching supported?** 물론—키워드 또는 정규식 쿼리를 위해 `SearchOptions`와 함께 내장된 `search(String query)` 메서드를 사용합니다.  
+- **Do I need a license?** 평가를 위해 무료 체험 키를 사용할 수 있으며, 프로덕션 배포에는 상업용 라이선스가 필요합니다.  
+- **What Java versions are supported?** Java 8 및 그 이후 버전은 현재 SDK와 완전히 호환됩니다.  
+- **How do I extract form data?** `extractFormData()`를 호출하여 필드 이름과 값의 맵을 얻으며, 체크박스, 라디오 버튼 및 텍스트 필드를 처리합니다.  
+- **Can I search document text efficiently?** 예—불필요한 기능을 비활성화하는 `SearchOptions` 객체를 전달하여 대규모 컬렉션에서 성능을 향상시킵니다.
 
-## “extract text java”란 무엇입니까?
-**How to extract text java**는 Java 애플리케이션에서 문서(PDF, DOCX, XLSX 등)를 로드하고 API를 통해 원시 또는 포맷된 텍스트 콘텐츠를 가져오는 과정을 의미합니다. GroupDocs.Parser는 파일 구조를 읽고 텍스트 스트림을 디코딩하여 문자열 또는 텍스트 조각 컬렉션을 반환하므로 후속 인덱싱, 분석 또는 변환 파이프라인에 활용할 수 있습니다.
+## “extract text java”란 무엇인가요?
+Java 애플리케이션에서 문서(PDF, DOCX, XLSX 등)를 로드하고 GroupDocs.Parser API를 통해 텍스트 콘텐츠를 가져오는 과정이며, 인덱싱, 분석 또는 변환 파이프라인을 위해 원시 문자열이나 서식 있는 조각을 반환합니다. 이 기능을 통해 외부 소프트웨어 없이도 지원되는 모든 파일을 검색 가능하고 처리 가능한 텍스트로 변환할 수 있습니다.
 
 ## Java용 GroupDocs.Parser를 사용하는 이유
-GroupDocs.Parser는 **100+ file formats**를 지원합니다—PDF, DOCX, XLSX, PPTX, HTML 및 일반 이미지 형식 등을 포함하며 Adobe Acrobat이나 Microsoft Office와 같은 외부 소프트웨어가 필요 없습니다. 일반 서버 하드웨어에서 수백 페이지 문서를 빠르게 처리하며, 두 가지 추출 모드를 제공합니다: *preserve layout*은 컬럼을 인식한 출력을, *raw*는 최대 속도를 제공합니다. 또한 라이브러리는 네이티브 **search**, **form‑data extraction**, **metadata retrieval** 기능을 제공하여 문서 중심 애플리케이션을 위한 원스톱 솔루션이 됩니다.
+GroupDocs.Parser는 **120+ input and output formats**을 지원하며, PDF, DOCX, XLSX, PPTX, HTML 및 일반 이미지 형식을 포함하고 일반 서버 하드웨어에서 500페이지 PDF를 3초 미만으로 처리할 수 있습니다. 레이아웃 보존 모드와 원시 모드 두 가지 추출 방식을 제공하고, 기본 검색, 양식 데이터 추출 및 메타데이터 검색을 포함하여 문서 중심 애플리케이션을 위한 원스톱 솔루션입니다.
 
 ## 일반적인 사용 사례
-- **검색 엔진** – 추출된 일반 텍스트를 Lucene, Elasticsearch 또는 OpenSearch에 전달해 전체 텍스트 인덱싱을 수행합니다.  
-- **콘텐츠 마이그레이션** – 레거시 PDF와 Word 파일을 CMS로 이동하면서 텍스트, 이미지 및 메타데이터를 한 번에 가져옵니다.  
-- **컴플라이언스 감사** – `search()` API를 사용해 계약서에서 특정 조항을 스캔합니다.  
-- **폼 처리** – `extractFormData()`를 사용해 PDF 폼 필드를 자동으로 추출해 인보이스 처리 등을 자동화합니다.
+- **Search engines** – 추출된 일반 텍스트를 Lucene, Elasticsearch 또는 OpenSearch에 제공하여 전체 텍스트 인덱싱을 수행합니다.  
+- **Content migration** – 텍스트, 이미지 및 메타데이터를 한 번에 추출하여 레거시 PDF와 Word 파일을 CMS로 이동합니다.  
+- **Compliance auditing** – `search()` API를 사용하여 계약서에서 특정 조항을 스캔합니다.  
+- **Form processing** – `extractFormData()`를 사용해 PDF 양식 필드를 추출하여 청구서 처리를 자동화합니다.
 
-## 전제 조건
+## 사전 요구 사항
 - 개발 머신 또는 서버에 Java 8+ 런타임이 설치되어 있어야 합니다.  
-- 의존성 관리를 위한 Maven 또는 Gradle이 필요합니다.  
-- 유효한 GroupDocs.Parser for Java 라이선스 키(또는 평가용 체험 키)가 필요합니다.
+- 의존성 관리를 위한 Maven 또는 Gradle.  
+- 유효한 GroupDocs.Parser for Java 라이선스 키(또는 평가용 체험 키).
 
 ## 튜토리얼 카테고리
 
@@ -93,8 +97,8 @@ GroupDocs.Parser는 **100+ file formats**를 지원합니다—PDF, DOCX, XLSX, 
 ### [하이퍼링크 추출](./hyperlink-extraction/)
 ### [목차 추출](./toc-extraction/)
 ### [바코드 추출](./barcode-extraction/)
-### [폼 추출](./form-extraction/)
-### [포맷된 텍스트 추출](./formatted-text-extraction/)
+### [양식 추출](./form-extraction/)
+### [서식 있는 텍스트 추출](./formatted-text-extraction/)
 ### [템플릿 파싱](./template-parsing/)
 ### [이메일 파싱](./email-parsing/)
 ### [문서 정보](./document-information/)
@@ -103,58 +107,57 @@ GroupDocs.Parser는 **100+ file formats**를 지원합니다—PDF, DOCX, XLSX, 
 ### [OCR 통합](./ocr-integration/)
 ### [데이터베이스 통합](./database-integration/)
 
-## Java에서 폼 데이터 추출하는 방법?
-**`extractFormData()` 메서드를 사용하면 한 번의 호출로 필드 이름과 값의 맵을 가져올 수 있습니다.** 이 메서드는 PDF 또는 Word 폼을 파싱하여 `Map<String, String>`을 반환하며, 각 키는 폼 필드 이름이고 값은 사용자가 입력한 내용입니다. 인보이스 처리, 설문 조사 분석, 구조화된 입력에 의존하는 모든 워크플로에 이상적입니다.
+## Java에서 양식 데이터 추출 방법?
+`extractFormData()` 메서드를 호출하면 한 번에 필드 이름과 값의 맵을 가져올 수 있습니다. 이 메서드는 PDF 또는 Word 양식을 구문 분석하고 `Map<String, String>`을 반환하며, 각 키는 양식 필드 이름이고 값은 사용자가 제공한 내용입니다. 청구서 처리 자동화, 설문 조사 분석 또는 구조화된 입력에 의존하는 모든 워크플로에 이상적입니다.
 
 ## Java에서 문서 텍스트 검색 방법?
-**`search(String query)` 메서드를 호출하면 전체 문서에서 정확한 구문이나 정규식 패턴을 찾을 수 있습니다.** 이 메서드는 페이지 번호와 하이라이트된 스니펫을 포함하는 `SearchResult` 객체 컬렉션을 반환하므로 UI에 결과를 표시하거나 후속 분석에 활용할 수 있습니다. 대소문자 구분 없이 또는 퍼지 매칭이 필요할 경우, `SearchOptions` 인스턴스를 쿼리와 함께 전달하면 됩니다.
+`search(String query)` 메서드를 호출하여 전체 문서에서 정확한 구문이나 정규식 패턴을 찾습니다. 이 메서드는 페이지 번호와 강조된 스니펫을 포함하는 `SearchResult` 객체 컬렉션을 반환하여 UI에 결과를 표시하거나 하위 분석에 전달할 수 있게 합니다. 대소문자 구분 없이 또는 퍼지 매칭을 위해서는 쿼리와 함께 구성된 `SearchOptions` 인스턴스를 전달하십시오.
 
 ## 일반적인 문제 및 해결책
-- **대용량 파일에서 메모리 사용량** – 스트리밍 API(`Parser.open(InputStream)`)를 사용해 문서를 청크 단위로 읽어 힙 사용량을 줄이세요.  
-- **추출된 텍스트의 레이아웃 오류** – “preserve layout” 옵션을 활성화하면 컬럼, 표, 들여쓰기가 정렬된 상태로 유지됩니다.  
-- **이미지가 누락됨** – 원본 문서가 암호화되지 않았는지 확인하고, 암호화된 경우 로드 시 비밀번호를 제공하세요.  
+- **Memory consumption with large files** – 문서를 청크 단위로 읽기 위해 스트리밍 API(`Parser.open(InputStream)`)로 전환하여 힙 사용량을 줄입니다.  
+- **Incorrect layout in extracted text** – “preserve layout” 옵션을 활성화하면 열, 표 및 들여쓰기가 정렬된 상태로 유지됩니다.  
+- **Missing images** – 원본 문서가 암호화되지 않았는지 확인하십시오; 암호화된 경우 파일을 로드할 때 비밀번호를 제공하세요.
 
 ## 지원
-GroupDocs.Parser for Java에 대한 문제나 질문이 있으면 다음을 이용하세요:
+GroupDocs.Parser for Java와 관련된 문제를 겪거나 질문이 있으면 다음을 수행할 수 있습니다:
+- [documentation portal](https://docs.groupdocs.com/parser/java/) 방문
+- [API Reference](https://reference.groupdocs.com/parser/java/) 살펴보기
+- [GroupDocs forum](https://forum.groupdocs.com/c/parser)에서 도움 요청
+- [code examples on GitHub](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java) 검토
 
-- [documentation portal](https://docs.groupdocs.com/parser/java/) 방문  
-- [API Reference](https://reference.groupdocs.com/parser/java/) 확인  
-- [GroupDocs forum](https://forum.groupdocs.com/c/parser)에서 도움 요청  
-- [code examples on GitHub](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java) 검토  
-
-오늘 바로 튜토리얼을 시작해 Java 애플리케이션에서 문서 파싱 및 데이터 추출의 전체 잠재력을 활용하세요.
+오늘 바로 튜토리얼을 탐색하여 Java 애플리케이션에서 문서 파싱 및 데이터 추출의 전체 잠재력을 활용하십시오.
 
 ## 자주 묻는 질문
 
-**Q: Java로 텍스트 추출을 어떻게 시작합니까?**  
-A: Maven 의존성을 추가하고, 파일 경로로 `Parser` 인스턴스를 생성한 뒤 `extractText()`를 호출합니다. 이 한 줄 호출로 문서 전체의 일반 텍스트를 반환합니다.
+**Q: Java에서 텍스트 추출을 어떻게 시작합니까?**  
+**A:** Maven 의존성을 추가하고 파일 경로로 `Parser` 인스턴스를 생성한 뒤 `extractText()`를 호출합니다. 이 한 줄 호출은 문서 전체의 일반 텍스트를 반환합니다.
 
-**Q: 텍스트를 추출하면서 이미지를 동시에 추출할 수 있나요?**  
-A: 예. 문서를 로드한 후 같은 파서 인스턴스에서 `extractImages()`를 호출하면 모든 삽입된 그림을 가져올 수 있습니다.
+**Q: 텍스트를 추출하면서 이미지를 추출할 수 있나요?**  
+**A:** 예. 문서를 로드한 후 동일한 parser 인스턴스에서 `extractImages()`를 호출하여 모든 삽입된 그림을 가져옵니다.
 
-**Q: 문서 내 검색 옵션에는 어떤 것이 있나요?**  
-A: `search()`를 간단한 키워드 문자열이나 정규식 패턴과 함께 사용할 수 있습니다. `SearchOptions` 객체를 전달하면 대소문자 구분 없이, 전체 단어 매칭, 결과 페이지네이션 등을 활성화할 수 있습니다.
+**Q: 문서 내 검색을 위한 옵션은 무엇이 있나요?**  
+**A:** 간단한 키워드 문자열이나 정규식 패턴과 함께 `search()`를 사용합니다. 대소문자 구분 없음, 전체 단어 매칭 또는 결과 페이지 매김을 활성화하려면 `SearchOptions` 객체를 전달하십시오.
 
 **Q: API가 암호 보호 파일을 지원하나요?**  
-A: 물론입니다. `Parser` 객체를 생성할 때 비밀번호를 제공하면 라이브러리가 자동으로 문서를 복호화합니다.
+**A:** 물론입니다. `Parser` 객체를 생성할 때 비밀번호를 제공하면 라이브러리가 문서를 자동으로 복호화합니다.
 
 **Q: 파일 크기에 제한이 있나요?**  
-A: 명시적인 크기 제한은 없지만, 멀티 기가바이트 파일을 처리할 때는 스트리밍 API를 사용해 메모리 사용량을 낮추는 것이 좋습니다.
+**A:** 명확한 크기 제한은 없지만, 다중 기가바이트 파일을 처리할 때는 메모리 사용량을 낮게 유지하기 위해 스트리밍 API를 사용하는 것이 유리합니다.
 
-**Q: PDF에서 폼 데이터를 어떻게 추출합니까?**  
-A: `extractFormData()`를 호출하면 필드 이름과 제출된 값의 맵을 반환하며, 체크박스, 라디오 버튼, 텍스트 필드 등을 처리합니다.
+**Q: PDF에서 양식 데이터를 어떻게 추출하나요?**  
+**A:** `extractFormData()`를 호출하면 필드 이름과 제출된 값의 맵을 반환하며, 체크박스, 라디오 버튼 및 텍스트 필드를 처리합니다.
 
-**Q: 빠른 텍스트 검색을 수행하는 가장 좋은 방법은 무엇인가요?**  
-A: `search()`와 함께 `SearchOptions` 인스턴스를 사용해 페이지 번호만 필요할 경우 하이라이팅과 같은 불필요한 기능을 비활성화하면 대규모 컬렉션에서도 성능이 크게 향상됩니다.
+**Q: 빠른 텍스트 검색을 수행하는 최선의 방법은 무엇인가요?**  
+**A:** 페이지 번호만 필요할 때 불필요한 기능(예: 하이라이팅)을 비활성화하는 `SearchOptions` 인스턴스와 함께 `search()`를 사용하면 대규모 컬렉션에서 성능이 크게 향상됩니다.
 
 ---
 
-**마지막 업데이트:** 2026-10-07  
-**테스트 대상:** GroupDocs.Parser for Java 23.12  
-**작성자:** GroupDocs
+**마지막 업데이트:** 2026-12-17  
+**테스트 환경:** GroupDocs.Parser for Java 23.12  
+**작성자:** GroupDocs  
 
 ## 관련 튜토리얼
 
-- [Java PDF Text Extraction and Search with GroupDocs.Parser API](/parser/java/text-search/java-pdf-search-groupdocs-parser-api-guide/)
-- [How to Extract PDF Form Data with GroupDocs.Parser Java](/parser/java/form-extraction/)
-- [Extract Images Pdf Groupdocs Parser Java](/parser/java/image-extraction/extract-images-pdf-groupdocs-parser-java/)
+- [GroupDocs.Parser API를 사용한 Java PDF 텍스트 추출 및 검색](/parser/java/text-search/java-pdf-search-groupdocs-parser-api-guide/)
+- [GroupDocs.Parser Java를 사용한 PDF 양식 데이터 추출 방법](/parser/java/form-extraction/)
+- [GroupDocs.Parser Java를 사용한 PDF 이미지 추출](/parser/java/image-extraction/extract-images-pdf-groupdocs-parser-java/)

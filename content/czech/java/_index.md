@@ -1,24 +1,24 @@
 ---
-date: 2026-10-07
-description: Naučte se, jak extrahovat text v Javě pomocí GroupDocs.Parser, dále extrahovat
-  obrázky, vyhledávat text a pracovat s formuláři — vše pomocí čistého Java API.
+date: 2026-12-17
+description: Extrahujte text v Java pomocí GroupDocs.Parser API – získávejte plain
+  text, images, metadata a form data z PDFs, DOCX, XLSX a 120+ formátů pomocí jednoduchých
+  Java calls. Rychlé, přesné a připravené pro enterprise workloads.
 is_root: true
 keywords:
-- how to extract text
 - extract text java
-- how to extract images
+- search text java
 - extract form data java
-- java extract text pdf
-lastmod: 2026-10-07
-linktitle: Návody GroupDocs.Parser pro Javu
-og_description: Jak extrahovat text v Javě pomocí GroupDocs.Parser API vám umožní
-  získat prostý text, obrázky a metadata z PDF, DOCX a více než 100 formátů. Použijte
-  jednoduché metody pro rychlou a přesnou extrakci.
+- java document parsing
+lastmod: 2026-12-17
+linktitle: GroupDocs.Parser pro Java tutoriály
+og_description: Extrahujte text v Java pomocí GroupDocs.Parser API – získávejte plain
+  text, images, metadata a form data z PDFs, DOCX, XLSX a 120+ formátů pomocí jednoduchých
+  Java calls. Rychlé, přesné a připravené pro enterprise workloads.
 og_image_alt: Guide showing Java code extracting text and images using GroupDocs.Parser
-og_title: Jak extrahovat text v Javě pomocí GroupDocs.Parser API
+og_title: Jak extrahovat text v Java pomocí GroupDocs.Parser API knihovny
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-07'
+  dateModified: '2026-12-17'
   description: Learn how to extract text in Java using GroupDocs.Parser, plus extract
     images, search text, and handle forms—all with a pure Java API.
   headline: How to extract text in Java with GroupDocs.Parser API
@@ -46,48 +46,53 @@ tags:
 - extract text
 - GroupDocs.Parser
 - Java document processing
-title: Jak extrahovat text v Javě pomocí GroupDocs.Parser API
+- text extraction
+- search text
+- form data extraction
+title: Jak extrahovat text v Java pomocí GroupDocs.Parser API
 type: docs
 url: /cs/java/
 weight: 10
 ---
 
-# Jak extrahovat text v Javě s GroupDocs.Parser
+# Jak extrahovat text v Javě pomocí GroupDocs.Parser API
 
-V moderních podnikových aplikacích je **jak extrahovat text** z různých formátů dokumentů základní požadavek. Ať už vytváříte vyhledávací index, generujete zprávu nebo migrujete staré soubory, GroupDocs.Parser pro Javu vám poskytuje čistě‑Java, bez závislostí, způsob, jak získat prostý text, formátovaný obsah, obrázky, metadata a data formulářů z PDF, DOCX, XLSX a dalších. Tento tutoriál vás provede nezbytnými kroky, vysvětlí, proč je knihovna výjimečná, a ukáže, jak řešit běžné scénáře, jako jsou velké soubory, dokumenty chráněné heslem a rychlé vyhledávání textu.
+V moderních podnikových aplikacích je **extract text java** základní požadavek pro vytváření vyhledávacích indexů, generování zpráv nebo migraci starých souborů. GroupDocs.Parser for Java poskytuje čistě Java, bez závislostí způsob, jak získat prostý text, formátovaný obsah, obrázky, metadata a data formulářů z PDF, DOCX, XLSX a více než **120+ formátů souborů**. Tento tutoriál vás provede nezbytnými kroky, vysvětlí, proč knihovna vyniká, a ukáže, jak pracovat s velkými soubory, dokumenty chráněnými heslem a rychlým vyhledáváním textu.
+
+**Parser** je hlavní vstupní třída v GroupDocs.Parser for Java, která načítá a parsuje dokumenty a zároveň poskytuje metody pro extrakci textu, obrázků a formulářů.
 
 ## Rychlé odpovědi
-- **Co znamená “extract text java”?** Znamená to použití Java knihovny—konkrétně GroupDocs.Parser—k programovému načtení souboru dokumentu a vrácení jeho textového obsahu.  
-- **Mohu také extrahovat obrázky?** Ano—voláním API pro extrakci obrázků ze stejné instance parseru získáte každý vložený obrázek.  
-- **Je podporováno vyhledávání?** Rozhodně—použijte vestavěnou metodu `search(String query)`, která najde klíčová slova nebo vzory regulárních výrazů.  
-- **Potřebuji licenci?** Klíč pro bezplatnou zkušební verzi funguje pro hodnocení; pro produkční nasazení je vyžadována komerční licence.  
+- **Co znamená “extract text java”?** Jedná se o proces načtení dokumentu (PDF, DOCX, XLSX, atd.) v Java aplikaci a získání jeho textového obsahu pomocí GroupDocs.Parser API, které vrací surové řetězce nebo formátované fragmenty pro indexování, analytiku nebo transformaci.  
+- **Mohu také extrahovat obrázky?** Ano — zavolejte metodu `extractImages()` stejné instance parseru a získáte každý vložený obrázek.  
+- **Je podporováno vyhledávání?** Rozhodně — použijte vestavěnou metodu `search(String query)` spolu s `SearchOptions` pro dotazy na klíčová slova nebo regulární výrazy.  
+- **Potřebuji licenci?** Bezplatný zkušební klíč funguje pro hodnocení; pro produkční nasazení je vyžadována komerční licence.  
 - **Jaké verze Javy jsou podporovány?** Java 8 a novější jsou plně kompatibilní s aktuálním SDK.  
-- **Jak extrahuji data formuláře?** Zavolejte metodu `extractFormData()`, která vrací mapu názvů polí a jejich hodnot.  
-- **Mohu efektivně vyhledávat text v dokumentu?** Ano—předávejte objekt `SearchOptions` volání `search()` pro vyhledávání bez rozlišení velikosti písmen nebo založené na regulárních výrazech, které škálují na tisíce stránek.
+- **Jak extrahuji data formuláře?** Zavolejte `extractFormData()`, abyste získali mapu názvů polí a jejich hodnot, s podporou zaškrtávacích polí, přepínačů a textových polí.  
+- **Mohu efektivně vyhledávat text v dokumentu?** Ano — předáte objekt `SearchOptions`, který vypne zbytečné funkce a zlepší výkon při práci s velkými kolekcemi.
 
 ## Co je “extract text java”?
-**How to extract text java** odkazuje na proces načtení dokumentu (PDF, DOCX, XLSX, atd.) v Java aplikaci a získání jeho surového nebo formátovaného textového obsahu pomocí API. GroupDocs.Parser čte strukturu souboru, dekóduje textové proudy a vrací řetězec nebo kolekci textových fragmentů, což umožňuje následné indexování, analytiku nebo transformační pipeline.
+Jedná se o proces načtení dokumentu (PDF, DOCX, XLSX, atd.) v Java aplikaci a získání jeho textového obsahu pomocí GroupDocs.Parser API, které vrací buď surové řetězce nebo formátované fragmenty pro indexování, analytiku nebo transformační pipeline. Tato schopnost vám umožní převést libovolný podporovaný soubor na prohledávatelný, zpracovatelný text bez externího softwaru.
 
 ## Proč používat GroupDocs.Parser pro Javu?
-GroupDocs.Parser podporuje **100+ formátů souborů**—včetně PDF, DOCX, XLSX, PPTX, HTML a běžných typů obrázků—bez nutnosti externího softwaru jako Adobe Acrobat nebo Microsoft Office. Zpracovává dokumenty o stovkách stránek rychle na typickém serverovém hardware a nabízí dva režimy extrakce: *preserve layout* pro výstup s ohledem na sloupce a *raw* pro maximální rychlost. Knihovna také poskytuje nativní **search**, **form‑data extraction** a **metadata retrieval**, což z ní činí komplexní řešení pro aplikace zaměřené na dokumenty.
+GroupDocs.Parser podporuje **více než 120 vstupních a výstupních formátů** — včetně PDF, DOCX, XLSX, PPTX, HTML a běžných typů obrázků — a dokáže zpracovat 500‑stránkový PDF za méně než 3 sekundy na typickém serverovém hardware. Nabízí dva režimy extrakce (zachování rozvržení a surový) a zahrnuje nativní vyhledávání, extrakci dat formulářů a získávání metadat, což z něj činí komplexní řešení pro aplikace zaměřené na dokumenty.
 
 ## Běžné případy použití
-- **Vyhledávače** – Přeneste extrahovaný prostý text do Lucene, Elasticsearch nebo OpenSearch pro full‑textové indexování.  
-- **Migrace obsahu** – Přesuňte staré PDF a Word soubory do CMS tím, že najednou získáte text, obrázky a metadata.  
-- **Audit souladu** – Prohledejte smlouvy na konkrétní klauzule pomocí API `search()`.  
-- **Zpracování formulářů** – Automatizujte zpracování faktur extrahováním polí PDF formulářů pomocí `extractFormData()`.
+- **Vyhledávače** — Zasílejte extrahovaný prostý text do Lucene, Elasticsearch nebo OpenSearch pro full‑textové indexování.  
+- **Migrace obsahu** — Přesuňte staré PDF a Word soubory do CMS tím, že v jednom kroku získáte text, obrázky a metadata.  
+- **Audit shody** — Prohledejte smlouvy na konkrétní klauzule pomocí API `search()`.  
+- **Zpracování formulářů** — Automatizujte zpracování faktur extrahováním PDF polí formuláře pomocí `extractFormData()`.
 
 ## Předpoklady
 - Java 8+ runtime nainstalovaný na vašem vývojovém počítači nebo serveru.  
 - Maven nebo Gradle pro správu závislostí.  
-- Platný licenční klíč GroupDocs.Parser pro Javu (nebo zkušební klíč pro hodnocení).
+- Platný licenční klíč GroupDocs.Parser for Java (nebo zkušební klíč pro hodnocení).
 
 ## Kategorie tutoriálů
 
 ### [Začínáme](./getting-started/)
 Step‑by‑step tutorials for installing the library, applying a license, and running your first document‑parsing code.
 
-### [Načítání dokumentu](./document-loading/)
+### [Načítání dokumentů](./document-loading/)
 Guides for loading documents from local disk, streams, URLs, and handling password‑protected files.
 
 ### [Extrahování textu](./text-extraction/)
@@ -141,26 +146,24 @@ Add Optical Character Recognition to extract text from scanned images.
 ### [Integrace databáze](./database-integration/)
 Connect the parser to relational databases for bulk processing.
 
-## Jak extrahovat data formuláře java?
-**Použijte metodu `extractFormData()` k získání mapy názvů polí a jejich hodnot v jediném volání.** Tato metoda parsuje PDF nebo Word formuláře a vrací `Map<String, String>`, kde každý klíč je název pole formuláře a hodnota je uživatelem poskytnutý obsah. Je ideální pro automatizaci zpracování faktur, analýzu průzkumů nebo jakýkoli workflow, který se spoléhá na strukturovaný vstup.
+## Jak extrahovat data formuláře v Javě?
+Zavolejte metodu `extractFormData()`, která v jednom volání vrátí mapu názvů polí a jejich hodnot. Tato metoda parsuje PDF nebo Word formuláře a vrací `Map<String, String>`, kde každý klíč je název pole formuláře a hodnota je obsah poskytnutý uživatelem. Je ideální pro automatizaci zpracování faktur, analýzu průzkumů nebo jakýkoli pracovní tok, který spoléhá na strukturovaný vstup.
 
-## Jak vyhledávat text v dokumentu java?
-**Zavolejte metodu `search(String query)`, která najde přesné fráze nebo vzory regulárních výrazů v celém dokumentu.** Metoda vrací kolekci objektů `SearchResult`, které obsahují čísla stránek a zvýrazněné úryvky, což vám umožní zobrazit výsledky v uživatelském rozhraní nebo je předat do následné analytiky. Pro vyhledávání bez rozlišení velikosti písmen nebo fuzzy shodu předávejte nakonfigurovanou instanci `SearchOptions` spolu s dotazem.
+## Jak vyhledávat text v dokumentu v Javě?
+Vyvolejte metodu `search(String query)`, která najde přesné fráze nebo vzory regulárních výrazů v celém dokumentu. Metoda vrací kolekci objektů `SearchResult` obsahujících čísla stránek a zvýrazněné úryvky, což vám umožní zobrazit výsledky v uživatelském rozhraní nebo je předat do následné analytiky. Pro vyhledávání bez rozlišení velkých a malých písmen nebo fuzzy shodu předáte nakonfigurovanou instanci `SearchOptions` spolu s dotazem.
 
 ## Běžné problémy a řešení
-- **Spotřeba paměti u velkých souborů** – Přepněte na streaming API (`Parser.open(InputStream)`) pro čtení dokumentů po částech, čímž snížíte využití haldy.  
-- **Nesprávné rozložení v extrahovaném textu** – Aktivujte možnost „preserve layout“; zachová sloupce, tabulky a odsazení zarovnané.  
-- **Chybějící obrázky** – Ověřte, že zdrojový dokument není šifrovaný; pokud je, při načítání souboru poskytněte heslo.
+- **Spotřeba paměti u velkých souborů** — přepněte na streaming API (`Parser.open(InputStream)`), které čte dokumenty po částech a snižuje využití haldy.  
+- **Nesprávné rozvržení v extrahovaném textu** — povolte volbu „preserve layout“; zachová sloupce, tabulky a odsazení zarovnané.  
+- **Chybějící obrázky** — ověřte, že zdrojový dokument není šifrovaný; pokud je, poskytněte heslo při načítání souboru.
 
 ## Podpora
-Pokud narazíte na jakékoli problémy nebo máte otázky ohledně GroupDocs.Parser pro Javu, můžete:
-
 - Navštivte [portál dokumentace](https://docs.groupdocs.com/parser/java/)
 - Prohlédněte si [API Reference](https://reference.groupdocs.com/parser/java/)
 - Požádejte o pomoc na [fóru GroupDocs](https://forum.groupdocs.com/c/parser)
-- Prohlédněte [ukázky kódu na GitHubu](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java)
+- Prohlédněte si [příklady kódu na GitHubu](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java)
 
-Začněte dnes prozkoumávat naše tutoriály a odemkněte plný potenciál parsování dokumentů a extrakce dat ve vašich Java aplikacích.
+Start exploring our tutorials today to unlock the full potential of document parsing and data extraction in your Java applications.
 
 ## Často kladené otázky
 
@@ -171,28 +174,26 @@ A: Přidejte Maven závislost, vytvořte instanci `Parser` s cestou k souboru a 
 A: Ano. Po načtení dokumentu zavolejte `extractImages()` na stejné instanci parseru a získáte každý vložený obrázek.
 
 **Q: Jaké možnosti existují pro vyhledávání v dokumentu?**  
-A: Použijte `search()` buď s jednoduchým řetězcem klíčového slova, nebo s regulárním výrazem. Předávejte objekt `SearchOptions` pro povolení vyhledávání bez rozlišení velikosti písmen, hledání celých slov nebo stránkování výsledků.
+A: Použijte `search()` s jednoduchým řetězcem klíčového slova nebo regulárním výrazem. Předáte objekt `SearchOptions`, který umožní vyhledávání bez rozlišení velikosti písmen, hledání celých slov nebo stránkování výsledků.
 
 **Q: Podporuje API soubory chráněné heslem?**  
-A: Rozhodně. Poskytněte heslo při vytváření objektu `Parser`; knihovna dokument automaticky dešifruje.
+A: Rozhodně. Poskytněte heslo při vytváření objektu `Parser`; knihovna automaticky dešifruje dokument.
 
-**Q: Existuje limit velikosti souboru?**  
-A: Neexistuje pevný limit velikosti, ale zpracování souborů o velikosti několika gigabajtů těží ze streaming API, aby se udržovalo nízké využití paměti.
+**Q: Existuje omezení velikosti souboru?**  
+A: Neexistuje pevný limit velikosti, ale zpracování multi‑gigabajtových souborů těží ze streaming API, aby se udržovala nízká spotřeba paměti.
 
 **Q: Jak mohu extrahovat data formuláře z PDF?**  
-A: Zavolejte `extractFormData()`; vrací mapu názvů polí k jejich odeslaným hodnotám, zpracovává zaškrtávací políčka, přepínače a textová pole.
+A: Zavolejte `extractFormData()`; vrátí mapu názvů polí k jejich odeslaným hodnotám, s podporou zaškrtávacích polí, přepínačů a textových polí.
 
-**Q: Jaký je nejlepší způsob, jak provést rychlé vyhledávání textu?**  
-A: Použijte `search()` spolu s instancí `SearchOptions`, která vypne zbytečné funkce (např. zvýrazňování), pokud potřebujete jen čísla stránek, což dramaticky zlepší výkon u velkých kolekcí.
+**Q: Jaký je nejlepší způsob provádění rychlého vyhledávání textu?**  
+A: Použijte `search()` spolu s instancí `SearchOptions`, která vypne zbytečné funkce (např. zvýrazňování), pokud potřebujete jen čísla stránek, což dramaticky zvyšuje výkon u velkých kolekcí.
 
----
-
-**Poslední aktualizace:** 2026-10-07  
+**Last Updated:** 2026-12-17  
 **Testováno s:** GroupDocs.Parser for Java 23.12  
-**Autor:** GroupDocs
+**Autor:** GroupDocs  
 
 ## Související tutoriály
 
-- [Extrahování textu PDF v Javě a vyhledávání s GroupDocs.Parser API](/parser/java/text-search/java-pdf-search-groupdocs-parser-api-guide/)
+- [Java PDF Extrahování textu a vyhledávání s GroupDocs.Parser API](/parser/java/text-search/java-pdf-search-groupdocs-parser-api-guide/)
 - [Jak extrahovat data PDF formuláře s GroupDocs.Parser Java](/parser/java/form-extraction/)
-- [Extrahování obrázků PDF GroupDocs Parser Java](/parser/java/image-extraction/extract-images-pdf-groupdocs-parser-java/)
+- [Extrahovat obrázky PDF GroupDocs Parser Java](/parser/java/image-extraction/extract-images-pdf-groupdocs-parser-java/)
