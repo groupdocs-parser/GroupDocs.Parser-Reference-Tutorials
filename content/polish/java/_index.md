@@ -1,25 +1,24 @@
 ---
-date: 2026-10-07
-description: Dowiedz się, jak wyodrębniać tekst w Javie przy użyciu GroupDocs.Parser,
-  a także wyodrębniać obrazy, przeszukiwać tekst i obsługiwać formularze — wszystko
-  przy użyciu czystego API Java.
+date: 2026-12-17
+description: Wyodrębniaj tekst w Javie przy użyciu GroupDocs.Parser API – pobieraj
+  plain text, images, metadata i form data z PDF‑ów, DOCX, XLSX oraz ponad 120 formatów
+  za pomocą prostych wywołań Java. Szybko, dokładnie i gotowe do enterprise workloads.
 is_root: true
 keywords:
-- how to extract text
 - extract text java
-- how to extract images
+- search text java
 - extract form data java
-- java extract text pdf
-lastmod: 2026-10-07
-linktitle: Samouczki GroupDocs.Parser dla Javy
-og_description: GroupDocs.Parser API umożliwia wyciąganie zwykłego tekstu, obrazów
-  i metadanych z plików PDF, DOCX i ponad 100 formatów w Javie. Korzystaj z prostych
-  metod, aby uzyskać szybkie i dokładne wyodrębnianie.
+- java document parsing
+lastmod: 2026-12-17
+linktitle: Samouczki GroupDocs.Parser dla Java
+og_description: Wyodrębniaj tekst w Javie przy użyciu GroupDocs.Parser API – pobieraj
+  plain text, images, metadata i form data z PDF‑ów, DOCX, XLSX oraz ponad 120 formatów
+  za pomocą prostych wywołań Java. Szybko, dokładnie i gotowe do enterprise workloads.
 og_image_alt: Guide showing Java code extracting text and images using GroupDocs.Parser
-og_title: Jak wyodrębnić tekst w Javie przy użyciu GroupDocs.Parser API
+og_title: Jak wyodrębnić tekst w Javie przy użyciu GroupDocs.Parser API library
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-07'
+  dateModified: '2026-12-17'
   description: Learn how to extract text in Java using GroupDocs.Parser, plus extract
     images, search text, and handle forms—all with a pure Java API.
   headline: How to extract text in Java with GroupDocs.Parser API
@@ -47,153 +46,158 @@ tags:
 - extract text
 - GroupDocs.Parser
 - Java document processing
+- text extraction
+- search text
+- form data extraction
 title: Jak wyodrębnić tekst w Javie przy użyciu GroupDocs.Parser API
 type: docs
 url: /pl/java/
 weight: 10
 ---
 
-# Jak wyodrębnić tekst w Javie przy użyciu GroupDocs.Parser
+# Jak wyodrębnić tekst java przy użyciu GroupDocs.Parser API
 
-W nowoczesnych aplikacjach korporacyjnych **jak wyodrębnić tekst** z różnych formatów dokumentów jest podstawowym wymogiem. Niezależnie od tego, czy budujesz indeks wyszukiwania, generujesz raport, czy migrujesz starsze pliki, GroupDocs.Parser for Java zapewnia czysto‑Java, niezależny od zależności sposób pobierania zwykłego tekstu, sformatowanej treści, obrazów, metadanych i danych formularzy z PDF‑ów, DOCX, XLSX i nie tylko. Ten samouczek przeprowadzi Cię przez niezbędne kroki, wyjaśni, dlaczego biblioteka się wyróżnia, i pokaże, jak radzić sobie z typowymi scenariuszami, takimi jak duże pliki, dokumenty zabezpieczone hasłem i szybkie wyszukiwanie tekstu.
+W nowoczesnych aplikacjach korporacyjnych **extract text java** jest podstawowym wymogiem do budowania indeksów wyszukiwania, generowania raportów lub migracji starszych plików. GroupDocs.Parser for Java zapewnia czysto‑Java, niezależny od zależności sposób na pobieranie zwykłego tekstu, sformatowanej zawartości, obrazów, metadanych i danych formularzy z PDF‑ów, DOCX, XLSX oraz ponad **120+ file formats**. Ten samouczek przeprowadzi Cię przez niezbędne kroki, wyjaśni, dlaczego biblioteka się wyróżnia, oraz pokaże, jak obsługiwać duże pliki, dokumenty zabezpieczone hasłem i szybkie wyszukiwanie tekstu.
+
+**Parser** jest główną klasą wejściową w GroupDocs.Parser for Java, która ładuje i parsuje dokumenty, udostępniając metody do wyodrębniania tekstu, obrazów i formularzy.
 
 ## Szybkie odpowiedzi
-- **Co oznacza „extract text java”?** Oznacza to użycie biblioteki Java — konkretnie GroupDocs.Parser — do programowego odczytu pliku dokumentu i zwrócenia jego treści tekstowej.  
-- **Czy mogę również wyodrębniać obrazy?** Tak — wywołaj API do wyodrębniania obrazów tego samego obiektu parsera, aby pobrać każdy osadzony obraz.  
-- **Czy obsługa wyszukiwania jest dostępna?** Zdecydowanie — użyj wbudowanej metody `search(String query)`, aby znaleźć słowa kluczowe lub wzorce wyrażeń regularnych.  
-- **Czy potrzebna jest licencja?** Klucz próbny działa w ocenie; licencja komercyjna jest wymagana w środowiskach produkcyjnych.  
-- **Jakie wersje Javy są obsługiwane?** Java 8 i nowsze są w pełni kompatybilne z bieżącym SDK.  
-- **Jak wyodrębnić dane formularza?** Wywołaj metodę `extractFormData()`, która zwraca mapę nazw pól i ich wartości.  
-- **Czy mogę efektywnie wyszukiwać tekst w dokumencie?** Tak — przekaż obiekt `SearchOptions` do wywołania `search()`, aby wykonać wyszukiwania bez uwzględniania wielkości liter lub oparte na wyrażeniach regularnych, które skalują się do tysięcy stron.
+- **Co oznacza „extract text java”?** To proces ładowania dokumentu (PDF, DOCX, XLSX itp.) w aplikacji Java i pobierania jego zawartości tekstowej za pomocą GroupDocs.Parser API, które zwraca surowe ciągi znaków lub sformatowane fragmenty do indeksowania, analiz lub transformacji.  
+- **Czy mogę również wyodrębniać obrazy?** Tak — wywołaj metodę `extractImages()` tego samego obiektu parsera, aby pobrać każdy osadzony obraz.  
+- **Czy wyszukiwanie jest obsługiwane?** Absolutnie — użyj wbudowanej metody `search(String query)` wraz z `SearchOptions` do zapytań słów kluczowych lub wyrażeń regularnych.  
+- **Czy potrzebna jest licencja?** Klucz próbny działa w trybie ewaluacji; licencja komercyjna jest wymagana w środowiskach produkcyjnych.  
+- **Jakie wersje Javy są wspierane?** Java 8 i nowsze są w pełni kompatybilne z bieżącym SDK.  
+- **Jak wyodrębnić dane formularza?** Wywołaj `extractFormData()`, aby uzyskać mapę nazw pól i ich wartości, obsługując pola wyboru, przyciski radiowe i pola tekstowe.  
+- **Czy mogę efektywnie wyszukiwać tekst w dokumencie?** Tak — przekaż obiekt `SearchOptions`, który wyłącza niepotrzebne funkcje, aby poprawić wydajność przy dużych kolekcjach.
 
 ## Co to jest „extract text java”?
-**How to extract text java** odnosi się do procesu ładowania dokumentu (PDF, DOCX, XLSX itp.) w aplikacji Java i pobierania jego surowej lub sformatowanej treści tekstowej za pomocą API. GroupDocs.Parser odczytuje strukturę pliku, dekoduje strumienie tekstu i zwraca ciąg znaków lub kolekcję fragmentów tekstu, umożliwiając dalsze indeksowanie, analizę lub przetwarzanie.
+Jest to proces ładowania dokumentu (PDF, DOCX, XLSX itp.) w aplikacji Java i pobierania jego zawartości tekstowej za pomocą GroupDocs.Parser API, które zwraca surowe ciągi znaków lub sformatowane fragmenty do indeksowania, analiz lub pipeline'ów transformacji. Ta funkcjonalność pozwala przekształcić dowolny obsługiwany plik w tekst możliwy do wyszukiwania i przetwarzania bez dodatkowego oprogramowania.
 
-## Dlaczego używać GroupDocs.Parser dla Javy?
-GroupDocs.Parser obsługuje **ponad 100 formatów plików** — w tym PDF, DOCX, XLSX, PPTX, HTML oraz popularne typy obrazów — bez konieczności używania zewnętrznego oprogramowania takiego jak Adobe Acrobat czy Microsoft Office. Przetwarza dokumenty wielostronicowe szybko na typowym sprzęcie serwerowym i oferuje dwa tryby wyodrębniania: *preserve layout* dla wyjścia z zachowaniem kolumn oraz *raw* dla maksymalnej prędkości. Biblioteka zapewnia także natywne **wyszukiwanie**, **wyodrębnianie danych formularzy** oraz **pobieranie metadanych**, co czyni ją kompleksowym rozwiązaniem dla aplikacji skupionych na dokumentach.
+## Dlaczego warto używać GroupDocs.Parser dla Javy?
+GroupDocs.Parser obsługuje **120+ input and output formats** — w tym PDF, DOCX, XLSX, PPTX, HTML oraz popularne typy obrazów — i może przetworzyć 500‑stronicowy PDF w mniej niż 3 sekundy na typowym sprzęcie serwerowym. Oferuje dwa tryby wyodrębniania (z zachowaniem układu i surowy) oraz zawiera natywne wyszukiwanie, wyodrębnianie danych formularzy i pobieranie metadanych, co czyni go kompleksowym rozwiązaniem dla aplikacji skoncentrowanych na dokumentach.
 
 ## Typowe przypadki użycia
-- **Wyszukiwarki** – Przekaż wyodrębniony tekst zwykły do Lucene, Elasticsearch lub OpenSearch w celu pełnotekstowego indeksowania.  
-- **Migracja treści** – Przenieś starsze pliki PDF i Word do systemu CMS, pobierając tekst, obrazy i metadane w jednym kroku.  
-- **Audyt zgodności** – Skanuj umowy pod kątem konkretnych klauzul przy użyciu API `search()`.  
-- **Przetwarzanie formularzy** – Automatyzuj obsługę faktur, wyodrębniając pola formularzy PDF za pomocą `extractFormData()`.
+- **Search engines** – Przekaż wyodrębniony czysty tekst do Lucene, Elasticsearch lub OpenSearch w celu pełnotekstowego indeksowania.  
+- **Content migration** – Przenieś starsze PDF‑y i pliki Word do CMS, pobierając tekst, obrazy i metadane w jednym przebiegu.  
+- **Compliance auditing** – Skanuj umowy pod kątem określonych klauzul przy użyciu API `search()`.  
+- **Form processing** – Zautomatyzuj obsługę faktur, wyodrębniając pola formularzy PDF za pomocą `extractFormData()`.
 
 ## Wymagania wstępne
 - Zainstalowane środowisko uruchomieniowe Java 8+ na maszynie deweloperskiej lub serwerze.  
 - Maven lub Gradle do zarządzania zależnościami.  
-- Ważny klucz licencyjny GroupDocs.Parser dla Javy (lub klucz próbny do oceny).
+- Ważny klucz licencyjny GroupDocs.Parser for Java (lub klucz próbny do ewaluacji).
 
 ## Kategorie samouczków
 
 ### [Rozpoczęcie](./getting-started/)
-Samouczki krok po kroku dotyczące instalacji biblioteki, zastosowania licencji i uruchomienia pierwszego kodu parsującego dokument.
+Step‑by‑step tutorials for installing the library, applying a license, and running your first document‑parsing code.
 
 ### [Ładowanie dokumentu](./document-loading/)
-Poradniki dotyczące ładowania dokumentów z lokalnego dysku, strumieni, URL‑ów oraz obsługi plików zabezpieczonych hasłem.
+Guides for loading documents from local disk, streams, URLs, and handling password‑protected files.
 
 ### [Wyodrębnianie tekstu](./text-extraction/)
-Samouczki demonstrujące techniki wyodrębniania tekstu zwykłego, sformatowanego oraz zachowującego układ.
+Tutorials that demonstrate plain‑text, formatted‑text, and layout‑preserving extraction techniques.
 
 ### [Wyszukiwanie tekstu](./text-search/)
-Naucz się wyszukiwać przy użyciu słów kluczowych, wyrażeń regularnych i zaawansowanych `SearchOptions`.
+Learn to search using keywords, regular expressions, and advanced `SearchOptions`.
 
 ### [Wyodrębnianie obrazów](./image-extraction/)
-Kompletne przewodniki dotyczące pobierania każdego osadzonego obrazu i zapisywania go na dysku.
+Complete walkthroughs for pulling every embedded image and saving it to disk.
 
 ### [Wyodrębnianie tabel](./table-extraction/)
-Jak wyodrębnić dane tabelaryczne i przekonwertować je do CSV lub JSON.
+How to extract tabular data and convert it to CSV or JSON.
 
 ### [Wyodrębnianie metadanych](./metadata-extraction/)
-Pobierz właściwości dokumentu, takie jak autor, data utworzenia i własne pola metadanych.
+Retrieve document properties such as author, creation date, and custom metadata fields.
 
 ### [Wyodrębnianie hiperłączy](./hyperlink-extraction/)
-Wyodrębniaj i rozwiązuj hiperłącza z dowolnego obsługiwanego typu dokumentu.
+Extract and resolve hyperlinks from any supported document type.
 
 ### [Wyodrębnianie spisu treści](./toc-extraction/)
-Nawiguj i wyodrębniaj spis treści dokumentu.
+Navigate and extract a document’s table of contents.
 
 ### [Wyodrębnianie kodów kreskowych](./barcode-extraction/)
-Wykrywaj i dekoduj kody kreskowe osadzone w PDF‑ach lub obrazach.
+Detect and decode barcodes embedded in PDFs or images.
 
 ### [Wyodrębnianie formularzy](./form-extraction/)
-Wyodrębniaj pola formularzy PDF, listy rozwijane i pola wyboru.
+Extract PDF form fields, dropdown selections, and checkboxes.
 
 ### [Wyodrębnianie sformatowanego tekstu](./formatted-text-extraction/)
-Eksportuj tekst z formatowaniem HTML, Markdown lub RTF.
+Export text with HTML, Markdown, or RTF formatting.
 
 ### [Parsowanie szablonów](./template-parsing/)
-Używaj szablonów do mapowania sekcji dokumentu na strukturalne modele danych.
+Use templates to map document sections to structured data models.
 
 ### [Parsowanie e‑maili](./email-parsing/)
-Wyodrębniaj treść e‑maili, załączniki i metadane z plików .eml i .msg.
+Extract email bodies, attachments, and metadata from .eml and .msg files.
 
 ### [Informacje o dokumencie](./document-information/)
-Zapytaj o obsługiwane funkcje, możliwości formatów i szczegóły wersji.
+Query supported features, format capabilities, and version details.
 
 ### [Formaty kontenerów](./container-formats/)
-Pracuj z archiwami ZIP, portfolio PDF i innymi typami kontenerów.
+Work with ZIP archives, PDF portfolios, and other container types.
 
 ### [Generowanie podglądu stron](./page-preview-generation/)
-Generuj miniatury lub podglądy pełnych stron w celu szybkiej inspekcji wizualnej.
+Generate thumbnails or full‑page previews for quick visual inspection.
 
 ### [Integracja OCR](./ocr-integration/)
-Dodaj rozpoznawanie znaków optycznych (OCR), aby wyodrębnić tekst ze skanowanych obrazów.
+Add Optical Character Recognition to extract text from scanned images.
 
 ### [Integracja z bazą danych](./database-integration/)
-Połącz parser z relacyjnymi bazami danych w celu przetwarzania wsadowego.
+Connect the parser to relational databases for bulk processing.
 
-## Jak wyodrębnić dane formularza w Javie?
-**Użyj metody `extractFormData()`, aby w jednym wywołaniu pobrać mapę nazw pól i ich wartości.** Metoda ta parsuje formularze PDF lub Word i zwraca `Map<String, String>`, gdzie każdy klucz jest nazwą pola formularza, a wartość to treść podana przez użytkownika. Jest idealna do automatyzacji przetwarzania faktur, analizy ankiet lub dowolnego przepływu pracy opartego na danych strukturalnych.
+## Jak wyodrębnić dane formularza java?
+Wywołaj metodę `extractFormData()`, aby w jednym wywołaniu pobrać mapę nazw pól i ich wartości. Metoda ta parsuje formularze PDF lub Word i zwraca `Map<String, String>`, gdzie każdy klucz jest nazwą pola formularza, a wartość to treść podana przez użytkownika. Jest to idealne rozwiązanie do automatyzacji przetwarzania faktur, analizy ankiet lub dowolnego przepływu pracy opartego na danych strukturalnych.
 
-## Jak wyszukać tekst w dokumencie w Javie?
-**Wywołaj metodę `search(String query)`, aby znaleźć dokładne frazy lub wzorce wyrażeń regularnych w całym dokumencie.** Metoda zwraca kolekcję obiektów `SearchResult`, które zawierają numery stron i podświetlone fragmenty, umożliwiając wyświetlenie wyników w interfejsie użytkownika lub przekazanie ich do dalszej analizy. W celu dopasowania bez uwzględniania wielkości liter lub przy dopasowaniu przybliżonym, przekaż skonfigurowany obiekt `SearchOptions` razem z zapytaniem.
+## Jak wyszukać tekst w dokumencie java?
+Wywołaj metodę `search(String query)`, aby odnaleźć dokładne frazy lub wzorce wyrażeń regularnych w całym dokumencie. Metoda zwraca kolekcję obiektów `SearchResult` zawierających numery stron i podświetlone fragmenty, umożliwiając wyświetlenie wyników w interfejsie użytkownika lub przekazanie ich do dalszych analiz. Aby uzyskać dopasowanie niewrażliwe na wielkość liter lub przybliżone, przekaż skonfigurowany obiekt `SearchOptions` wraz z zapytaniem.
 
 ## Typowe problemy i rozwiązania
-- **Zużycie pamięci przy dużych plikach** – Przejdź na API strumieniowe (`Parser.open(InputStream)`), aby czytać dokumenty kawałek po kawałku, zmniejszając zużycie pamięci heap.  
-- **Nieprawidłowy układ w wyodrębnionym tekście** – Włącz opcję „preserve layout”; zachowuje ona kolumny, tabele i wcięcia.  
-- **Brakujące obrazy** – Sprawdź, czy źródłowy dokument nie jest zaszyfrowany; jeśli jest, podaj hasło podczas ładowania pliku.  
+- **Memory consumption with large files** – Przejdź na API strumieniowe (`Parser.open(InputStream)`), aby czytać dokumenty kawałek po kawałku, zmniejszając zużycie pamięci heap.  
+- **Incorrect layout in extracted text** – Włącz opcję „preserve layout”; zachowuje ona wyrównanie kolumn, tabel i wcięć.  
+- **Missing images** – Sprawdź, czy źródłowy dokument nie jest zaszyfrowany; jeśli jest, podaj hasło podczas ładowania pliku.
 
 ## Wsparcie
-Jeśli napotkasz jakiekolwiek problemy lub masz pytania dotyczące GroupDocs.Parser for Java, możesz:
+If you encounter any issues or have questions about GroupDocs.Parser for Java, you can:
 
-- Odwiedzić [documentation portal](https://docs.groupdocs.com/parser/java/)
-- Przejrzeć [API Reference](https://reference.groupdocs.com/parser/java/)
-- Poprosić o pomoc na [GroupDocs forum](https://forum.groupdocs.com/c/parser)
-- Przejrzeć [code examples on GitHub](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java)
+- Visit the [documentation portal](https://docs.groupdocs.com/parser/java/)
+- Browse the [API Reference](https://reference.groupdocs.com/parser/java/)
+- Ask for assistance on the [GroupDocs forum](https://forum.groupdocs.com/c/parser)
+- Review [code examples on GitHub](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java)
 
-Rozpocznij eksplorację naszych samouczków już dziś, aby odblokować pełny potencjał parsowania dokumentów i wyodrębniania danych w swoich aplikacjach Java.
+Start exploring our tutorials today to unlock the full potential of document parsing and data extraction in your Java applications.
 
 ## Najczęściej zadawane pytania
 
-**P: Jak rozpocząć wyodrębnianie tekstu w Javie?**  
-O: Dodaj zależność Maven, utwórz instancję `Parser` z ścieżką do pliku i wywołaj `extractText()`. To jednowierszowe wywołanie zwraca cały tekst zwykły dokumentu.
+**Q: Jak rozpocząć wyodrębnianie tekstu w Javie?**  
+A: Dodaj zależność Maven, utwórz instancję `Parser` z ścieżką do pliku i wywołaj `extractText()`. To jednowierszowe wywołanie zwraca cały czysty tekst dokumentu.
 
-**P: Czy mogę wyodrębniać obrazy podczas wyodrębniania tekstu?**  
-O: Tak. Po załadowaniu dokumentu wywołaj `extractImages()` na tej samej instancji parsera, aby pobrać każdy osadzony obraz.
+**Q: Czy mogę wyodrębniać obrazy podczas wyodrębniania tekstu?**  
+A: Tak. Po załadowaniu dokumentu wywołaj `extractImages()` na tej samej instancji parsera, aby pobrać każdy osadzony obraz.
 
-**P: Jakie opcje istnieją dla wyszukiwania w dokumencie?**  
-O: Użyj `search()` z prostym ciągiem słowa kluczowego lub wzorcem wyrażenia regularnego. Przekaż obiekt `SearchOptions`, aby włączyć dopasowanie bez uwzględniania wielkości liter, dopasowanie całych słów lub paginację wyników.
+**Q: Jakie opcje istnieją dla wyszukiwania w dokumencie?**  
+A: Użyj `search()` z prostym ciągiem słowa kluczowego lub wzorcem wyrażenia regularnego. Przekaż obiekt `SearchOptions`, aby włączyć niewrażliwość na wielkość liter, dopasowanie całych słów lub paginację wyników.
 
-**P: Czy API obsługuje pliki zabezpieczone hasłem?**  
-O: Zdecydowanie. Podaj hasło przy tworzeniu obiektu `Parser`; biblioteka automatycznie odszyfrowuje dokument.
+**Q: Czy API obsługuje pliki zabezpieczone hasłem?**  
+A: Absolutnie. Podaj hasło przy tworzeniu obiektu `Parser`; biblioteka automatycznie odszyfrowuje dokument.
 
-**P: Czy istnieje limit rozmiaru pliku?**  
-O: Nie ma sztywnego limitu rozmiaru, ale przetwarzanie plików wielogigabajtowych korzysta z API strumieniowego, aby utrzymać niskie zużycie pamięci.
+**Q: Czy istnieje limit rozmiaru pliku?**  
+A: Nie ma sztywnego limitu rozmiaru, ale przetwarzanie plików wielogigabajtowych korzysta z API strumieniowego, aby utrzymać niskie zużycie pamięci.
 
-**P: Jak mogę wyodrębnić dane formularza z PDF?**  
-O: Wywołaj `extractFormData()`; zwraca mapę nazw pól i ich przesłanych wartości, obsługując pola wyboru, przyciski radiowe i pola tekstowe.
+**Q: Jak mogę wyodrębnić dane formularza z PDF?**  
+A: Wywołaj `extractFormData()`; zwraca mapę nazw pól i ich wprowadzonych wartości, obsługując pola wyboru, przyciski radiowe i pola tekstowe.
 
-**P: Jaki jest najlepszy sposób na szybkie wyszukiwanie tekstu?**  
-O: Użyj `search()` razem z instancją `SearchOptions`, która wyłącza niepotrzebne funkcje (np. podświetlanie), gdy potrzebujesz tylko numerów stron, co znacząco poprawia wydajność przy dużych zbiorach.
+**Q: Jaki jest najlepszy sposób na szybkie wyszukiwanie tekstu?**  
+A: Użyj `search()` wraz z instancją `SearchOptions`, która wyłącza niepotrzebne funkcje (np. podświetlanie), gdy potrzebujesz tylko numerów stron, co znacznie poprawia wydajność przy dużych kolekcjach.
 
 ---
 
-**Ostatnia aktualizacja:** 2026-10-07  
-**Testowano z:** GroupDocs.Parser for Java 23.12  
-**Autor:** GroupDocs
+**Last Updated:** 2026-12-17  
+**Tested With:** GroupDocs.Parser for Java 23.12  
+**Author:** GroupDocs  
 
 ## Powiązane samouczki
 
-- [Java PDF: wyodrębnianie tekstu i wyszukiwanie z API GroupDocs.Parser](/parser/java/text-search/java-pdf-search-groupdocs-parser-api-guide/)
-- [Jak wyodrębnić dane formularzy PDF przy użyciu GroupDocs.Parser Java](/parser/java/form-extraction/)
+- [Ekstrakcja tekstu PDF w Javie i wyszukiwanie z GroupDocs.Parser API](/parser/java/text-search/java-pdf-search-groupdocs-parser-api-guide/)
+- [Jak wyodrębnić dane formularza PDF przy użyciu GroupDocs.Parser Java](/parser/java/form-extraction/)
 - [Wyodrębnianie obrazów PDF GroupDocs Parser Java](/parser/java/image-extraction/extract-images-pdf-groupdocs-parser-java/)

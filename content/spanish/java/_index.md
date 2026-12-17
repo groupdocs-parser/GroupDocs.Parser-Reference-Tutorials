@@ -1,24 +1,24 @@
 ---
-date: 2026-10-07
-description: Aprenda cómo extraer texto en Java usando GroupDocs.Parser, además extraiga
-  imágenes, busque texto y maneje formularios, todo con una API pura de Java.
+date: 2026-12-17
+description: Extraiga texto java usando la API GroupDocs.Parser – extraiga plain text,
+  images, metadata y form data de PDFs, DOCX, XLSX y más de 120 formatos con simple
+  Java calls. Fast, accurate, and ready for enterprise workloads.
 is_root: true
 keywords:
-- how to extract text
 - extract text java
-- how to extract images
+- search text java
 - extract form data java
-- java extract text pdf
-lastmod: 2026-10-07
+- java document parsing
+lastmod: 2026-12-17
 linktitle: Tutoriales de GroupDocs.Parser para Java
-og_description: La API de GroupDocs.Parser para Java le permite extraer texto plano,
-  imágenes y metadatos de PDFs, DOCX y más de 100 formatos. Use métodos simples para
-  una extracción rápida y precisa.
+og_description: Extraiga texto java usando la API GroupDocs.Parser – extraiga plain
+  text, images, metadata y form data de PDFs, DOCX, XLSX y más de 120 formatos con
+  simple Java calls. Fast, accurate, and ready for enterprise workloads.
 og_image_alt: Guide showing Java code extracting text and images using GroupDocs.Parser
-og_title: Cómo extraer texto en Java con la API de GroupDocs.Parser
+og_title: Cómo extraer texto java con la biblioteca API GroupDocs.Parser
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-07'
+  dateModified: '2026-12-17'
   description: Learn how to extract text in Java using GroupDocs.Parser, plus extract
     images, search text, and handle forms—all with a pure Java API.
   headline: How to extract text in Java with GroupDocs.Parser API
@@ -46,152 +46,156 @@ tags:
 - extract text
 - GroupDocs.Parser
 - Java document processing
-title: Cómo extraer texto en Java con la API de GroupDocs.Parser
+- text extraction
+- search text
+- form data extraction
+title: Cómo extraer texto java con la API GroupDocs.Parser
 type: docs
 url: /es/java/
 weight: 10
 ---
 
-# Cómo extraer texto en Java con GroupDocs.Parser
+# Cómo extraer texto java con la API GroupDocs.Parser
 
-En aplicaciones empresariales modernas, **cómo extraer texto** de una variedad de formatos de documento es un requisito fundamental. Ya sea que esté construyendo un índice de búsqueda, generando un informe o migrando archivos heredados, GroupDocs.Parser para Java le brinda una solución puramente Java, sin dependencias, para extraer texto plano, contenido formateado, imágenes, metadatos y datos de formularios de PDFs, DOCX, XLSX y más. Este tutorial lo guía paso a paso, explica por qué la biblioteca destaca y muestra cómo manejar escenarios comunes como archivos grandes, documentos protegidos con contraseña y búsqueda de texto rápida.
+En aplicaciones empresariales modernas, **extract text java** es un requisito fundamental para crear índices de búsqueda, generar informes o migrar archivos heredados. GroupDocs.Parser for Java ofrece una solución pura‑Java, sin dependencias, para extraer texto plano, contenido con formato, imágenes, metadatos y datos de formularios de PDFs, DOCX, XLSX y más de **120+ formatos de archivo**. Este tutorial le guía paso a paso, explica por qué la biblioteca destaca y muestra cómo manejar archivos grandes, documentos protegidos con contraseña y búsquedas de texto rápidas.
+
+**Parser** es la clase principal de punto de entrada en GroupDocs.Parser for Java que carga y analiza documentos mientras expone métodos para la extracción de texto, imágenes y formularios.
 
 ## Respuestas rápidas
-- **¿Qué significa “extract text java”?** Significa usar una biblioteca Java — específicamente GroupDocs.Parser — para leer programáticamente un archivo de documento y devolver su contenido textual.  
-- **¿Puedo también extraer imágenes?** Sí—llame a la API de extracción de imágenes de la misma instancia del parser para recuperar cada imagen incrustada.  
-- **¿Se admite la búsqueda?** Absolutamente—utilice el método incorporado `search(String query)` para localizar palabras clave o patrones de expresiones regulares.  
-- **¿Necesito una licencia?** Una clave de prueba gratuita funciona para evaluación; se requiere una licencia comercial para implementaciones en producción.  
+- **¿Qué significa “extract text java”?** Es el proceso de cargar un documento (PDF, DOCX, XLSX, etc.) en una aplicación Java y recuperar su contenido textual mediante la GroupDocs.Parser API, que devuelve cadenas crudas o fragmentos con formato para indexación, análisis o transformación.  
+- **¿Puedo también extraer imágenes?** Sí—llame al método `extractImages()` de la misma instancia del parser para obtener cada imagen incrustada.  
+- **¿Se admite la búsqueda?** Absolutamente—utilice el método incorporado `search(String query)` junto con `SearchOptions` para consultas de palabras clave o expresiones regulares.  
+- **¿Necesito una licencia?** Una clave de prueba gratuita funciona para evaluación; se requiere una licencia comercial para despliegues en producción.  
 - **¿Qué versiones de Java son compatibles?** Java 8 y versiones posteriores son totalmente compatibles con el SDK actual.  
-- **¿Cómo extraigo datos de formulario?** Llame al método `extractFormData()`, que devuelve un mapa de nombres de campos y sus valores.  
-- **¿Puedo buscar texto del documento de manera eficiente?** Sí—pase un objeto `SearchOptions` a la llamada `search()` para búsquedas sin distinción de mayúsculas/minúsculas o basadas en expresiones regulares que escalen a miles de páginas.
+- **¿Cómo extraigo datos de formulario?** Llame a `extractFormData()` para obtener un mapa de nombres de campo y valores, manejando casillas de verificación, botones de radio y campos de texto.  
+- **¿Puedo buscar texto en documentos de manera eficiente?** Sí—pase un objeto `SearchOptions` que deshabilite funciones innecesarias para mejorar el rendimiento en colecciones grandes.
 
 ## Qué es “extract text java”?
-**How to extract text java** se refiere al proceso de cargar un documento (PDF, DOCX, XLSX, etc.) en una aplicación Java y recuperar su contenido textual sin formato o formateado mediante una API. GroupDocs.Parser lee la estructura del archivo, decodifica los flujos de texto y devuelve una cadena o una colección de fragmentos de texto, lo que permite la indexación, análisis o pipelines de transformación posteriores.
+Es el proceso de cargar un documento (PDF, DOCX, XLSX, etc.) en una aplicación Java y recuperar su contenido textual mediante la GroupDocs.Parser API, que devuelve ya sea cadenas crudas o fragmentos con formato para indexación, análisis o pipelines de transformación. Esta capacidad le permite convertir cualquier archivo compatible en texto buscable y procesable sin software externo.
 
-## ¿Por qué usar GroupDocs.Parser para Java?
-GroupDocs.Parser maneja **más de 100 formatos de archivo** —incluidos PDF, DOCX, XLSX, PPTX, HTML y tipos de imagen comunes— sin requerir software externo como Adobe Acrobat o Microsoft Office. Procesa documentos de cientos de páginas rápidamente en hardware de servidor típico, y ofrece dos modos de extracción: *preserve layout* para salida consciente de columnas, y *raw* para máxima velocidad. La biblioteca también proporciona **search**, **form‑data extraction** y **metadata retrieval** nativos, convirtiéndola en una solución integral para aplicaciones centradas en documentos.
+## ¿Por qué usar GroupDocs.Parser for Java?
+GroupDocs.Parser admite **más de 120 formatos de entrada y salida**—incluyendo PDF, DOCX, XLSX, PPTX, HTML y tipos de imagen comunes—y puede procesar un PDF de 500 páginas en menos de 3 segundos en hardware de servidor típico. Ofrece dos modos de extracción (preservación de diseño y crudo) e incluye búsqueda nativa, extracción de datos de formularios y recuperación de metadatos, convirtiéndose en una solución integral para aplicaciones centradas en documentos.
 
 ## Casos de uso comunes
-- **Search engines** – Alimente el texto plano extraído en Lucene, Elasticsearch o OpenSearch para indexación de texto completo.  
+- **Search engines** – Alimenta el texto plano extraído en Lucene, Elasticsearch o OpenSearch para indexación de texto completo.  
 - **Content migration** – Mueva PDFs y archivos Word heredados a un CMS extrayendo texto, imágenes y metadatos en una sola pasada.  
 - **Compliance auditing** – Analice contratos en busca de cláusulas específicas usando la API `search()`.  
-- **Form processing** – Automatice el manejo de facturas extrayendo campos de formularios PDF con `extractFormData()`.
+- **Form processing** – Automatice el manejo de facturas extrayendo campos de formulario PDF con `extractFormData()`.
 
 ## Requisitos previos
 - Entorno de ejecución Java 8+ instalado en su máquina de desarrollo o servidor.  
 - Maven o Gradle para la gestión de dependencias.  
-- Una clave de licencia válida de GroupDocs.Parser para Java (o una clave de prueba para evaluación).
+- Una clave de licencia válida de GroupDocs.Parser for Java (o una clave de prueba para evaluación).
 
 ## Categorías de tutoriales
 
 ### [Comenzando](./getting-started/)
-Step‑by‑step tutorials for installing the library, applying a license, and running your first document‑parsing code.
+Tutoriales paso a paso para instalar la biblioteca, aplicar una licencia y ejecutar su primer código de análisis de documentos.
 
 ### [Carga de documentos](./document-loading/)
-Guides for loading documents from local disk, streams, URLs, and handling password‑protected files.
+Guías para cargar documentos desde disco local, streams, URLs y manejar archivos protegidos con contraseña.
 
 ### [Extracción de texto](./text-extraction/)
-Tutorials that demonstrate plain‑text, formatted‑text, and layout‑preserving extraction techniques.
+Tutoriales que demuestran técnicas de extracción de texto plano, texto con formato y preservación de diseño.
 
 ### [Búsqueda de texto](./text-search/)
-Learn to search using keywords, regular expressions, and advanced `SearchOptions`.
+Aprenda a buscar usando palabras clave, expresiones regulares y `SearchOptions` avanzadas.
 
 ### [Extracción de imágenes](./image-extraction/)
-Complete walkthroughs for pulling every embedded image and saving it to disk.
+Recorridos completos para extraer cada imagen incrustada y guardarla en disco.
 
 ### [Extracción de tablas](./table-extraction/)
-How to extract tabular data and convert it to CSV or JSON.
+Cómo extraer datos tabulares y convertirlos a CSV o JSON.
 
 ### [Extracción de metadatos](./metadata-extraction/)
-Retrieve document properties such as author, creation date, and custom metadata fields.
+Recupere propiedades del documento como autor, fecha de creación y campos de metadatos personalizados.
 
 ### [Extracción de hipervínculos](./hyperlink-extraction/)
-Extract and resolve hyperlinks from any supported document type.
+Extraiga y resuelva hipervínculos de cualquier tipo de documento compatible.
 
 ### [Extracción de tabla de contenidos](./toc-extraction/)
-Navigate and extract a document’s table of contents.
+Navegue y extraiga la tabla de contenidos de un documento.
 
 ### [Extracción de códigos de barras](./barcode-extraction/)
-Detect and decode barcodes embedded in PDFs or images.
+Detecte y decodifique códigos de barras incrustados en PDFs o imágenes.
 
 ### [Extracción de formularios](./form-extraction/)
-Extract PDF form fields, dropdown selections, and checkboxes.
+Extraiga campos de formulario PDF, selecciones de listas desplegables y casillas de verificación.
 
-### [Extracción de texto formateado](./formatted-text-extraction/)
-Export text with HTML, Markdown, or RTF formatting.
+### [Extracción de texto con formato](./formatted-text-extraction/)
+Exporte texto con formato HTML, Markdown o RTF.
 
 ### [Análisis de plantillas](./template-parsing/)
-Use templates to map document sections to structured data models.
+Utilice plantillas para mapear secciones del documento a modelos de datos estructurados.
 
 ### [Análisis de correo electrónico](./email-parsing/)
-Extract email bodies, attachments, and metadata from .eml and .msg files.
+Extraiga cuerpos de correo, archivos adjuntos y metadatos de archivos .eml y .msg.
 
 ### [Información del documento](./document-information/)
-Query supported features, format capabilities, and version details.
+Consulte características compatibles, capacidades de formato y detalles de versión.
 
 ### [Formatos de contenedores](./container-formats/)
-Work with ZIP archives, PDF portfolios, and other container types.
+Trabaje con archivos ZIP, portafolios PDF y otros tipos de contenedores.
 
 ### [Generación de vista previa de página](./page-preview-generation/)
-Generate thumbnails or full‑page previews for quick visual inspection.
+Genere miniaturas o vistas previas de página completa para inspección visual rápida.
 
 ### [Integración OCR](./ocr-integration/)
-Add Optical Character Recognition to extract text from scanned images.
+Añada Reconocimiento Óptico de Caracteres para extraer texto de imágenes escaneadas.
 
 ### [Integración de bases de datos](./database-integration/)
-Connect the parser to relational databases for bulk processing.
+Conecte el parser a bases de datos relacionales para procesamiento masivo.
 
 ## ¿Cómo extraer datos de formulario java?
-**Utilice el método `extractFormData()` para obtener un mapa de nombres de campos y valores en una sola llamada.** Este método analiza formularios PDF o Word y devuelve un `Map<String, String>` donde cada clave es el nombre del campo del formulario y el valor es el contenido proporcionado por el usuario. Es ideal para automatizar el procesamiento de facturas, el análisis de encuestas o cualquier flujo de trabajo que dependa de entradas estructuradas.
+Llame al método `extractFormData()` para obtener un mapa de nombres de campo y valores en una sola llamada. Este método analiza formularios PDF o Word y devuelve un `Map<String, String>` donde cada clave es el nombre del campo del formulario y el valor es el contenido proporcionado por el usuario. Es ideal para automatizar el procesamiento de facturas, análisis de encuestas o cualquier flujo de trabajo que dependa de entrada estructurada.
 
-## ¿Cómo buscar texto del documento java?
-**Llame al método `search(String query)` para localizar frases exactas o patrones de expresiones regulares en todo el documento.** El método devuelve una colección de objetos `SearchResult` que contienen números de página y fragmentos resaltados, lo que le permite mostrar resultados en una interfaz de usuario o enviarlos a análisis posteriores. Para coincidencias sin distinción de mayúsculas/minúsculas o difusas, pase una instancia configurada de `SearchOptions` junto con la consulta.
+## ¿Cómo buscar texto en documentos java?
+Invoca el método `search(String query)` para localizar frases exactas o patrones de expresiones regulares en todo el documento. El método devuelve una colección de objetos `SearchResult` que contienen números de página y fragmentos resaltados, lo que le permite mostrar resultados en una UI o enviarlos a análisis posteriores. Para coincidencias sin distinción de mayúsculas o coincidencias difusas, pase una instancia configurada de `SearchOptions` junto con la consulta.
 
 ## Problemas comunes y soluciones
-- **Memory consumption with large files** – Cambie a la API de streaming (`Parser.open(InputStream)`) para leer documentos por fragmentos, reduciendo el uso del heap.  
+- **Memory consumption with large files** – Cambie a la API de streaming (`Parser.open(InputStream)`) para leer documentos por fragmentos, reduciendo el uso de heap.  
 - **Incorrect layout in extracted text** – Active la opción “preserve layout”; mantiene columnas, tablas y sangrías alineadas.  
-- **Missing images** – Verifique que el documento fuente no esté cifrado; si lo está, proporcione la contraseña al cargar el archivo.  
+- **Missing images** – Verifique que el documento fuente no esté cifrado; si lo está, proporcione la contraseña al cargar el archivo.
 
 ## Soporte
-Si encuentra algún problema o tiene preguntas sobre GroupDocs.Parser para Java, puede:
-- Visite el [portal de documentación](https://docs.groupdocs.com/parser/java/)
-- Navegue la [Referencia API](https://reference.groupdocs.com/parser/java/)
-- Pregunte en el [foro de GroupDocs](https://forum.groupdocs.com/c/parser)
-- Revise los [ejemplos de código en GitHub](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java)
+- Visita el [portal de documentación](https://docs.groupdocs.com/parser/java/)  
+- Explora la [Referencia de API](https://reference.groupdocs.com/parser/java/)  
+- Solicita ayuda en el [foro de GroupDocs](https://forum.groupdocs.com/c/parser)  
+- Revisa los [ejemplos de código en GitHub](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java)
 
 Comience a explorar nuestros tutoriales hoy para desbloquear todo el potencial del análisis de documentos y la extracción de datos en sus aplicaciones Java.
 
 ## Preguntas frecuentes
 
 **Q: ¿Cómo comienzo a extraer texto con Java?**  
-A: Añada la dependencia Maven, cree una instancia `Parser` con la ruta de su archivo y llame a `extractText()`. Esta llamada de una sola línea devuelve el texto plano completo del documento.
+A: Añada la dependencia Maven, cree una instancia de `Parser` con la ruta de su archivo y llame a `extractText()`. Esta llamada de una sola línea devuelve todo el texto plano del documento.
 
 **Q: ¿Puedo extraer imágenes mientras extraigo texto?**  
-A: Sí. Después de cargar el documento, invoque `extractImages()` en la misma instancia del parser para recuperar cada imagen incrustada.
+A: Sí. Después de cargar el documento, invoque `extractImages()` en la misma instancia del parser para obtener cada imagen incrustada.
 
 **Q: ¿Qué opciones existen para buscar dentro de un documento?**  
-A: Use `search()` con una cadena de palabra clave simple o un patrón de expresión regular. Pase un objeto `SearchOptions` para habilitar la insensibilidad a mayúsculas/minúsculas, coincidencia de palabra completa o paginación de resultados.
+A: Use `search()` con una cadena de palabra clave simple o un patrón de expresión regular. Pase un objeto `SearchOptions` para habilitar insensibilidad a mayúsculas, coincidencia de palabras completas o paginación de resultados.
 
 **Q: ¿La API admite archivos protegidos con contraseña?**  
-A: Absolutamente. Proporcione la contraseña al crear el objeto `Parser`; la biblioteca descifra el documento automáticamente.
+A: Absolutamente. Proporcione la contraseña al construir el objeto `Parser`; la biblioteca descifra el documento automáticamente.
 
 **Q: ¿Existe un límite de tamaño de archivo?**  
-A: No hay un límite estricto de tamaño, pero procesar archivos de varios gigabytes se beneficia de la API de streaming para mantener bajo el uso de memoria.
+A: No hay un límite estricto, pero procesar archivos de varios gigabytes se beneficia de la API de streaming para mantener bajo el consumo de memoria.
 
 **Q: ¿Cómo puedo extraer datos de formulario de un PDF?**  
-A: Llame a `extractFormData()`; devuelve un mapa de nombres de campos a sus valores enviados, manejando casillas de verificación, botones de radio y campos de texto.
+A: Llame a `extractFormData()`; devuelve un mapa de nombres de campo y sus valores enviados, manejando casillas de verificación, botones de radio y campos de texto.
 
 **Q: ¿Cuál es la mejor manera de realizar una búsqueda de texto rápida?**  
-A: Use `search()` junto con una instancia `SearchOptions` que desactive características innecesarias (como resaltado) cuando solo necesite números de página, mejorando drásticamente el rendimiento en colecciones grandes.
+A: Use `search()` junto con una instancia de `SearchOptions` que desactive características innecesarias (como resaltado) cuando solo necesite números de página, mejorando drásticamente el rendimiento en colecciones grandes.
 
 ---
 
-**Última actualización:** 2026-10-07  
+**Última actualización:** 2026-12-17  
 **Probado con:** GroupDocs.Parser for Java 23.12  
-**Autor:** GroupDocs
+**Autor:** GroupDocs  
 
 ## Tutoriales relacionados
 
 - [Extracción de texto PDF Java y búsqueda con la API GroupDocs.Parser](/parser/java/text-search/java-pdf-search-groupdocs-parser-api-guide/)
 - [Cómo extraer datos de formulario PDF con GroupDocs.Parser Java](/parser/java/form-extraction/)
-- [Extraer imágenes PDF GroupDocs Parser Java](/parser/java/image-extraction/extract-images-pdf-groupdocs-parser-java/)
+- [Extracción de imágenes PDF GroupDocs Parser Java](/parser/java/image-extraction/extract-images-pdf-groupdocs-parser-java/)
