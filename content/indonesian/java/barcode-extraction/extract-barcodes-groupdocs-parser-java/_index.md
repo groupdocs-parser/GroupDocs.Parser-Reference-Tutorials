@@ -1,21 +1,24 @@
 ---
-date: '2026-10-12'
-description: Pelajari cara mengekstrak barcode Java dari PDF, file Word, dan gambar
-  dengan GroupDocs.Parser for Java. Cepat, akurat, panduan langkah demi langkah.
+date: '2026-12-17'
+description: Pelajari cara mengekstrak barcode java dari PDF, file Word, dan gambar
+  dengan GroupDocs.Parser for Java. Panduan cepat, akurat, langkah demi langkah.
+images:
+- /java/barcode-extraction/extract-barcodes-groupdocs-parser-java/og-image.png
 keywords:
 - extract barcodes java
+- extract barcodes from pdf
 - read barcode pdf java
 - GroupDocs.Parser Java barcode
-lastmod: '2026-10-12'
-og_description: Ekstrak barcode Java dengan cepat menggunakan GroupDocs.Parser for
-  Java. Pelajari cara membaca barcode PDF Java, menyiapkan pustaka, dan mengoptimalkan
-  kinerja.
+lastmod: '2026-12-17'
+og_description: Ekstrak barcode java dengan cepat menggunakan GroupDocs.Parser for
+  Java. Pelajari cara membaca barcode PDF java, menyiapkan pustaka, dan mengoptimalkan
+  kinerja dalam kurang dari 30 ms per halaman.
 og_image_alt: Guide to extracting barcodes from documents using GroupDocs.Parser for
   Java
-og_title: Ekstrak barcode Java menggunakan GroupDocs.Parser for Java
+og_title: Ekstrak barcode java menggunakan GroupDocs.Parser for Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-12'
+  dateModified: '2026-12-17'
   description: Learn how to extract barcodes java from PDFs, Word files, and images
     with GroupDocs.Parser for Java. Fast, accurate, step‑by‑step guide.
   headline: Extract barcodes java using GroupDocs.Parser for Java
@@ -63,7 +66,7 @@ tags:
 - barcode extraction
 - GroupDocs.Parser
 - Java document processing
-title: Ekstrak barcode Java menggunakan GroupDocs.Parser for Java
+title: Ekstrak barcode java menggunakan GroupDocs.Parser for Java
 type: docs
 url: /id/java/barcode-extraction/extract-barcodes-groupdocs-parser-java/
 weight: 1
@@ -74,21 +77,21 @@ weight: 1
 Dalam sistem rantai pasokan dan ritel modern, **extract barcodes java** adalah kemampuan inti yang memungkinkan Anda mengubah kode cetak menjadi data yang dapat ditindaklanjuti tanpa entri manual. Tutorial ini menunjukkan cara menyiapkan GroupDocs.Parser untuk Java, menargetkan persegi panjang yang tepat pada halaman, dan mengambil nilai kode batang dari PDF, DOCX, XLSX, atau file gambar—semua dengan hanya beberapa baris kode Java.
 
 ## Jawaban Cepat
-- **Apa arti “extract barcodes java”?** Artinya membaca nilai kode batang yang tertanam dalam dokumen menggunakan kode Java.  
-- **Perpustakaan mana yang menangani ini?** GroupDocs.Parser untuk Java menyediakan ekstraksi kode batang bawaan.  
+- **Apa arti “extract barcodes java”?** Itu berarti membaca nilai kode batang yang tertanam dalam dokumen menggunakan kode Java.  
+- **Pustaka mana yang menangani ini?** GroupDocs.Parser untuk Java menyediakan ekstraksi kode batang bawaan.  
 - **Apakah saya memerlukan lisensi?** Lisensi sementara tersedia untuk evaluasi; lisensi penuh diperlukan untuk produksi.  
 - **Jenis dokumen apa yang didukung?** PDF, DOCX, XLSX, dan banyak format umum lainnya.  
 - **Seberapa cepat ekstraksi?** Halaman tipikal diproses dalam 10–30 ms ketika Anda membatasi area pencarian.
 
 ## Apa itu extract barcodes java?
-*Extract barcodes java* adalah proses secara programatis menemukan dan mendekode simbol kode batang yang muncul di dalam file dokumen menggunakan Java.  
-Anda dapat mengambil data kode batang dari format apa pun yang didukung dengan memuat file menggunakan GroupDocs.Parser, mendefinisikan persegi panjang pencarian, dan memanggil API ekstraksi kode batang. Pendekatan ini menghilangkan pemindaian manual dan mempercepat alur kerja inventaris, pengiriman, dan checkout.
+Muat sebuah dokumen, definisikan persegi pencarian, dan panggil API ekstraksi kode batang – itulah inti dari **extract barcodes java**.  
+Proses `extract barcodes java` secara programatik menemukan dan mendekode simbol kode batang yang muncul di dalam file dokumen menggunakan Java. Anda dapat mengambil data kode batang dari format apa pun yang didukung dengan memuat file menggunakan GroupDocs.Parser, mendefinisikan persegi pencarian, dan memanggil API ekstraksi kode batang. Pendekatan ini menghilangkan pemindaian manual dan mempercepat alur kerja inventaris, pengiriman, dan checkout.
 
 ## Mengapa menggunakan GroupDocs.Parser untuk ekstraksi kode batang?
-GroupDocs.Parser mendukung **30+ input formats**—termasuk PDF, DOCX, XLSX, PPTX, PNG, JPG, dan TIFF—dan dapat memproses file berisi ratusan halaman tanpa memuat seluruh dokumen ke memori. Perpustakaan ini menangani deteksi kode batang secara internal, memungkinkan Anda membatasi pencarian ke wilayah kecil, dan mengembalikan hasil dalam milidetik, yang ideal untuk pipeline perusahaan dengan throughput tinggi.
+GroupDocs.Parser mendukung **lebih dari 30 format input**—termasuk PDF, DOCX, XLSX, PPTX, PNG, JPG, dan TIFF—dan dapat memproses file dengan ratusan halaman tanpa memuat seluruh dokumen ke memori. Pustaka ini menangani deteksi kode batang secara internal, memungkinkan Anda membatasi pencarian ke wilayah kecil, dan mengembalikan hasil dalam **kurang dari 30 ms per halaman**, yang ideal untuk pipeline perusahaan dengan throughput tinggi.
 
 ## Prasyarat
-Sebelum Anda mulai, pastikan Anda memiliki:
+Sebelum Anda memulai, pastikan Anda memiliki:
 
 - **Java Development Kit (JDK)** 8 atau yang lebih baru.  
 - **Maven** (disarankan untuk manajemen dependensi).  
@@ -118,20 +121,22 @@ Tambahkan GroupDocs.Parser ke proyek Maven Anda:
 Sebagai alternatif, Anda dapat mengunduh versi terbaru langsung dari [GroupDocs.Parser for Java releases](https://releases.groupdocs.com/parser/java/).
 
 ### Akuisisi lisensi
-Untuk mencoba GroupDocs.Parser tanpa batasan, dapatkan lisensi sementara dengan mengunjungi [Temporary License page](https://purchase.groupdocs.com/temporary-license/). Anda kemudian dapat membeli lisensi penuh jika solusi ini memenuhi kebutuhan Anda.
+Untuk mencoba GroupDocs.Parser tanpa batasan, dapatkan lisensi sementara dengan mengunjungi [Temporary License page](https://purchase.groupdocs.com/temporary-license/). Anda kemudian dapat membeli lisensi penuh jika solusi tersebut memenuhi kebutuhan Anda.
 
 ## Menyiapkan GroupDocs.Parser untuk Java
-Jika Anda menggunakan Maven, potongan kode di atas adalah semua yang Anda butuhkan. Untuk penanganan JAR manual, tambahkan file JAR yang diunduh ke jalur build proyek Anda.
+Jika Anda menggunakan Maven, potongan kode di atas sudah cukup. Untuk penanganan JAR manual, tambahkan file JAR yang diunduh ke jalur build proyek Anda.
 
 ### Inisialisasi dan pengaturan dasar
 Kelas `Parser` adalah titik masuk untuk membaca dokumen apa pun yang didukung.  
+
+Kelas `Parser` adalah API utama GroupDocs.Parser untuk memuat dan menganalisis dokumen.  
 Berikut adalah impor minimal yang Anda perlukan:
 
 ```java
 import com.groupdocs.parser.Parser;
 ```
 
-Pastikan semua kelas yang diperlukan berada di classpath sebelum Anda melanjutkan ke ekstraksi kode batang.
+Pastikan semua kelas yang diperlukan ada di classpath sebelum Anda melanjutkan ke ekstraksi kode batang.
 
 ## Panduan implementasi
 Berikut adalah panduan langkah demi langkah yang mempertahankan blok kode asli tidak berubah sambil menambahkan penjelasan yang jelas.
@@ -163,9 +168,10 @@ if (!parser.getFeatures().isBarcodes()) {
 ```
 
 ### Langkah 4: definisikan area minat
-Kelas `Rectangle` menggambarkan wilayah pada halaman tempat kode batang diharapkan.  
-`Point` mewakili sudut kiri atas (x, y) dan `Size` mendefinisikan lebar serta tinggi.
+Kelas `Rectangle` menggambarkan wilayah pada halaman di mana kode batang diharapkan.  
+`Point` mewakili sudut kiri atas (x, y) dan `Size` mendefinisikan lebar dan tinggi.
 
+Kelas `Rectangle` mendefinisikan wilayah persegi panjang pada halaman untuk pemindaian kode batang yang ditargetkan.  
 ```java
 Rectangle rectangle = new Rectangle(new Point(590, 80), new Size(150, 150));
 PageAreaOptions options = new PageAreaOptions(rectangle);
@@ -185,52 +191,52 @@ for (PageBarcodeArea barcode : barcodes) {
 
 **Penjelasan:** `getBarcodes` mengembalikan semua kode batang yang ditemukan di dalam persegi panjang. Setiap `PageBarcodeArea` menyediakan indeks halaman dan nilai kode batang yang terdekripsi, yang dapat Anda simpan, log, atau kirim ke sistem lain.
 
-## Tips pemecahan masalah
+## Masalah umum dan solusi
 - **File not found exception:** Periksa kembali string `filePath` dan pastikan file dapat diakses.  
 - **Unsupported document format:** Verifikasi bahwa tipe dokumen Anda muncul dalam daftar fitur GroupDocs.Parser.  
 - **Incorrect rectangle coordinates:** Gunakan alat pengukuran penampil PDF untuk menyesuaikan nilai `Point` (x, y) dan `Size` (lebar, tinggi).
 
 ## Aplikasi praktis
-Mengekstrak kode batang dari dokumen membuka pintu ke banyak skenario dunia nyata:
+Mengekstrak kode batang dari dokumen membuka peluang untuk banyak skenario dunia nyata:
 
-1. **Inventory management** – Mengisi otomatis basis data stok dari daftar kemasan yang dipindai.  
-2. **Warehouse operations** – Dengan cepat memvalidasi isi pengiriman dengan membaca kode batang pada PDF yang dihasilkan oleh mitra logistik.  
-3. **Retail checkout** – Mengonversi struk cetak atau selebaran promosi menjadi data yang dapat dipindai untuk program loyalitas.
+1. **Manajemen inventaris** – Mengisi otomatis basis data stok dari daftar kemasan yang dipindai.  
+2. **Operasi gudang** – Memvalidasi isi pengiriman dengan cepat dengan membaca kode batang pada PDF yang dihasilkan oleh mitra logistik.  
+3. **Checkout ritel** – Mengonversi struk cetak atau selebaran promosi menjadi data yang dapat dipindai untuk program loyalitas.
 
 ## Pertimbangan kinerja
-- **Memory management:** Pertahankan `Parser` di dalam blok try‑with‑resources untuk membebaskan sumber daya native dengan cepat.  
-- **Batch processing:** Proses beberapa file dalam sebuah loop daripada meluncurkan JVM baru untuk setiap dokumen.  
-- **Area limiting:** Batasi persegi panjang pencarian ke wilayah sekecil mungkin; ini secara dramatis mengurangi siklus CPU dan biasanya mengurangi waktu pemrosesan menjadi di bawah 30 ms per halaman.
+- **Manajemen memori:** Simpan `Parser` di dalam blok try‑with‑resources untuk membebaskan sumber daya native dengan cepat.  
+- **Pemrosesan batch:** Proses beberapa file dalam loop daripada meluncurkan JVM baru untuk setiap dokumen.  
+- **Pembatasan area:** Batasi persegi pencarian ke wilayah sekecil mungkin; ini mengurangi siklus CPU secara signifikan dan biasanya mengurangi waktu pemrosesan menjadi kurang dari 30 ms per halaman.
 
 ## Bagaimana cara membaca barcode pdf java?
-Muat PDF dengan `new Parser("sample.pdf")`, definisikan `Rectangle` kecil di sekitar lokasi kode batang yang diharapkan, dan panggil `getBarcodes`. Metode ini mengembalikan daftar objek `PageBarcodeArea` yang berisi nilai yang terdekripsi. Pola dua langkah ini bekerja untuk tipe kode batang apa pun yang didukung dan menghilangkan kebutuhan akan perpustakaan OCR eksternal.
+Muat PDF dengan `new Parser("sample.pdf")`, definisikan `Rectangle` kecil di sekitar lokasi kode batang yang diharapkan, dan panggil `getBarcodes`. Metode ini mengembalikan daftar objek `PageBarcodeArea` yang berisi nilai yang terdekripsi. Pola dua langkah ini bekerja untuk jenis kode batang apa pun yang didukung dan menghilangkan kebutuhan akan perpustakaan OCR eksternal.
 
 ## Kesimpulan
 Anda kini memiliki metode lengkap dan siap produksi untuk **extract barcodes java** dari dokumen apa pun yang didukung menggunakan GroupDocs.Parser. Dengan menargetkan area halaman tertentu, Anda memperoleh hasil yang cepat dan akurat yang dapat diintegrasikan ke dalam sistem inventaris, logistik, atau ritel.
 
 ### Langkah selanjutnya
-Jelajahi kemampuan API yang lebih dalam—seperti mengekstrak beberapa tipe kode batang atau menggabungkan data kode batang dengan teks OCR—dengan meninjau [GroupDocs documentation](https://docs.groupdocs.com/parser/java/).
+Jelajahi kemampuan API yang lebih dalam—seperti mengekstrak beberapa tipe kode batang atau menggabungkan data kode batang dengan teks OCR—dengan meninjau [dokumentasi resmi GroupDocs](https://docs.groupdocs.com/parser/java/).
 
 ## Pertanyaan yang sering diajukan
 
 **Q: Format dokumen apa yang didukung untuk ekstraksi kode batang?**  
-A: GroupDocs.Parser supports PDF, DOCX, XLSX, PPTX, PNG, JPG, TIFF, and many other common formats.
+A: GroupDocs.Parser mendukung PDF, DOCX, XLSX, PPTX, PNG, JPG, TIFF, dan banyak format umum lainnya.
 
 **Q: Bisakah saya mengekstrak kode batang dari gambar yang disematkan di dalam dokumen?**  
 A: Ya. Selama gambar berisi kode batang yang dapat dibaca, parser akan mendeteksinya.
 
-**Q: Bagaimana saya harus menangani kesalahan selama ekstraksi?**  
+**Q: Bagaimana cara menangani kesalahan selama ekstraksi?**  
 A: Bungkus logika parsing dalam blok try‑catch dan log detail `ParserException` untuk memecahkan masalah.
 
 **Q: Apakah GroupDocs.Parser untuk Java gratis digunakan?**  
-A: Anda dapat mengevaluasinya dengan lisensi sementara. Lisensi komersial diperlukan untuk penerapan produksi.
+A: Anda dapat mengevaluasinya dengan lisensi sementara. Lisensi komersial diperlukan untuk penyebaran produksi.
 
-**Q: Apa cara terbaik untuk mendefinisikan persegi panjang ekstraksi?**  
-A: Ukur posisi kode batang dalam dokumen sumber dan gunakan koordinat tersebut untuk `Point` dan `Size`. Persegi panjang yang lebih kecil meningkatkan kecepatan dan mengurangi positif palsu.
+**Q: Apa cara terbaik untuk mendefinisikan persegi ekstraksi?**  
+A: Ukur posisi kode batang dalam dokumen sumber dan gunakan koordinat tersebut untuk `Point` dan `Size`. Persegi yang lebih kecil meningkatkan kecepatan dan mengurangi positif palsu.
 
 ---
 
-**Terakhir Diperbarui:** 2026-10-12  
+**Terakhir Diperbarui:** 2026-12-17  
 **Diuji dengan:** GroupDocs.Parser 25.5 for Java  
 **Penulis:** GroupDocs  
 
@@ -241,8 +247,8 @@ A: Ukur posisi kode batang dalam dokumen sumber dan gunakan koordinat tersebut u
 - [Repositori GitHub](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java)
 - [Forum Dukungan Gratis](https://forum.groupdocs.com/c/parser)
 
-## Tutorial Terkait
+## Tutorial terkait
 
 - [Cara Mengekstrak PDF dengan GroupDocs.Parser di Java: Panduan Komprehensif](/parser/java/getting-started/groupdocs-parser-java-initialize-tutorial/)
-- [Ekstraksi Teks PDF Java dengan GroupDocs.Parser – Panduan Langkah demi Langkah](/parser/java/document-loading/java-groupdocs-parser-load-pdf-document/)
-- [Ekstrak Gambar PDF GroupDocs.Parser Java](/parser/java/image-extraction/extract-images-pdf-groupdocs-parser-java/)
+- [Ekstraksi Teks PDF Java dengan GroupDocs.Parser – Panduan Langkah‑per‑Langkah](/parser/java/document-loading/java-groupdocs-parser-load-pdf-document/)
+- [Ekstrak Gambar PDF GroupDocs Parser Java](/parser/java/image-extraction/extract-images-pdf-groupdocs-parser-java/)
