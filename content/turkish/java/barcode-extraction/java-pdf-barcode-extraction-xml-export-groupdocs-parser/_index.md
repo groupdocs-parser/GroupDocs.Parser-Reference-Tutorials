@@ -1,29 +1,31 @@
 ---
-date: '2026-10-12'
-description: Java kullanarak PDF'den QR kodunu nasıl çıkaracağınızı ve GroupDocs.Parser
-  ile barkod verilerini sonraki işlemler için XML'e nasıl dışa aktaracağınızı öğrenin.
+date: '2026-12-22'
+description: GroupDocs.Parser kullanarak Java'da PDF'den QR kodlarını nasıl okuyacağınızı
+  öğrenin ve barkod verilerini sonraki işlem için XML'e aktarın.
+images:
+- /java/barcode-extraction/java-pdf-barcode-extraction-xml-export-groupdocs-parser/og-image.png
 keywords:
-- extract QR from PDF
-- how to read QR
-- read QR codes Java
-- parse QR codes Java
-- PDF QR code extraction
-lastmod: '2026-10-12'
-og_description: Java kullanarak PDF'den QR kodunu nasıl çıkaracağınızı ve GroupDocs.Parser
-  ile barkod verilerini sonraki işlemler için XML'e nasıl dışa aktaracağınızı öğrenin.
+- read qr codes from pdf
+- extract qr codes java
+- how to extract qr from pdf
+- parse qr codes java
+lastmod: '2026-12-22'
+og_description: GroupDocs.Parser ile Java'da PDF'den QR kodlarını nasıl okuyacağınızı
+  öğrenin, ardından çözülen verileri XML'e aktararak ERP veya analiz sistemleriyle
+  sorunsuz entegrasyon sağlayın. (158 karakter)
 og_image_alt: Guide showing Java code that extracts QR codes from PDF files with GroupDocs.Parser
   and saves results as XML
-og_title: Java'da PDF'den QR kodu nasıl çıkarılır? GroupDocs.Parser
+og_title: Java'da PDF'den QR kodlarını GroupDocs.Parser ile okuma
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-12'
-  description: Learn how to extract QR from PDF in Java using GroupDocs.Parser and
-    export the barcode data to XML for downstream processing.
-  headline: How to extract QR from PDF in Java with GroupDocs.Parser
+  dateModified: '2026-12-22'
+  description: Learn how to read QR codes from PDF in Java using GroupDocs.Parser
+    and export the barcode data to XML for downstream processing.
+  headline: Read QR codes from PDF in Java with GroupDocs.Parser
   type: TechArticle
-- description: Learn how to extract QR from PDF in Java using GroupDocs.Parser and
-    export the barcode data to XML for downstream processing.
-  name: How to extract QR from PDF in Java with GroupDocs.Parser
+- description: Learn how to read QR codes from PDF in Java using GroupDocs.Parser
+    and export the barcode data to XML for downstream processing.
+  name: Read QR codes from PDF in Java with GroupDocs.Parser
   steps:
   - name: verify barcode support
     text: 'Before attempting extraction, confirm that the document format supports
@@ -49,22 +51,15 @@ schemas:
       `data.xml` contains one `<Barcode>` element per QR code, with attributes for
       page number, coordinates, and decoded value.'
   type: HowTo
-- questions:
+- description: Frequently asked questions about QR code extraction with GroupDocs.Parser.
+  mainEntity:
   - answer: Yes, the library supports barcode extraction from common image formats
       (PNG, JPEG, TIFF).
     question: Can I extract barcodes from image files using GroupDocs.Parser?
-  - answer: QR, Code 39, Code 128, DataMatrix, PDF417, and many more. Refer to the
+  - answer: QR, Code 39, Code 128, DataMatrix, PDF417, and many more. Refer to the
       API docs for the full list.
     question: What barcode formats are recognized?
-  - answer: 'Pass the password to the `Parser` constructor: `new Parser(filePath,
-      "password")`.'
-    question: How should I handle password‑protected PDFs?
-  - answer: The trial provides full functionality but adds a watermark to extracted
-      data. For production, acquire a commercial license.
-    question: Is the trial version sufficient for production testing?
-  - answer: Create multiple `BarcodeOptions` instances or pass an array of types to
-      scan for all needed formats in one pass.
-    question: What if my PDF contains both QR and linear barcodes?
+  name: FAQ
   type: FAQPage
 tags:
 - extract QR
@@ -72,28 +67,28 @@ tags:
 - Java PDF processing
 - barcode extraction
 - XML export
-title: Java'da PDF'den QR kodu nasıl çıkarılır? GroupDocs.Parser
+title: Java'da PDF'den QR kodlarını GroupDocs.Parser ile okuma
 type: docs
 url: /tr/java/barcode-extraction/java-pdf-barcode-extraction-xml-export-groupdocs-parser/
 weight: 1
 ---
 
-# Java'da GroupDocs.Parser ile PDF'den QR Nasıl Çıkarılır
+# PDF'den QR kodlarını Java ile GroupDocs.Parser kullanarak okuma
 
-Modern iş akışlarında, **PDF'den QR çıkarma** dosyaları manuel veri girişi darboğazını tam otomatik bir boru hattına dönüştürebilir. Gönderi manifestoları, perakende makbuzları veya ürün kataloglarıyla çalışıyor olun, QR bilgilerini hızlı ve güvenilir bir şekilde çekmek, sonraki sistemler için hayati öneme sahiptir. Bu öğretici, **GroupDocs.Parser for Java** kullanarak PDF'lerden QR kodlarını (ve diğer barkodları) okumanızı ve sonuçları ERP, envanter veya analiz platformunuzun tüketebileceği temiz bir XML dosyasına dışa aktarmanızı adım adım gösterir.
+Modern iş akışlarında, **PDF'den QR kodlarını okuma** dosyaları manuel veri girişi darboğazını tam otomatik bir boru hattına dönüştürebilir. Gönderi manifestoları, perakende makbuzları veya ürün kataloglarıyla çalışıyor olun, QR bilgilerini hızlı ve güvenilir bir şekilde çekmek ERP, envanter veya analiz platformları gibi alt sistemler için gereklidir. Bu öğretici, **GroupDocs.Parser for Java** kullanarak PDF'lerdeki QR kodlarını (ve diğer barkodları) tespit etmeyi ve sonuçları alt hizmetlerinizin tüketebileceği temiz bir XML dosyasına dışa aktarmayı adım adım gösterir.
 
 ## Hızlı cevaplar
 - **GroupDocs.Parser for Java ne yapar?** PDF dosyalarını okur ve barkodlar, tablolar ve metin gibi yapılandırılmış verileri çıkarır.  
-- **QR kodları nasıl çıkarılır?** `BarcodeOptions`'ı QR türüyle yapılandırın ve `parser.getBarcodes()`'ı çağırın.  
-- **Java'da QR kodlarını okuyabilir miyim?** Evet—seçeneklerde barkod türünü `"QR"` olarak ayarlayın.  
-- **Lisans gerekir mi?** Test için bir deneme sürümü çalışır; üretim için ticari bir lisans gereklidir.  
-- **Hangi Java sürümü gereklidir?** Java 8 veya üzeri önerilir.
+- **PDF'den QR kodları nasıl okunur?** QR tipini içeren `BarcodeOptions` yapılandırın ve `parser.getBarcodes()` çağırın.  
+- **Java'da QR kodları okuyabilir miyim?** Evet—seçeneklerde barkod tipini `"QR"` olarak ayarlayın.  
+- **Lisans gerekli mi?** Test için deneme sürümü çalışır; üretim için ticari lisans gereklidir.  
+- **Hangi Java sürümü gerekiyor?** Java 8 veya üzeri önerilir.
 
-## PDF işleme bağlamında “PDF'den QR çıkarma” nedir?
-PDF'den QR çıkarma, her sayfayı QR kodlu grafikler için taramak, gömülü veriyi çözmek ve bunu program dostu bir formatta döndürmek anlamına gelir. GroupDocs.Parser, düşük seviyeli görüntü analizini soyutlayarak piksel manipülasyonu yerine iş mantığına odaklanmanızı sağlar.
+## “PDF'den QR okuma” PDF işleme bağlamında ne anlama geliyor?
+PDF'den QR okuma, her sayfayı QR‑kodlu grafikler için taramak, gömülü veriyi çözmek ve bunu program dostu bir formatta döndürmek anlamına gelir. GroupDocs.Parser düşük seviyeli görüntü analizini soyutlayarak görüntü dönüşümü, ikilileştirme ve hata düzeltmeyi yönetir, böylece geliştiriciler piksel manipülasyonu yerine iş mantığına odaklanabilir.
 
 ## QR çıkarımı için neden GroupDocs.Parser kullanılmalı?
-GroupDocs.Parser **30'dan fazla giriş formatını** destekler ve **500 MB**'a kadar PDF'leri tüm dosyayı belleğe yüklemeden işleyebilir, düşük çözünürlüklü taramalarda bile yüksek doğruluk sonuçları sunar. Hız için `QualityMode.Low`, maksimum hassasiyet için `QualityMode.High` seçebilirsiniz ve aynı API PDF'ler, görüntüler ve Office belgeleri için çalışır, birden fazla kütüphane ihtiyacını ortadan kaldırır.
+GroupDocs.Parser **30'dan fazla giriş formatını** destekler ve **500 MB**'a kadar PDF'leri tüm dosyayı belleğe yüklemeden işleyebilir, düşük çözünürlüklü taramalarda bile yüksek doğruluk sonuçları sunar. Hız için `QualityMode.Low`, en yüksek hassasiyet için `QualityMode.High` seçebilirsiniz ve aynı API PDF'ler, görüntüler ve Office belgeleri için çalışır, birden fazla kütüphane ihtiyacını ortadan kaldırır.
 
 ## Önkoşullar
 - **GroupDocs.Parser for Java** (sürüm 25.5 veya sonrası).  
@@ -122,6 +117,9 @@ GroupDocs.Parser **30'dan fazla giriş formatını** destekler ve **500 MB**'a
 </dependencies>
 ```
 
+### Doğrudan indirme
+Alternatif olarak, en son JAR'ı [GroupDocs.Parser for Java releases](https://releases.groupdocs.com/parser/java/) adresinden indirin.
+
 ```xml
 <repositories>
     <repository>
@@ -140,18 +138,15 @@ GroupDocs.Parser **30'dan fazla giriş formatını** destekler ve **500 MB**'a
 </dependencies>
 ```
 
-### Doğrudan indirme
-Alternatif olarak, en son JAR'ı [GroupDocs.Parser for Java sürümleri](https://releases.groupdocs.com/parser/java/) adresinden indirin.
-
 #### Lisans edinme adımları
 - **Ücretsiz deneme:** Tam özellik setiyle 30‑günlük deneme.  
-- **Geçici lisans:** Uzatılmış değerlendirme için geçici bir anahtar isteyin.  
-- **Satın al:** Üretim dağıtımları için ticari bir lisans edinin.
+- **Geçici lisans:** Uzatılmış değerlendirme için geçici bir anahtar talep edin: [Temporary license application](https://purchase.groupdocs.com/temporary-license/).  
+- **Satın al:** Üretim dağıtımları için ticari lisans edinin.
 
 ### Temel başlatma ve kurulum
-Analiz etmek istediğiniz PDF'ye işaret eden bir `Parser` örneği oluşturun:
+`Parser`, GroupDocs.Parser içinde bir belgeyi temsil eden ve metin, tablo ve barkod gibi içerikleri çıkarmak için yöntemler sağlayan çekirdek sınıftır.
 
-`Parser`, GroupDocs.Parser içinde bir belgeyi temsil eden ve metin, tablo ve barkod gibi içerikleri çıkarmak için yöntemler sağlayan temel sınıftır.  
+Analiz etmek istediğiniz PDF'ye işaret eden bir `Parser` örneği oluşturun:
 
 ```java
 import com.groupdocs.parser.Parser;
@@ -168,8 +163,8 @@ class BarcodeExtractor {
 }
 ```
 
-## GroupDocs.Parser ile Java PDF'lerinde QR kodlarını nasıl okuyabilirsiniz
-GroupDocs.Parser ile Java PDF'lerinde QR kodlarını okumak, bir parser örneği oluşturmayı, QR türlerini hedeflemek için barkod seçeneklerini yapılandırmayı, barkod çıkarma yöntemini çağırmayı ve ardından dönen barkod nesnelerini işlemeyi içerir. İşlem basittir, herhangi bir PDF sayfasında çalışır ve çözülen değerleri, sonraki işleme yönelik konumsal meta verilerle birlikte döndürür.
+## Java PDF'lerinde QR kodlarını GroupDocs.Parser ile okuma
+PDF'yi yükleyin, QR‑özel seçenekleri yapılandırın, çıkarma yöntemini çağırın ve ardından sonuçları XML'e dışa aktarın. Bu uçtan uca akış, QR verilerini sadece birkaç satır kodla herhangi bir alt Java servisine entegre etmenizi sağlar.
 
 ### Adım 1: barkod desteğini doğrula
 Çıkarma işlemine başlamadan önce, belge formatının barkod taramayı desteklediğini doğrulayın:
@@ -181,10 +176,10 @@ if (!parser.getFeatures().isBarcodes()) {
 }
 ```
 
-*Açıklama:* Bu koruma, desteklenmeyen dosya türlerinde çalışma zamanı hatalarını önler.
+*​Açıklama:* Bu koruma, desteklenmeyen dosya türlerinde çalışma zamanı hatalarını önler.
 
-### Adım 2: barkod seçeneklerini yapılandır (Java'da QR kodlarını oku)
-`BarcodeOptions`, hangi barkod sembollerinin algılanacağını belirlemenizi, tarama kalite modunu ayarlamanızı ve tespit eşik değerleri gibi parametreleri ince ayar yapmanızı sağlayan bir yapılandırma nesnesidir; bu, hedef QR kodları için optimum performans sağlar.
+### Adım 2: barkod seçeneklerini yapılandır (Java'da QR kodlarını okuma)
+`BarcodeOptions`, hangi barkod sembollerinin algılanacağını belirlemenizi, tarama kalite modunu ayarlamanızı ve algılama eşik değerleri gibi parametreleri ince ayar yapmanızı sağlayan bir yapılandırma nesnesidir; bu, hedef QR kodları için optimal performans sağlar.
 
 ```java
 import com.groupdocs.parser.options.BarcodeOptions;
@@ -196,7 +191,7 @@ BarcodeOptions options = new BarcodeOptions(QualityMode.Low, QualityMode.Low, "Q
 *Açıklama:* `QualityMode.Low` işleme hızını artırır; ekstra doğruluk gerekiyorsa `High`'a geçin. `"QR"` argümanı, motorun yalnızca QR‑tipi barkodları aramasını söyler.
 
 ### Adım 3: QR verisini çıkar
-`parser.getBarcodes(options)`, verilen `BarcodeOptions` ile belgeyi tarar ve her biri çözülen QR değerini, sayfa numarasını ve barkodun sayfa içindeki tam koordinatlarını kapsayan `PageBarcodeArea` nesnelerinin bir koleksiyonunu döndürür; bu, kesin sonraki işlemeyi mümkün kılar.
+`parser.getBarcodes(options)`, sağlanan `BarcodeOptions` ile belgeyi tarar ve her biri çözülen QR değerini, sayfa numarasını ve barkodun sayfa içindeki tam koordinatlarını kapsayan `PageBarcodeArea` nesnelerinin bir koleksiyonunu döndürür; bu, kesin alt işleme olanağı sağlar.
 
 ```java
 import com.groupdocs.parser.data.PageBarcodeArea;
@@ -209,7 +204,7 @@ Iterable<PageBarcodeArea> barcodes = parser.getBarcodes(options);
 
 ## Çıkarılan veriyi XML'e Dışa Aktarma
 ### Adım 4: XML dışa aktarıcısını başlat
-`XmlExporter`, barkod nesnelerinin bir koleksiyonunu iyi yapılandırılmış bir XML belgesine dönüştüren bir yardımcı sınıftır; her barkod için sayfa indeksi, konum ve çözülen değer gibi özniteliklerle öğeler otomatik olarak oluşturur ve ardından diğer sistemlere kaydedilebilir veya akışa gönderilebilir.
+`XmlExporter`, barkod nesneleri koleksiyonunu iyi yapılandırılmış bir XML belgesine dönüştüren bir yardımcı sınıftır; her barkod için sayfa indeksi, konum ve çözülen değer gibi özniteliklerle öğeler otomatik olarak oluşturur ve ardından diğer sistemlere kaydedilebilir veya akışa gönderilebilir.
 
 ```java
 import com.groupdocs.parser.export.XmlExporter;
@@ -217,7 +212,7 @@ import com.groupdocs.parser.export.XmlExporter;
 XmlExporter exporter = new XmlExporter();
 ```
 
-*Açıklama:* `XmlExporter`, barkod nesnelerinin standart XML'e serileştirilmesini yönetir ve ERP veya envanter sistemleriyle entegrasyona hazır hale getirir.
+*Açıklama:* `XmlExporter`, barkod nesnelerinin standart XML'e serileştirilmesini yönetir, ERP veya envanter sistemleriyle entegrasyon için hazır.
 
 ### Adım 5: XML dosyasını yaz
 Çıkarılan QR bilgilerini diske kaydedin:
@@ -226,45 +221,45 @@ XmlExporter exporter = new XmlExporter();
 exporter.exportBarcodes(barcodes, "YOUR_OUTPUT_DIRECTORY/data.xml");
 ```
 
-*Açıklama:* Oluşan `data.xml`, her QR kodu için bir `<Barcode>` öğesi içerir; öğeler sayfa numarası, koordinatlar ve çözülen değer özniteliklerine sahiptir.
+*Açıklama:* Oluşan `data.xml`, QR kodu başına bir `<Barcode>` öğesi içerir; sayfa numarası, koordinatlar ve çözülen değer için özniteliklere sahiptir.
 
 ## Pratik uygulamalar
-1. **Envanter yönetimi:** Gelen gönderi PDF'lerindeki QR etiketlerini okuyarak stok veritabanlarını otomatik doldurun.  
-2. **Tedarik zinciri görünürlüğü:** Lojistik belgelerde gömülü QR tanımlayıcıları çıkararak paketleri gerçek zamanlı izleyin.  
+1. **Envanter yönetimi:** Gelen sevkiyat PDF'lerindeki QR etiketlerini okuyarak stok veritabanlarını otomatik doldurun.  
+2. **Tedarik zinciri görünürlüğü:** Lojistik belgelerine gömülü QR tanımlayıcıları çıkararak paketleri gerçek zamanlı izleyin.  
 3. **Perakende makbuzları:** Dijital makbuzlarda basılmış QR kodlarından promosyon veya garanti bilgilerini çekin.
 
 ## Performans değerlendirmeleri
-- **Bellek yönetimi:** Çok büyük PDF'lerde, tüm dosyayı belleğe yüklemek yerine sayfaları akış biçiminde işleyin.  
-- **QualityMode seçimi:** Toplu işleme için `Low`, düşük çözünürlüklü taramalarla çalışırken `High`'a geçin.  
-- **Kütüphane güncellemeleri:** En son performans iyileştirmelerinden ve hata düzeltmelerinden yararlanmak için GroupDocs.Parser'ı güncel tutun.
+- **Bellek yönetimi:** Çok büyük PDF'lerde, tüm dosyayı belleğe yüklemek yerine sayfaları akış şeklinde işleyin.  
+- **QualityMode seçimi:** Toplu işleme için `Low` kullanın; düşük çözünürlüklü taramalarla çalışırken `High`'a geçin.  
+- **Kütüphane güncellemeleri:** En son performans iyileştirmeleri ve hata düzeltmelerinden yararlanmak için GroupDocs.Parser'ı güncel tutun.
 
-## Yaygın sorunlar ve sorun giderme
-| Sorun | Muhtemel neden | Çözüm |
-|---------|--------------|-----|
-| Barkod bulunamadı | Yanlış barkod türü belirtildi | `"QR"`'yi uygun türle (ör. `"CODE_128"`) değiştirin. |
-| Büyük PDF'lerde bellek yetersizliği hatası | Tüm belge bir kerede yüklendi | Sayfaları tek tek işleyin veya JVM yığın boyutunu artırın (`-Xmx2g`). |
-| Boş XML dosyası | `exportBarcodes` çıkarma işleminden önce çağrıldı | Dışa aktarmadan önce `parser.getBarcodes(options)`'ın veri döndürdüğünden emin olun. |
+## Yaygın sorunlar ve çözüm yolları
+| Semptom | Muhtemel neden | Çözüm |
+|---------|----------------|-------|
+| Barkod bulunamadı | Yanlış barkod tipi belirtildi | `"QR"` yerine uygun tipi değiştirin (ör. `"CODE_128"`). |
+| Büyük PDF'lerde bellek dışı hata | Tüm belge bir kerede yüklendi | Sayfaları tek tek işleyin veya JVM yığın boyutunu artırın (`-Xmx2g`). |
+| Boş XML dosyası | `exportBarcodes` çıkarma öncesi çağrıldı | Dışa aktarmadan önce `parser.getBarcodes(options)` verileri döndürdüğünden emin olun. |
 
-## Sıkça Sorulan Sorular
-**Q:** GroupDocs.Parser ile görüntü dosyalarından barkod çıkarabilir miyim?  
+## Sıkça sorulan sorular
+**Q:** GroupDocs.Parser kullanarak görüntü dosyalarından barkod çıkarabilir miyim?  
 **A:** Evet, kütüphane yaygın görüntü formatlarından (PNG, JPEG, TIFF) barkod çıkarımını destekler.
 
 **Q:** Hangi barkod formatları tanınır?  
-**A:** QR, Code 39, Code 128, DataMatrix, PDF417 ve daha birçokları. Tam liste için API belgelerine bakın.
+**A:** QR, Code 39, Code 128, DataMatrix, PDF417 ve daha fazlası. Tam liste için API belgelerine bakın.
 
-**Q:** Şifre korumalı PDF'leri nasıl ele almalı?  
-**A:** Şifreyi `Parser` yapıcısına geçirin: `new Parser(filePath, "password")`.
+**Q:** Şifre korumalı PDF'leri nasıl yönetmeliyim?  
+**A:** Şifreyi `Parser` yapıcısına aktarın: `new Parser(filePath, "password")`.
 
 **Q:** Deneme sürümü üretim testi için yeterli mi?  
-**A:** Deneme sürümü tam işlevsellik sağlar ancak çıkarılan verilere bir filigran ekler. Üretim için ticari bir lisans edinin.
+**A:** Deneme sürümü tam işlevsellik sağlar ancak çıkarılan verilere bir filigran ekler. Üretim için ticari lisans edinin.
 
-**Q:** PDF'im hem QR hem de doğrusal barkodlar içeriyorsa ne yapmalıyım?  
-**A:** Birden fazla `BarcodeOptions` örneği oluşturun veya tüm gerekli formatları tek geçişte taramak için bir dizi tür geçirin.
+**Q:** PDF'im hem QR hem de lineer barkodlar içeriyorsa ne olur?  
+**A:** Birden fazla `BarcodeOptions` örneği oluşturun veya tüm gerekli formatları tek geçişte taramak için tiplerin bir dizisini geçirin.
 
 ---
 
-**Son Güncelleme:** 2026-10-12  
-**Test Edilen Versiyon:** GroupDocs.Parser 25.5  
+**Son Güncelleme:** 2026-12-22  
+**Test Edilen:** GroupDocs.Parser 25.5  
 **Yazar:** GroupDocs  
 
 ## Kaynaklar
@@ -273,10 +268,9 @@ exporter.exportBarcodes(barcodes, "YOUR_OUTPUT_DIRECTORY/data.xml");
 - [GroupDocs.Parser'ı İndir](https://releases.groupdocs.com/parser/java/)
 - [GitHub deposu](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java)
 - [Ücretsiz destek forumu](https://forum.groupdocs.com/c/parser)
-- [Geçici lisans başvurusu](https://purchase.groupdocs.com/temporary-license/)
 
-## İlgili Eğitimler
+## İlgili öğreticiler
 
 - [PDF'den Barkod Çıkarma GroupDocs Parser Java](/parser/java/barcode-extraction/extract-barcode-pdf-groupdocs-parser-java/)
-- [GroupDocs.Parser for Java ile URL'den PDF Yükleme](/parser/java/document-loading/)
+- [Java için GroupDocs.Parser ile URL'den PDF Yükleme](/parser/java/document-loading/)
 - [Java'da GroupDocs.Parser ile PDF Form Verilerini Çıkarma](/parser/java/form-extraction/groupdocs-parser-java-pdf-form-extraction/)

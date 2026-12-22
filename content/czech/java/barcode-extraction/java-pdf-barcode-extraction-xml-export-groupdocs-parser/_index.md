@@ -1,29 +1,31 @@
 ---
-date: '2026-10-12'
-description: Naučte se, jak extrahovat QR z PDF v Javě pomocí GroupDocs.Parser a exportovat
-  data barcode do XML pro následné zpracování.
+date: '2026-12-22'
+description: Zjistěte, jak číst QR kódy z PDF v Javě pomocí GroupDocs.Parser a exportovat
+  data čárových kódů do XML pro následné zpracování.
+images:
+- /java/barcode-extraction/java-pdf-barcode-extraction-xml-export-groupdocs-parser/og-image.png
 keywords:
-- extract QR from PDF
-- how to read QR
-- read QR codes Java
-- parse QR codes Java
-- PDF QR code extraction
-lastmod: '2026-10-12'
-og_description: Naučte se, jak extrahovat QR z PDF v Javě pomocí GroupDocs.Parser
-  a exportovat data barcode do XML pro následné zpracování.
+- read qr codes from pdf
+- extract qr codes java
+- how to extract qr from pdf
+- parse qr codes java
+lastmod: '2026-12-22'
+og_description: Zjistěte, jak číst QR kódy z PDF v Javě pomocí GroupDocs.Parser, a
+  poté exportovat dekódovaná data do XML pro bezproblémovou integraci s ERP nebo analytickými
+  systémy. (158 characters)
 og_image_alt: Guide showing Java code that extracts QR codes from PDF files with GroupDocs.Parser
   and saves results as XML
-og_title: Jak extrahovat QR z PDF v Javě pomocí GroupDocs.Parser
+og_title: Číst QR kódy z PDF v Javě pomocí GroupDocs.Parser
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-12'
-  description: Learn how to extract QR from PDF in Java using GroupDocs.Parser and
-    export the barcode data to XML for downstream processing.
-  headline: How to extract QR from PDF in Java with GroupDocs.Parser
+  dateModified: '2026-12-22'
+  description: Learn how to read QR codes from PDF in Java using GroupDocs.Parser
+    and export the barcode data to XML for downstream processing.
+  headline: Read QR codes from PDF in Java with GroupDocs.Parser
   type: TechArticle
-- description: Learn how to extract QR from PDF in Java using GroupDocs.Parser and
-    export the barcode data to XML for downstream processing.
-  name: How to extract QR from PDF in Java with GroupDocs.Parser
+- description: Learn how to read QR codes from PDF in Java using GroupDocs.Parser
+    and export the barcode data to XML for downstream processing.
+  name: Read QR codes from PDF in Java with GroupDocs.Parser
   steps:
   - name: verify barcode support
     text: 'Before attempting extraction, confirm that the document format supports
@@ -49,22 +51,15 @@ schemas:
       `data.xml` contains one `<Barcode>` element per QR code, with attributes for
       page number, coordinates, and decoded value.'
   type: HowTo
-- questions:
+- description: Frequently asked questions about QR code extraction with GroupDocs.Parser.
+  mainEntity:
   - answer: Yes, the library supports barcode extraction from common image formats
       (PNG, JPEG, TIFF).
     question: Can I extract barcodes from image files using GroupDocs.Parser?
-  - answer: QR, Code 39, Code 128, DataMatrix, PDF417, and many more. Refer to the
+  - answer: QR, Code 39, Code 128, DataMatrix, PDF417, and many more. Refer to the
       API docs for the full list.
     question: What barcode formats are recognized?
-  - answer: 'Pass the password to the `Parser` constructor: `new Parser(filePath,
-      "password")`.'
-    question: How should I handle password‑protected PDFs?
-  - answer: The trial provides full functionality but adds a watermark to extracted
-      data. For production, acquire a commercial license.
-    question: Is the trial version sufficient for production testing?
-  - answer: Create multiple `BarcodeOptions` instances or pass an array of types to
-      scan for all needed formats in one pass.
-    question: What if my PDF contains both QR and linear barcodes?
+  name: FAQ
   type: FAQPage
 tags:
 - extract QR
@@ -72,31 +67,31 @@ tags:
 - Java PDF processing
 - barcode extraction
 - XML export
-title: Jak extrahovat QR z PDF v Javě pomocí GroupDocs.Parser
+title: Jak číst QR kódy z PDF v Javě pomocí GroupDocs.Parser
 type: docs
 url: /cs/java/barcode-extraction/java-pdf-barcode-extraction-xml-export-groupdocs-parser/
 weight: 1
 ---
 
-# Jak extrahovat QR z PDF v Javě s GroupDocs.Parser
+# Jak číst QR kódy z PDF v Javě s GroupDocs.Parser
 
-V moderních obchodních pracovních postupech může **extrahování QR z PDF** souborů proměnit úzké hrdlo ručního zadávání dat v plně automatizovanou pipeline. Ať už zpracováváte přepravní manifesty, maloobchodní účtenky nebo produktové katalogy, rychlé a spolehlivé získávání informací z QR je nezbytné pro systémy níže v řetězci. Tento tutoriál vás provede používáním **GroupDocs.Parser for Java** k načtení QR kódů (a dalších čárových kódů) z PDF a exportem výsledků do čistého XML souboru, který může konzumovat váš ERP, inventární nebo analytický platforma.
+V moderních obchodních pracovních postupech může **čtení QR kódů z PDF** souborů proměnit úzké hrdlo ručního zadávání dat v plně automatizovanou pipeline. Ať už zpracováváte přepravní manifesty, maloobchodní účtenky nebo produktové katalogy, rychlé a spolehlivé získávání informací z QR je nezbytné pro následné systémy jako ERP, inventář nebo analytické platformy. Tento tutoriál vás provede používáním **GroupDocs.Parser pro Javu** k detekci QR kódů (a dalších čárových kódů) v PDF a exportem výsledků do čistého XML souboru, který mohou vaše následné služby konzumovat.
 
 ## Rychlé odpovědi
-- **Co dělá GroupDocs.Parser for Java?** Čte PDF soubory a extrahuje strukturovaná data, jako jsou čárové kódy, tabulky a text.  
-- **Jak extrahovat QR kódy?** Nakonfigurujte `BarcodeOptions` s typem QR a zavolejte `parser.getBarcodes()`.  
+- **Co dělá GroupDocs.Parser pro Javu?** Čte PDF soubory a extrahuje strukturovaná data jako čárové kódy, tabulky a text.  
+- **Jak číst QR kódy z PDF?** Nakonfigurujte `BarcodeOptions` s typem QR a zavolejte `parser.getBarcodes()`.  
 - **Mohu číst QR kódy v Javě?** Ano—nastavte typ čárového kódu na `"QR"` v možnostech.  
 - **Potřebuji licenci?** Zkušební verze funguje pro testování; pro produkci je vyžadována komerční licence.  
-- **Jaká verze Javy je požadována?** Doporučuje se Java 8 nebo vyšší.
+- **Jaká verze Javy je vyžadována?** Doporučuje se Java 8 nebo vyšší.
 
-## Co znamená „extrahovat QR z PDF“ v kontextu zpracování PDF?
-Extrahování QR z PDF znamená skenování každé stránky pro grafiku kódovanou QR, dekódování vložených dat a jejich vrácení ve formátu přátelském pro programy. GroupDocs.Parser abstrahuje nízkoúrovňovou analýzu obrazu, takže se můžete soustředit na obchodní logiku místo manipulace s pixely.
+## Co znamená „čtení QR z PDF“ v kontextu zpracování PDF?
+Čtení QR z PDF znamená skenování každé stránky pro grafiku zakódovanou QR, dekódování vložených dat a jejich vrácení ve formátu přátelském pro programy. GroupDocs.Parser abstrahuje nízkoúrovňovou analýzu obrazu, zpracování konverze obrazu, binarizaci a korekci chyb, takže vývojáři se mohou soustředit na obchodní logiku místo manipulace s pixely.
 
 ## Proč použít GroupDocs.Parser pro extrakci QR?
-GroupDocs.Parser podporuje **více než 30 vstupních formátů** a může zpracovávat PDF až do **500 MB** bez načítání celého souboru do paměti, poskytující vysoce přesné výsledky i při nízkém rozlišení skenů. Můžete zvolit `QualityMode.Low` pro rychlost nebo `QualityMode.High` pro maximální přesnost a stejná API funguje pro PDF, obrázky i Office dokumenty, čímž eliminuje potřebu více knihoven.
+GroupDocs.Parser podporuje **více než 30 vstupních formátů** a může zpracovávat PDF až do **500 MB** bez načítání celého souboru do paměti, poskytuje vysoce přesné výsledky i při nízkém rozlišení skenů. Můžete zvolit `QualityMode.Low` pro rychlost nebo `QualityMode.High` pro maximální přesnost a stejné API funguje pro PDF, obrázky i Office dokumenty, čímž eliminuje potřebu více knihoven.
 
 ## Předpoklady
-- **GroupDocs.Parser for Java** (verze 25.5 nebo novější).  
+- **GroupDocs.Parser pro Javu** (verze 25.5 nebo novější).  
 - Maven nebo ruční stažení JAR.  
 - Vývojové prostředí Java 8+ (IntelliJ IDEA, Eclipse nebo jakýkoli editor).  
 
@@ -122,6 +117,9 @@ Přidejte repozitář GroupDocs a závislost do vašeho `pom.xml`:
 </dependencies>
 ```
 
+### Přímé stažení
+Alternativně, stáhněte nejnovější JAR z [GroupDocs.Parser pro Java releases](https://releases.groupdocs.com/parser/java/).
+
 ```xml
 <repositories>
     <repository>
@@ -140,18 +138,15 @@ Přidejte repozitář GroupDocs a závislost do vašeho `pom.xml`:
 </dependencies>
 ```
 
-### Přímé stažení
-Alternativně stáhněte nejnovější JAR z [GroupDocs.Parser for Java releases](https://releases.groupdocs.com/parser/java/).
-
 #### Kroky získání licence
-- **Free trial:** 30‑denní zkušební verze s plnou sadou funkcí.  
-- **Temporary license:** Požádejte o dočasný klíč pro rozšířené hodnocení.  
-- **Purchase:** Získejte komerční licenci pro produkční nasazení.
+- **Bezplatná zkušební verze:** 30‑denní zkušební verze s plnou sadou funkcí.  
+- **Dočasná licence:** Žádost o dočasnou licenci prostřednictvím [Žádost o dočasnou licenci](https://purchase.groupdocs.com/temporary-license/).  
+- **Nákup:** Získejte komerční licenci pro produkční nasazení.
 
 ### Základní inicializace a nastavení
-Vytvořte instanci `Parser`, která ukazuje na PDF, které chcete analyzovat:
+`Parser` je hlavní třída v GroupDocs.Parser, která představuje dokument a poskytuje metody pro extrakci obsahu jako text, tabulky a čárové kódy.
 
-`Parser` je hlavní třída v GroupDocs.Parser, která představuje dokument a poskytuje metody pro extrahování obsahu, jako je text, tabulky a čárové kódy.  
+Vytvořte instanci `Parser`, která ukazuje na PDF, které chcete analyzovat:
 
 ```java
 import com.groupdocs.parser.Parser;
@@ -169,7 +164,7 @@ class BarcodeExtractor {
 ```
 
 ## Jak číst QR kódy v PDF v Javě pomocí GroupDocs.Parser
-Čtení QR kódů v PDF v Javě pomocí GroupDocs.Parser zahrnuje vytvoření instance parseru, konfiguraci možností čárových kódů pro cílení na typy QR, vyvolání metody pro extrakci čárových kódů a následné zpracování vrácených objektů čárových kódů. Proces je jednoduchý, funguje na jakékoli stránce PDF a vrací dekódované hodnoty spolu s pozičními metadaty pro další zpracování.
+Načtěte PDF, nakonfigurujte QR‑specifické možnosti, zavolejte metodu extrakce a poté exportujte výsledky do XML. Tento end‑to‑end tok vám umožní integrovat QR data do jakékoli následné Java služby s jen několika řádky kódu.
 
 ### Krok 1: ověření podpory čárových kódů
 Před pokusem o extrakci potvrďte, že formát dokumentu podporuje skenování čárových kódů:
@@ -184,7 +179,7 @@ if (!parser.getFeatures().isBarcodes()) {
 *Vysvětlení:* Tento guard (ochrana) zabraňuje chybám za běhu u nepodporovaných typů souborů.
 
 ### Krok 2: konfigurace možností čárových kódů (čtení QR kódů v Javě)
-`BarcodeOptions` je konfigurační objekt, který vám umožňuje specifikovat, které symbologie čárových kódů detekovat, nastavit režim kvality skenování a jemně doladit parametry jako prahy detekce, což zajišťuje optimální výkon pro cílové QR kódy.
+`BarcodeOptions` je konfigurační objekt, který vám umožní specifikovat, které symbologie čárových kódů detekovat, nastavit režim kvality skenování a jemně doladit parametry jako prahy detekce, což zajišťuje optimální výkon pro cílové QR kódy.
 
 ```java
 import com.groupdocs.parser.options.BarcodeOptions;
@@ -195,7 +190,7 @@ BarcodeOptions options = new BarcodeOptions(QualityMode.Low, QualityMode.Low, "Q
 
 *Vysvětlení:* `QualityMode.Low` urychluje zpracování; přepněte na `High`, pokud potřebujete vyšší přesnost. Argument `"QR"` říká enginu, aby hledal pouze čárové kódy typu QR.
 
-### Krok 3: extrahování QR dat
+### Krok 3: extrakce QR dat
 `parser.getBarcodes(options)` skenuje dokument pomocí poskytnutých `BarcodeOptions` a vrací kolekci objektů `PageBarcodeArea`, z nichž každý obsahuje dekódovanou QR hodnotu, číslo stránky a přesné souřadnice čárového kódu na stránce, což umožňuje přesné následné zpracování.
 
 ```java
@@ -229,19 +224,19 @@ exporter.exportBarcodes(barcodes, "YOUR_OUTPUT_DIRECTORY/data.xml");
 *Vysvětlení:* Výsledný `data.xml` obsahuje jeden element `<Barcode>` na QR kód, s atributy pro číslo stránky, souřadnice a dekódovanou hodnotu.
 
 ## Praktické aplikace
-1. **Inventory management:** Automaticky naplňovat databáze zásob čtením QR značek na příchozích PDF přepravních dokumentech.  
-2. **Supply‑chain visibility:** Sledovat balíky v reálném čase extrahováním QR identifikátorů vložených do logistických dokumentů.  
-3. **Retail receipts:** Získávat propagační nebo zárukové informace z QR kódů tištěných na digitálních účtenkách.
+1. **Řízení zásob:** Automatické naplnění databází zásob čtením QR štítků na příchozích PDF zásilek.  
+2. **Viditelnost dodavatelského řetězce:** Sledování balíků v reálném čase extrakcí QR identifikátorů vložených do logistických dokumentů.  
+3. **Maloobchodní účtenky:** Získání propagačních nebo zárukových informací z QR kódů tištěných na digitálních účtenkách.
 
 ## Úvahy o výkonu
-- **Memory management:** Pro velmi velké PDF soubory zpracovávejte stránky ve streamovacím režimu místo načítání celého souboru do paměti.  
-- **QualityMode selection:** Použijte `Low` pro hromadné zpracování; přepněte na `High`, když pracujete s nízkým rozlišením skenů.  
-- **Library updates:** Udržujte GroupDocs.Parser aktuální, aby jste těžili z nejnovějších vylepšení výkonu a oprav chyb.
+- **Správa paměti:** Pro velmi velké PDF zpracovávejte stránky ve streamovacím režimu místo načítání celého souboru do paměti.  
+- **Výběr QualityMode:** Použijte `Low` pro hromadné zpracování; přepněte na `High`, když pracujete s nízkým rozlišením skenů.  
+- **Aktualizace knihovny:** Udržujte GroupDocs.Parser aktuální, abyste využili nejnovější vylepšení výkonu a opravy chyb.
 
 ## Časté problémy a řešení
-| Příznak | Pravděpodobná příčina | Řešení |
+| Příznak | Předpokládaná příčina | Řešení |
 |---------|-----------------------|--------|
-| Žádné čárové kódy nebyly vráceny | Zadán nesprávný typ čárového kódu | Změňte `"QR"` na odpovídající typ (např. `"CODE_128"`). |
+| Nebyl vrácen žádný čárový kód | Zadán nesprávný typ čárového kódu | Změňte `"QR"` na vhodný typ (např. `"CODE_128"`). |
 | Chyba nedostatku paměti u velkých PDF | Celý dokument načten najednou | Zpracovávejte stránky jednotlivě nebo zvyšte velikost haldy JVM (`-Xmx2g`). |
 | Prázdný XML soubor | `exportBarcodes` zavoláno před extrakcí | Ujistěte se, že `parser.getBarcodes(options)` vrací data před exportem. |
 
@@ -250,7 +245,7 @@ exporter.exportBarcodes(barcodes, "YOUR_OUTPUT_DIRECTORY/data.xml");
 A: Ano, knihovna podporuje extrakci čárových kódů z běžných formátů obrázků (PNG, JPEG, TIFF).
 
 **Q: Jaké formáty čárových kódů jsou rozpoznány?**  
-A: QR, Code 39, Code 128, DataMatrix, PDF417 a mnoho dalších. Viz dokumentace API pro úplný seznam.
+A: QR, Code 39, Code 128, DataMatrix, PDF417 a mnoho dalších. Viz dokumentace API pro kompletní seznam.
 
 **Q: Jak mám zacházet s PDF chráněnými heslem?**  
 A: Předávejte heslo konstruktoru `Parser`: `new Parser(filePath, "password")`.
@@ -259,21 +254,22 @@ A: Předávejte heslo konstruktoru `Parser`: `new Parser(filePath, "password")`.
 A: Zkušební verze poskytuje plnou funkčnost, ale přidává vodoznak k extrahovaným datům. Pro produkci si pořiďte komerční licenci.
 
 **Q: Co když moje PDF obsahuje jak QR, tak lineární čárové kódy?**  
-A: Vytvořte více instancí `BarcodeOptions` nebo předávejte pole typů, aby se skenovaly všechny potřebné formáty najednou.
+A: Vytvořte několik instancí `BarcodeOptions` nebo předávejte pole typů pro skenování všech potřebných formátů najednou.
 
-**Poslední aktualizace:** 2026-10-12  
+---
+
+**Poslední aktualizace:** 2026-12-22  
 **Testováno s:** GroupDocs.Parser 25.5  
 **Autor:** GroupDocs  
 
 ## Zdroje
 - [GroupDocs.Parser Java dokumentace](https://docs.groupdocs.com/parser/java/)
 - [API reference](https://reference.groupdocs.com/parser/java)
-- [Download GroupDocs.Parser](https://releases.groupdocs.com/parser/java/)
-- [GitHub repozitář](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java)
+- [Stáhnout GroupDocs.Parser](https://releases.groupdocs.com/parser/java/)
+- [GitHub repository](https://github.com/groupdocs-parser/GroupDocs.Parser-for-Java)
 - [Bezplatné fórum podpory](https://forum.groupdocs.com/c/parser)
-- [Žádost o dočasnou licenci](https://purchase.groupdocs.com/temporary-license/)
 
 ## Související tutoriály
 - [Extrahovat čárový kód PDF GroupDocs Parser Java](/parser/java/barcode-extraction/extract-barcode-pdf-groupdocs-parser-java/)
 - [Jak načíst PDF z URL pomocí GroupDocs.Parser pro Javu](/parser/java/document-loading/)
-- [Extrahovat data formulářů PDF pomocí GroupDocs.Parser v Javě](/parser/java/form-extraction/groupdocs-parser-java-pdf-form-extraction/)
+- [Extrahovat data formuláře PDF pomocí GroupDocs.Parser v Javě](/parser/java/form-extraction/groupdocs-parser-java-pdf-form-extraction/)
