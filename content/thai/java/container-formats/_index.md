@@ -1,27 +1,29 @@
 ---
-date: 2026-10-12
-description: เรียนรู้วิธีวนซ้ำไฟล์ zip ใน Java ด้วย GroupDocs.Parser เพื่อการสกัด
-  zip อย่างมีประสิทธิภาพ รวมถึงไฟล์ที่มีการป้องกันด้วยรหัสผ่านและการจัดการไฟล์ขนาดใหญ่
+date: 2026-12-28
+description: เรียนรู้วิธีการแยกไฟล์ zip ใน Java ด้วย GroupDocs.Parser เพื่อการแยกไฟล์
+  zip ที่มีประสิทธิภาพ รวมถึงการจัดการไฟล์ที่มีการป้องกันด้วยรหัสผ่านและไฟล์ขนาดใหญ่
+images:
+- /java/container-formats/og-image.png
 keywords:
-- how to iterate zip
-- java zip extraction
+- how to extract zip
+- how to read zip
 - password protected zip java
-- extract files zip java
-lastmod: 2026-10-12
-og_description: วิธีวนซ้ำไฟล์ zip ใน Java ด้วย GroupDocs.Parser. ค้นพบการสกัดที่ใช้หน่วยความจำอย่างมีประสิทธิภาพ,
-  การสนับสนุน ZIP ที่ป้องกันด้วยรหัสผ่าน, และการจัดการไฟล์เก็บข้อมูลขนาดใหญ่
-og_image_alt: Guide to iterating ZIP archives in Java with GroupDocs.Parser
-og_title: วิธีวนซ้ำไฟล์ zip ใน Java ด้วย GroupDocs.Parser
+- read zip stream java
+lastmod: 2026-12-28
+og_description: วิธีการแยกไฟล์ zip ใน Java ด้วย GroupDocs.Parser คู่มือนี้แสดงการแยกไฟล์แบบสตรีมที่ใช้หน่วยความจำน้อย
+  รองรับ ZIP ที่ป้องกันด้วยรหัสผ่าน และการจัดการไฟล์เก็บข้อมูลขนาดใหญ่
+og_image_alt: 'Developer guide: extract zip files in Java using GroupDocs.Parser'
+og_title: วิธีการแยกไฟล์ zip ใน Java ด้วย GroupDocs.Parser
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-12'
-  description: Learn how to iterate zip files in Java using GroupDocs.Parser for efficient
+  dateModified: '2026-12-28'
+  description: Learn how to extract zip files in Java using GroupDocs.Parser for efficient
     zip extraction, including password‑protected archives and large file handling.
-  headline: How to iterate zip files in Java with GroupDocs.Parser
+  headline: How to extract zip files in Java with GroupDocs.Parser
   type: TechArticle
-- description: Learn how to iterate zip files in Java using GroupDocs.Parser for efficient
+- description: Learn how to extract zip files in Java using GroupDocs.Parser for efficient
     zip extraction, including password‑protected archives and large file handling.
-  name: How to iterate zip files in Java with GroupDocs.Parser
+  name: How to extract zip files in Java with GroupDocs.Parser
   steps:
   - name: set up the parser configuration
     text: The `Parser` class is the entry point for all operations. `Parser` is a
@@ -63,133 +65,118 @@ schemas:
     question: What Maven dependency do I need?
   type: FAQPage
 tags:
-- iterate zip
+- how to extract zip
 - GroupDocs.Parser
 - Java zip processing
 - container formats
-title: วิธีวนซ้ำไฟล์ zip ใน Java ด้วย GroupDocs.Parser
+title: วิธีการแยกไฟล์ zip ใน Java ด้วย GroupDocs.Parser
 type: docs
 url: /th/java/container-formats/
 weight: 16
 ---
 
-# วิธีการวนซ้ำไฟล์ zip ใน Java ด้วย GroupDocs.Parser
+# วิธีการสกัดไฟล์ zip ใน Java ด้วย GroupDocs.Parser
 
-การประมวลผลไฟล์ ZIP เป็นความต้องการที่พบบ่อยสำหรับนักพัฒนา Java ที่ต้องการอ่าน, แยกหรือวิเคราะห์เอกสารขนาดใหญ่หรือเอกสารที่ซ้อนกัน ในบทเรียนนี้คุณจะได้เรียนรู้ **วิธีการวนซ้ำไฟล์ zip ใน Java** ด้วย Streaming API ของ GroupDocs.Parser, แยกแต่ละรายการแบบ on‑the‑fly, และจัดการกับไฟล์ที่มีการป้องกันด้วยรหัสผ่านโดยไม่ต้องโหลดไฟล์ทั้งหมดเข้าสู่หน่วยความจำ ไม่ว่าคุณจะสร้างระบบจัดการเอกสาร, บริการทำดัชนี, หรือกระบวนการประมวลผลแบบชุด วิธีนี้จะช่วยให้การใช้หน่วยความจำต่ำและประสิทธิภาพสูง
+การประมวลผลไฟล์ ZIP เป็นความต้องการที่พบบ่อยสำหรับนักพัฒนา Java ที่ต้องการอ่าน, สกัด, หรือวิเคราะห์เอกสารขนาดใหญ่หรือเอกสารที่ซ้อนกัน ในบทเรียนนี้คุณจะได้เรียนรู้ **วิธีสกัด zip** ใน Java โดยใช้ Streaming API ของ GroupDocs.Parser, สกัดแต่ละรายการแบบ on‑the‑fly, และจัดการกับไฟล์ ZIP ที่มีการป้องกันด้วยรหัสผ่านโดยไม่ต้องโหลดไฟล์ทั้งหมดเข้าสู่หน่วยความจำ ไม่ว่าคุณจะสร้างระบบจัดการเอกสาร, บริการทำดัชนี, หรือกระบวนการประมวลผลแบบ batch‑processing, วิธีนี้จะช่วยให้การใช้หน่วยความจำต่ำและประสิทธิภาพสูง
 
-## คำตอบสั้น
-- **“iterate zip files java” หมายถึงอะไร?** หมายถึงการอ่านแต่ละรายการภายในไฟล์ ZIP อย่างต่อเนื่องด้วยโค้ด Java, ประมวลผลไฟล์หนึ่งครั้งต่อหนึ่งไฟล์  
-- **ทำไมต้องใช้ GroupDocs.Parser?** มันมี Streaming API, การตรวจจับประเภทไฟล์ในตัว, และรองรับไฟล์ ZIP ที่มีการป้องกันด้วยรหัสผ่าน  
-- **ฉันต้องการไลเซนส์หรือไม่?** ไลเซนส์ชั่วคราวใช้ได้สำหรับการทดสอบ; ไลเซนส์เชิงพาณิชย์จำเป็นสำหรับการใช้งานในสภาพแวดล้อมจริง  
-- **สามารถจัดการ ZIP ที่มีการป้องกันด้วยรหัสผ่านได้หรือไม่?** ได้ – เพียงส่งรหัสผ่านเมื่อเปิดสตรีมคอนเทนเนอร์  
-- **ต้องการเวอร์ชัน Java ใด?** รองรับ Java 8 หรือสูงกว่าอย่างเต็มที่  
+## คำตอบเร็ว
+- **What does “iterate zip files java” mean?** หมายถึงการอ่านแต่ละรายการภายในไฟล์ ZIP อย่างต่อเนื่องด้วยโค้ด Java, ประมวลผลไฟล์หนึ่งต่อหนึ่ง.  
+- **Why use GroupDocs.Parser?** มันมี Streaming API, การตรวจจับประเภทไฟล์ในตัว, และการสนับสนุนไฟล์ที่ป้องกันด้วยรหัสผ่าน.  
+- **Do I need a license?** ใบอนุญาตชั่วคราวใช้ได้สำหรับการทดสอบ; ใบอนุญาตเชิงพาณิชย์จำเป็นสำหรับการใช้งานในสภาพแวดล้อมการผลิต.  
+- **Can I handle password‑protected ZIPs?** ใช่ – คุณให้รหัสผ่านเมื่อเปิดสตรีมของคอนเทนเนอร์.  
+- **What Java version is required?** รองรับ Java 8 หรือสูงกว่าอย่างเต็มที่.  
 
-## วิธีการวนซ้ำ zip คืออะไร?
-`How to iterate zip` อธิบายเทคนิคการเดินผ่านคอนเทนเนอร์ ZIP รายการต่อรายการ, อ่านเมตาดาต้าและเนื้อหาของแต่ละไฟล์โดยไม่ต้องโหลดทั้งไฟล์เข้าสู่ RAM วิธีนี้จำเป็นสำหรับการประมวลผลไฟล์อาร์ไคฟ์หลายกิกะไบต์หรือโครงสร้างโฟลเดอร์ที่ซ้อนลึกอย่างมีประสิทธิภาพ
+## วิธีการ iterate zip คืออะไร
+การทำ iterate zip หมายถึงการเดินผ่านคอนเทนเนอร์ ZIP รายการต่อรายการ, อ่านเมตาดาต้าและเนื้อหาของแต่ละไฟล์โดยไม่ต้องโหลดไฟล์ทั้งหมดเข้าสู่ RAM วิธีนี้ช่วยให้นักพัฒนาสามารถประมวลผลไฟล์อาร์ไคฟ์ขนาดใดก็ได้, จัดการไดเรกทอรีที่ซ้อนกัน, และใช้ตรรกะต่อไฟล์ เช่น การตรวจจับประเภทหรือการแปลง, ในขณะที่ทำให้การใช้หน่วยความจำต่ำและประสิทธิภาพสูง
 
-## ทำไมต้องใช้ GroupDocs.Parser สำหรับการประมวลผล ZIP ใน Java?
-GroupDocs.Parser อ่านไฟล์อาร์ไคฟ์แบบสตรีมมิ่ง, ทำให้การใช้หน่วยความจำจำกัดอยู่ที่ไม่กี่กิโลไบต์ต่อรายการ ไลบรารียังตรวจจับไฟล์รูปแบบกว่า 70 ประเภทโดยอัตโนมัติ, ข้ามรายการที่เสียหายอย่างราบรื่น, และรองรับ ZIP ที่มีการป้องกันด้วยรหัสผ่านโดยไม่ต้องตั้งค่าเพิ่มเติม ในการทดสอบเบนช์มาร์ค parser สามารถวนซ้ำอาร์ไคฟ์ขนาด 5 GB ที่มี 10 000 รายการได้ภายในน้อยกว่า 30 วินาทีบนเซิร์ฟเวอร์ 8‑คอร์มาตรฐาน
+## ทำไมต้องใช้ GroupDocs.Parser สำหรับการประมวลผล ZIP ใน Java
+GroupDocs.Parser อ่านไฟล์อาร์ไคฟ์ในรูปแบบสตรีมมิ่ง, ซึ่งจำกัดการใช้หน่วยความจำเพียงไม่กี่กิโลไบต์ต่อรายการ ไลบรารียังสามารถตรวจจับรูปแบบไฟล์ **70+** ได้โดยอัตโนมัติ, ข้ามรายการที่เสียหายอย่างราบรื่น, และสนับสนุน ZIP ที่ป้องกันด้วยรหัสผ่านโดยไม่ต้องตั้งค่าเพิ่มเติม ในการทดสอบเบนช์มาร์ค parser สามารถทำ iterate ไฟล์อาร์ไคฟ์ขนาด **5 GB** ที่มี **10 000** รายการได้ภายใน **30 seconds** บนเซิร์ฟเวอร์ 8‑core มาตรฐาน
 
 ## ข้อกำหนดเบื้องต้น
-- ติดตั้ง Java 8 หรือใหม่กว่าในเครื่องพัฒนาของคุณ  
-- เพิ่ม GroupDocs.Parser สำหรับ Java ลงในโปรเจกต์ผ่าน Maven หรือ Gradle  
-- ได้รับคีย์ไลเซนส์ชั่วคราวหรือเต็มจากพอร์ทัลของ GroupDocs  
+- Java 8 หรือใหม่กว่า ติดตั้งบนเครื่องพัฒนาของคุณ.  
+- GroupDocs.Parser สำหรับ Java เพิ่มเข้าในโครงการผ่าน Maven หรือ Gradle.  
+- คีย์ใบอนุญาตชั่วคราวหรือเต็มที่ได้จากพอร์ทัลของ GroupDocs.  
 
-## วิธีการวนซ้ำไฟล์ zip ใน Java ด้วย GroupDocs.Parser
-คลาส `Parser` เป็นจุดเริ่มต้นสำหรับการทำงานทั้งหมดของ GroupDocs.Parser, จัดการการกำหนดค่าและการจัดการทรัพยากร  
-คลาส `Container` แทนอาร์ไคฟ์ทั่วไปและให้การเข้าถึงสตรีมของรายการต่าง ๆ  
-เพื่อวนซ้ำไฟล์ ZIP ใน Java ด้วย GroupDocs.Parser, สร้างอินสแตนซ์ `Parser`, เปิดอาร์ไคฟ์ด้วย `Container.openAsStream()`, แล้วทำการวนลูปผ่านออบเจกต์ `ContainerItem` ที่คืนกลับมา สำหรับแต่ละรายการคุณสามารถอ่านชื่อ, ขนาด, ตรวจจับประเภทไฟล์, และเลือกแยกสตรีมได้ทั้งหมดโดยไม่ต้องโหลดอาร์ไคฟ์เต็มเข้าสู่หน่วยความจำ
+## วิธีสกัดไฟล์ zip ด้วย Java และ GroupDocs.Parser
+โหลดไฟล์ ZIP ของคุณด้วย `Parser`, เปิดเป็นสตรีม, และวนลูปผ่านอ็อบเจกต์ `ContainerItem` ที่คืนค่า สำหรับแต่ละรายการคุณสามารถอ่านชื่อ, ขนาด, ตรวจจับประเภทไฟล์ด้วย `FileTypeDetector`, และเลือกสกัดสตรีมเพื่อการประมวลผลต่อไป — ทั้งหมดนี้โดยไม่ต้องโหลดไฟล์อาร์ไคฟ์ทั้งหมดเข้าสู่หน่วยความจำ
 
 ### คำตอบโดยตรง
-สร้างอินสแตนซ์ `Parser`, เปิด ZIP ด้วย `Container.openAsStream()`, จากนั้นวนลูปผ่านคอลเลกชัน `ContainerItem` ที่คืนกลับมา สำหรับแต่ละรายการคุณสามารถอ่านชื่อ, ขนาด, ตรวจจับประเภทไฟล์ด้วย `FileTypeDetector`, และเลือกแยกสตรีมเพื่อประมวลผลต่อได้ — ทั้งหมดโดยไม่ต้องโหลดอาร์ไคฟ์ทั้งหมดเข้าสู่หน่วยความจำ
+สร้างอินสแตนซ์ `Parser`, เปิด ZIP ด้วย `Container.openAsStream()`, จากนั้นวนลูปผ่านคอลเลกชัน `ContainerItem` ที่คืนค่า สำหรับแต่ละรายการคุณสามารถอ่านชื่อ, ขนาด, ตรวจจับประเภทไฟล์ด้วย `FileTypeDetector`, และเลือกสกัดสตรีมเพื่อการประมวลผลต่อไป — ทั้งหมดนี้โดยไม่ต้องโหลดไฟล์อาร์ไคฟ์ทั้งหมดเข้าสู่หน่วยความจำ
 
-### ขั้นตอนที่ 1: ตั้งค่าการกำหนดค่า parser
-คลาส `Parser` เป็นจุดเริ่มต้นสำหรับการทำงานทั้งหมด  
-`Parser` เป็นอ็อบเจกต์ระดับบนที่โหลดการกำหนดค่าของไลบรารีและเตรียมสภาพแวดล้อมสำหรับการจัดการคอนเทนเนอร์ สร้างอินสแตนซ์แล้วชี้ไปยังเส้นทางไฟล์ ZIP
+## ขั้นตอนที่ 1: ตั้งค่าการกำหนดค่า parser
+`Parser` เป็นอ็อบเจกต์ระดับบนสุดที่โหลดการกำหนดค่าของไลบรารีและเตรียมสภาพแวดล้อมสำหรับการจัดการคอนเทนเนอร์ สร้างอินสแตนซ์แล้วชี้ไปที่เส้นทางไฟล์ ZIP.
 
-### ขั้นตอนที่ 2: เปิดคอนเทนเนอร์เป็นสตรีม
-`Container` แทนอาร์ไคฟ์ทั่วไป (ZIP, PDF portfolio, EML, ฯลฯ)  
-`Container.openAsStream()` เปิดอาร์ไคฟ์ในโหมดสตรีมมิ่งและคืนค่า `Iterable<ContainerItem>` ที่คุณสามารถเดินทางได้อย่างปลอดภัย
+## ขั้นตอนที่ 2: เปิดคอนเทนเนอร์เป็นสตรีม
+`Container` เป็นตัวห่ออาร์ไคฟ์ทั่วไปที่รองรับ ZIP, PDF portfolios, EML, และอื่น ๆ `Container.openAsStream()` เปิดอาร์ไคฟ์ในโหมดสตรีมมิ่งและคืนค่า `Iterable<ContainerItem>` ที่คุณสามารถเดินทางได้อย่างปลอดภัย.
 
-### ขั้นตอนที่ 3: วนลูปผ่านแต่ละรายการ
-`ContainerItem` อธิบายไฟล์หรือโฟลเดอร์เดียวภายในอาร์ไคฟ์, เปิดเผยชื่อ, ขนาด, และสตรีมของเนื้อหา  
-`ContainerItem` อธิบายไฟล์หรือโฟลเดอร์เดียวภายในอาร์ไคฟ์  
-ในระหว่างการวนลูปคุณสามารถเรียก `getName()`, `getSize()`, และ `getStream()` บนแต่ละรายการ ใช้ `FileTypeDetector.detectFileType(stream)` เพื่อระบุรูปแบบที่แน่นอน — วิธีนี้ช่วยหลีกเลี่ยงการตรวจสอบส่วนขยายด้วยตนเอง
+## ขั้นตอนที่ 3: วนลูปผ่านแต่ละรายการ
+`ContainerItem` แทนไฟล์หรือโฟลเดอร์เดี่ยวภายในอาร์ไคฟ์, เปิดเผยชื่อ, ขนาด, และสตรีมเนื้อหา ระหว่างการทำ iterate คุณสามารถเรียก `getName()`, `getSize()`, และ `getStream()` สำหรับแต่ละรายการ ใช้ `FileTypeDetector.detectFileType(stream)` เพื่อระบุรูปแบบที่แน่นอน — วิธีนี้หลีกเลี่ยงการตรวจสอบนามสกุลไฟล์ด้วยตนเอง.
 
-### ขั้นตอนที่ 4: ใช้ตรรกะกำหนดเองต่อประเภทไฟล์
-ตามประเภทที่ตรวจจับได้คุณอาจ:
-- รัน OCR บนไฟล์รูปภาพ  
-- แยกข้อความจาก PDF  
-- วิเคราะห์เนื้อหาอีเมลจากไฟล์ EML  
+## ขั้นตอนที่ 4: ใช้ตรรกะแบบกำหนดเองต่อประเภทไฟล์
+ตามประเภทที่ตรวจจับได้ คุณอาจ:
+- รัน OCR บนไฟล์รูปภาพ.  
+- สกัดข้อความจาก PDF.  
+- แยกส่วนเนื้อหาอีเมลจากไฟล์ EML.  
 
-### ขั้นตอนที่ 5: ทำความสะอาดทรัพยากร
-ปิดสตรีมคอนเทนเนอร์เสมอ (หรือใช้คำสั่ง *try‑with‑resources* ของ Java) เพื่อปล่อยตัวจัดการไฟล์โดยเร็ว
+## ขั้นตอนที่ 5: ทำความสะอาดทรัพยากร
+ควรปิดสตรีมของคอนเทนเนอร์เสมอ (หรือใช้คำสั่ง *try‑with‑resources* ของ Java) เพื่อปล่อยตัวจัดการไฟล์โดยเร็ว.
 
-> **Pro tip:** ผสานตัววนซ้ำกับเฟรมเวิร์กบันทึกเช่น SLF4J เพื่อบันทึกชื่อ, ขนาด, และประเภทที่ตรวจจับของแต่ละรายการ วิธีนี้ทำให้การแก้ไขปัญหางานแบตช์ขนาดใหญ่ง่ายขึ้นมาก
+> **เคล็ดลับ:** Combine the iterator with a logging framework such as SLF4J to record each entry’s name, size, and detected type. This makes troubleshooting large batch jobs much easier.
 
-## ตรวจจับประเภทไฟล์ ZIP ในไฟล์เก็บ
-`FileTypeDetector` เป็นยูทิลิตี้ที่อ่านไบต์มหัศจรรย์ของไฟล์เพื่อกำหนดรูปแบบและ MIME type  
-การระบุประเภทไฟล์ที่แน่นอนของแต่ละรายการช่วยให้คุณเลือกเส้นทางการประมวลผลที่เหมาะสม GroupDocs.Parser มีตัวตรวจจับในตัวที่อ่านไบต์มหัศจรรย์ของไฟล์, ดังนั้นคุณไม่จำเป็นต้องเขียนการตรวจสอบเอง เรียก `detectFileType()` บนสตรีมของ `ContainerItem` ปัจจุบันเพื่อรับออบเจกต์ `FileType` ที่รวม MIME type และชื่อรูปแบบ
+## วิธีอ่านสตรีม zip ใน Java?
+`Container.openAsStream()` เปิดอาร์ไคฟ์ในโหมดสตรีมมิ่ง, คืนค่าคอลเลกชันแบบ iterable ของรายการต่าง ๆ การอ่าน ZIP เป็นสตรีมทำให้คุณประมวลผลแต่ละรายการโดยไม่ต้องโหลดอาร์ไคฟ์ทั้งหมดเข้าสู่หน่วยความจำ, ซึ่งสำคัญสำหรับสภาพแวดล้อมที่มีขนาดใหญ่หรือจำกัดหน่วยความจำ ใช้ `Container.openAsStream()` เพื่อรับ `Iterable<ContainerItem>` แล้วอ่าน `InputStream` ของแต่ละรายการผ่าน `getStream()` วิธีนี้ประมวลผลข้อมูลเป็นชิ้นเล็ก ๆ, ทำให้ขนาด heap ของ JVM อยู่ภายใต้การควบคุมแม้กับอาร์ไคฟ์หลายกิกะไบต์.
 
-## บทแนะนำที่พร้อมใช้งาน
+## วิธีจัดการ zip ที่ป้องกันด้วยรหัสผ่านใน Java?
+`Container.openAsStream(password)` เป็น overload ที่เปิดอาร์ไคฟ์ที่ป้องกันด้วยรหัสผ่านในโหมดสตรีมมิ่ง, ให้เข้าถึงรายการที่ถอดรหัสแล้ว ส่งรหัสผ่านโดยตรงไปยัง overload `Container.openAsStream(password)` เมื่อเปิดอาร์ไคฟ์ GroupDocs.Parser จะถอดรหัสแต่ละรายการแบบ on‑the‑fly, ทำให้คุณสามารถทำ iterate และสกัดไฟล์ได้เช่นเดียวกับ ZIP ที่ไม่มีการป้องกัน ตรวจสอบให้แน่ใจว่ารหัสผ่านถูกเก็บอย่างปลอดภัย (เช่นในตัวแปรสภาพแวดล้อมหรือ secret manager) และไม่ควรเขียนเป็นค่าคงที่ในไฟล์ซอร์ส.
 
-### [ตรวจจับประเภทไฟล์ใน ZIP Archives ด้วย GroupDocs.Parser สำหรับ Java](./detect-file-types-zip-groupdocs-parser-java/)
-เรียนรู้วิธีตรวจจับประเภทไฟล์ภายใน ZIP Archives อย่างมีประสิทธิภาพด้วย GroupDocs.Parser สำหรับ Java. ทำให้การจัดการเอกสารของคุณเป็นเรื่องง่ายด้วยคู่มือเชิงปฏิบัตินี้
+## ตรวจจับประเภทไฟล์ ZIP ในอาร์ไคฟ์
+`FileTypeDetector` อ่าน magic bytes ของไฟล์เพื่อกำหนดรูปแบบและ MIME type การระบุประเภทไฟล์ที่แน่นอนของแต่ละรายการช่วยให้คุณตัดสินใจเส้นทางการประมวลผลที่เหมาะสม ตัวตรวจจับในตัวของ GroupDocs.Parser อ่าน magic bytes ของไฟล์, ดังนั้นคุณไม่จำเป็นต้องตรวจสอบแบบกำหนดเอง เรียก `detectFileType()` บนสตรีมของ `ContainerItem` ปัจจุบันเพื่อรับอ็อบเจ็กต์ `FileType` ที่รวม MIME type และชื่อรูปแบบ.
 
-### [แยกไฟล์แนบ PDF ด้วย GroupDocs.Parser ใน Java: คู่มือครบวงจร](./extract-attachments-pdf-groupdocs-parser-java/)
-เรียนรู้วิธีแยกไฟล์ฝังใน PDF Portfolio อย่างง่ายดายด้วย GroupDocs.Parser สำหรับ Java. ปรับปรุงกระบวนการจัดการเอกสารของคุณด้วยบทแนะนำขั้นตอนต่อขั้นตอนนี้
-
-### [แยกข้อความและเมตาดาต้าจากไฟล์ ZIP ด้วย GroupDocs.Parser Java: คู่มือเต็มสำหรับนักพัฒนา](./extract-text-metadata-zip-files-groupdocs-parser-java/)
-เรียนรู้วิธีแยกข้อความและเมตาดาต้าจากไฟล์ ZIP อย่างมีประสิทธิภาพด้วย GroupDocs.Parser ใน Java. ทำให้เวิร์กโฟลว์ของคุณเร็วขึ้นด้วยคู่มือที่ครอบคลุมนี้
-
-### [แยกข้อความจากไฟล์ ZIP ใน Java ด้วย GroupDocs.Parser: คู่มือเชิงลึก](./extract-text-zip-files-groupdocs-parser-java/)
-เรียนรู้วิธีแยกข้อความจากไฟล์ ZIP อย่างมีประสิทธิภาพด้วย GroupDocs.Parser สำหรับ Java. บทเรียนนี้ครอบคลุมการตั้งค่า, ตัวอย่างโค้ด, และการประยุกต์ใช้งานจริง
-
-### [วิธีแยกรายการคอนเทนเนอร์จากเอกสารด้วย GroupDocs.Parser สำหรับ Java](./extract-container-items-groupdocs-parser-java/)
-เรียนรู้วิธีแยกไฟล์แนบและเอกสารฝังจาก PDF, อีเมล, และอื่น ๆ อย่างมีประสิทธิภาพด้วย GroupDocs.Parser ใน Java. ทำตามคู่มือขั้นตอนต่อขั้นตอนของเรา
-
-### [วนซ้ำผ่าน ZIP Archives ด้วย GroupDocs.Parser Java: คู่มือเชิงลึก](./iterate-zip-archive-groupdocs-parser-java/)
-เรียนรู้วิธีอัตโนมัติการดึงชื่อไฟล์และขนาดจาก ZIP Archives ด้วย GroupDocs.Parser สำหรับ Java. ทำให้เวิร์กโฟลว์ของคุณราบรื่นด้วยคำแนะนำทีละขั้นตอน
+## บทเรียนที่พร้อมใช้งาน
+- [ตรวจจับประเภทไฟล์ใน ZIP Archives ด้วย GroupDocs.Parser สำหรับ Java](./detect-file-types-zip-groupdocs-parser-java/)
+- [สกัดไฟล์แนบ PDF ด้วย GroupDocs.Parser ใน Java: คู่มือครบวงจร](./extract-attachments-pdf-groupdocs-parser-java/)
+- [สกัดข้อความและเมตาดาต้าจากไฟล์ ZIP ด้วย GroupDocs.Parser Java: คู่มือครบสำหรับนักพัฒนา](./extract-text-metadata-zip-files-groupdocs-parser-java/)
+- [สกัดข้อความจากไฟล์ ZIP ใน Java ด้วย GroupDocs.Parser: คู่มือครบวงจร](./extract-text-zip-files-groupdocs-parser-java/)
+- [วิธีสกัด Container Items จากเอกสารด้วย GroupDocs.Parser สำหรับ Java](./extract-container-items-groupdocs-parser-java/)
+- [Iterate ผ่าน ZIP Archives ด้วย GroupDocs.Parser Java: คู่มือครบวงจร](./iterate-zip-archive-groupdocs-parser-java/)
 
 ## แหล่งข้อมูลเพิ่มเติม
-
 - [เอกสาร GroupDocs.Parser สำหรับ Java](https://docs.groupdocs.com/parser/java/)
 - [อ้างอิง API GroupDocs.Parser สำหรับ Java](https://reference.groupdocs.com/parser/java/)
 - [ดาวน์โหลด GroupDocs.Parser สำหรับ Java](https://releases.groupdocs.com/parser/java/)
 - [ฟอรั่ม GroupDocs.Parser](https://forum.groupdocs.com/c/parser)
 - [สนับสนุนฟรี](https://forum.groupdocs.com/)
-- [ไลเซนส์ชั่วคราว](https://purchase.groupdocs.com/temporary-license/)
+- [ใบอนุญาตชั่วคราว](https://purchase.groupdocs.com/temporary-license/)
 
 ## ปัญหาทั่วไปและวิธีแก้
-- **OutOfMemoryError บนไฟล์อาร์ไคฟ์ขนาดใหญ่:** ตรวจสอบว่าคุณใช้ Streaming API (`Container.openAsStream()`) แทนการโหลดไฟล์ทั้งหมด  
-- **การตรวจจับประเภทไฟล์ไม่รองรับ:** ตรวจสอบว่าไบต์มหัศจรรย์ของไฟล์ยังคงสมบูรณ์; ไฟล์เสียหายอาจถูกระบุผิด  
-- **ZIP ที่มีการป้องกันด้วยรหัสผ่านไม่สามารถเปิดได้:** ส่งรหัสผ่านไปยัง `Container.openAsStream(password)` เมื่อสร้างสตรีม  
+- **OutOfMemoryError on large archives:** ตรวจสอบว่าคุณใช้ Streaming API (`Container.openAsStream()`) แทนการโหลดไฟล์ทั้งหมด.  
+- **Unsupported file type detection:** ตรวจสอบว่า magic bytes ของไฟล์สมบูรณ์; ไฟล์ที่เสียหายอาจถูกระบุผิด.  
+- **Password‑protected ZIP fails to open:** ส่งรหัสผ่านไปยัง `Container.openAsStream(password)` เมื่อสร้างสตรีม.  
 
 ## คำถามที่พบบ่อย
 
-**Q:** ฉันสามารถประมวลผลไฟล์ ZIP ที่ใหญ่กว่า 2 GB ได้หรือไม่?  
-**A:** ได้. วิธีสตรีมมิ่งอ่านข้อมูลเป็นชิ้นเล็ก ๆ ทำให้ขนาดอาร์ไคฟ์ไม่เป็นข้อจำกัด
+**Q: Can I process ZIP files larger than 2 GB?**  
+A: ใช่. วิธีสตรีมมิ่งอ่านข้อมูลเป็นชิ้นเล็ก ๆ, ดังนั้นขนาดอาร์ไคฟ์ไม่เป็นข้อจำกัด.
 
-**Q:** GroupDocs.Parser รองรับการอัปเดตแบบเพิ่มส่วนใน ZIP ไฟล์หรือไม่?  
-**A:** ไลบรารีมุ่งเน้นการอ่าน‑เท่านั้นและการตรวจจับ หากต้องการแก้ไขให้ใช้ร่วมกับไลบรารีจัดการ ZIP เฉพาะ
+**Q: Does GroupDocs.Parser support incremental updates to a ZIP archive?**  
+A: ไลบรารีมุ่งเน้นที่การสกัดและตรวจจับแบบอ่าน‑อย่างเดียว. สำหรับการแก้ไข, ควรใช้ร่วมกับไลบรารีการจัดการ ZIP เฉพาะ.
 
-**Q:** ฉันจะบันทึกสถานะการประมวลผลของแต่ละรายการอย่างไร?  
-**A:** ใส่คำสั่งบันทึกภายในลูปวนซ้ำ (เช่น SLF4J) เพื่อบันทึกชื่อรายการ, ขนาด, และประเภทที่ตรวจจับ
+**Q: How do I log each entry’s processing status?**  
+A: ใส่คำสั่ง logger ภายในลูปการ iterate (เช่น SLF4J) เพื่อบันทึกชื่อรายการ, ขนาด, และประเภทที่ตรวจจับได้.
 
-**Q:** มีวิธีกรองเฉพาะประเภทไฟล์บางประเภทขณะวนซ้ำหรือไม่?  
-**A:** มี. หลังจากตรวจจับประเภทไฟล์แล้วให้ข้ามรายการที่ไม่ตรงกับประเภทที่ต้องการ
+**Q: Is there a way to filter only certain file types while iterating?**  
+A: ใช่. หลังจากตรวจจับประเภทไฟล์แล้ว ให้ข้ามรายการที่ไม่ตรงกับประเภทที่ต้องการ.
 
-**Q:** ต้องเพิ่ม dependency ของ Maven อะไร?  
-**A:** เพิ่ม `com.groupdocs:groupdocs-parser` พร้อมเวอร์ชันที่เหมาะสมในไฟล์ `pom.xml`
+**Q: What Maven dependency do I need?**  
+A: เพิ่ม `com.groupdocs:groupdocs-parser` พร้อมเวอร์ชันที่เหมาะสมในไฟล์ `pom.xml`.
 
 ---
 
-**อัปเดตล่าสุด:** 2026-10-12  
-**ทดสอบด้วย:** GroupDocs.Parser for Java 23.10  
-**ผู้เขียน:** GroupDocs
+**Last Updated:** 2026-12-28  
+**Tested With:** GroupDocs.Parser for Java 23.10  
+**Author:** GroupDocs
 
-## บทแนะนำที่เกี่ยวข้อง
-
-- [การตรวจจับประเภทไฟล์ใน ZIP Archives ด้วย GroupDocs.Parser สำหรับ Java](/parser/java/container-formats/detect-file-types-zip-groupdocs-parser-java/)
-- [แยกข้อความจากไฟล์ ZIP ใน Java ด้วย GroupDocs.Parser](/parser/java/container-formats/extract-text-zip-files-groupdocs-parser-java/)
-- [java parse zip – แยกข้อความและเมตาดาต้าจากไฟล์ ZIP](/parser/java/container-formats/extract-text-metadata-zip-files-groupdocs-parser-java/)
+## บทเรียนที่เกี่ยวข้อง
+- [การตรวจจับประเภทไฟล์ Java ใน ZIP Archives ด้วย GroupDocs.Parser สำหรับ Java](/parser/java/container-formats/detect-file-types-zip-groupdocs-parser-java/)
+- [สกัดข้อความจากไฟล์ ZIP ใน Java ด้วย GroupDocs.Parser](/parser/java/container-formats/extract-text-zip-files-groupdocs-parser-java/)
+- [java parse zip – สกัดข้อความและเมตาดาต้าจากไฟล์ ZIP](/parser/java/container-formats/extract-text-metadata-zip-files-groupdocs-parser-java/)

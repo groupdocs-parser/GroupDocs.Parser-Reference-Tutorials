@@ -1,25 +1,28 @@
 ---
-date: 2026-10-12
-description: 了解如何在 Java 中使用 GroupDocs.Parser 遍歷 ZIP 檔案，以實現高效的 ZIP 解壓縮，支援受密碼保護的壓縮檔與大型檔案處理。
+date: 2026-12-28
+description: 了解如何在 Java 中使用 GroupDocs.Parser 高效解壓 ZIP 檔案，包括支援受密碼保護的壓縮檔與大型檔案處理。
+images:
+- /java/container-formats/og-image.png
 keywords:
-- how to iterate zip
-- java zip extraction
+- how to extract zip
+- how to read zip
 - password protected zip java
-- extract files zip java
-lastmod: 2026-10-12
-og_description: 在 Java 中使用 GroupDocs.Parser 遍歷 ZIP 檔案。探索記憶體效能高的解壓縮、支援受密碼保護的 ZIP 以及大型壓縮檔的處理方式。
-og_image_alt: Guide to iterating ZIP archives in Java with GroupDocs.Parser
-og_title: 如何在 Java 中使用 GroupDocs.Parser 遍歷 ZIP 檔案
+- read zip stream java
+lastmod: 2026-12-28
+og_description: 如何在 Java 中使用 GroupDocs.Parser 解壓 ZIP 檔案。本指南展示記憶體效能優化的串流解壓、支援受密碼保護的
+  ZIP，以及大型壓縮檔的處理。
+og_image_alt: 'Developer guide: extract zip files in Java using GroupDocs.Parser'
+og_title: 如何在 Java 中使用 GroupDocs.Parser 解壓 ZIP 檔案
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-12'
-  description: Learn how to iterate zip files in Java using GroupDocs.Parser for efficient
+  dateModified: '2026-12-28'
+  description: Learn how to extract zip files in Java using GroupDocs.Parser for efficient
     zip extraction, including password‑protected archives and large file handling.
-  headline: How to iterate zip files in Java with GroupDocs.Parser
+  headline: How to extract zip files in Java with GroupDocs.Parser
   type: TechArticle
-- description: Learn how to iterate zip files in Java using GroupDocs.Parser for efficient
+- description: Learn how to extract zip files in Java using GroupDocs.Parser for efficient
     zip extraction, including password‑protected archives and large file handling.
-  name: How to iterate zip files in Java with GroupDocs.Parser
+  name: How to extract zip files in Java with GroupDocs.Parser
   steps:
   - name: set up the parser configuration
     text: The `Parser` class is the entry point for all operations. `Parser` is a
@@ -61,93 +64,80 @@ schemas:
     question: What Maven dependency do I need?
   type: FAQPage
 tags:
-- iterate zip
+- how to extract zip
 - GroupDocs.Parser
 - Java zip processing
 - container formats
-title: 如何在 Java 中使用 GroupDocs.Parser 遍歷 ZIP 檔案
+title: 如何在 Java 中使用 GroupDocs.Parser 解壓 ZIP 檔案
 type: docs
 url: /zh-hant/java/container-formats/
 weight: 16
 ---
 
-# 如何在 Java 中使用 GroupDocs.Parser 迭代 ZIP 檔案
+# 如何在 Java 中使用 GroupDocs.Parser 提取 zip 檔案
 
-處理 ZIP 壓縮檔是 Java 開發人員常見的需求，因為他們需要讀取、解壓或分析大型或巢狀的文件。在本教學中，您將學習 **如何在 Java 中迭代 ZIP 檔案**，使用 GroupDocs.Parser 的串流 API，即時抽取每個項目，並在不將整個檔案載入記憶體的情況下處理受密碼保護的壓縮檔。無論您是構建文件管理系統、索引服務，或是批次處理管線，此方法都能降低記憶體使用並提升效能。
+處理 ZIP 壓縮檔是 Java 開發人員常見的需求，因為他們需要讀取、提取或分析大型或巢狀的文件。在本教學中，您將學習 **如何提取 zip** 檔案於 Java，使用 GroupDocs.Parser 的串流 API，即時提取每個條目，並在不將整個檔案載入記憶體的情況下處理受密碼保護的壓縮檔。無論您是構建文件管理系統、索引服務，或是批次處理管線，此方法皆能保持低記憶體使用量與高效能。
 
-## 快速回答
-- **「iterate zip files java」是什麼意思？** 這表示使用 Java 程式碼依序讀取 ZIP 壓縮檔內的每個項目，一次處理一個檔案。  
+## 快速解答
+- **「iterate zip files java」是什麼意思？** 它指的是使用 Java 程式碼依序讀取 ZIP 壓縮檔內的每個條目，一次處理一個檔案。  
 - **為什麼使用 GroupDocs.Parser？** 它提供串流 API、內建類型偵測，並支援受密碼保護的壓縮檔。  
-- **我需要授權嗎？** 臨時授權可用於測試；正式環境則需商業授權。  
+- **我需要授權嗎？** 臨時授權可用於測試；正式環境部署則需商業授權。  
 - **我能處理受密碼保護的 ZIP 嗎？** 可以——在開啟容器串流時提供密碼即可。  
 - **需要哪個 Java 版本？** 完全支援 Java 8 及以上版本。  
 
-## 什麼是「如何迭代 ZIP」？
-`How to iterate zip` 描述逐一走訪 ZIP 容器內項目的技術，逐項讀取檔案的中繼資料與內容，而不需將整個壓縮檔載入記憶體。此方法對於有效處理多 GB 的壓縮檔或深層巢狀資料夾結構至關重要。
+## 什麼是遍歷 zip？
+遍歷 zip 意味著逐一走訪 ZIP 容器中的條目，讀取每個檔案的中繼資料與內容，而不將整個壓縮檔載入記憶體。此方法允許開發人員處理任意大小的壓縮檔、處理巢狀目錄，並套用每檔案的邏輯，如類型偵測或轉換，同時保持低記憶體使用與高效能。
 
 ## 為什麼在 Java ZIP 處理上使用 GroupDocs.Parser？
-GroupDocs.Parser 以串流方式讀取壓縮檔，將記憶體消耗限制在每個項目僅幾千位元組。此函式庫亦能自動偵測超過 70 種檔案格式，優雅地跳過損毀項目，並內建支援受密碼保護的 ZIP。在效能測試中，解析器能在標準 8 核心伺服器上於 30 秒內迭代一個 5 GB、含 10 000 個項目的壓縮檔。
+GroupDocs.Parser 以串流方式讀取壓縮檔，將記憶體消耗限制在每個條目僅幾千位元組。此函式庫亦能自動偵測 **70+** 種檔案格式，優雅地跳過損毀項目，並內建支援受密碼保護的 ZIP。根據基準測試，解析器可在標準 8 核心伺服器上於 **30 秒** 內遍歷一個 **5 GB**、含 **10 000** 個條目的壓縮檔。
 
-## 前置條件
+## 先決條件
 - 已在開發機上安裝 Java 8 或更新版本。  
 - 透過 Maven 或 Gradle 將 GroupDocs.Parser for Java 加入專案。  
-- 從 GroupDocs 入口網站取得的臨時或正式授權金鑰。  
+- 從 GroupDocs 入口網站取得的臨時或完整授權金鑰。  
 
-## 如何使用 GroupDocs.Parser 在 Java 中迭代 ZIP 檔案
-`Parser` 類別是所有 GroupDocs.Parser 操作的入口點，負責設定與資源管理。  
-`Container` 類別代表通用壓縮檔，提供其項目的串流存取。  
-若要在 Java 中使用 GroupDocs.Parser 迭代 ZIP 檔案，請建立 `Parser` 實例，使用 `Container.openAsStream()` 開啟壓縮檔，然後列舉回傳的 `ContainerItem` 物件。對於每個項目，您可以讀取其名稱、大小、偵測檔案類型，並可選擇抽取其串流，全部過程皆不需將整個壓縮檔載入記憶體。
+## 如何使用 GroupDocs.Parser 在 Java 中提取 zip 檔案
+使用 `Parser` 載入您的 ZIP，將其以串流方式開啟，並遍歷回傳的 `ContainerItem` 物件。對於每個項目，您可以讀取其名稱、大小，使用 `FileTypeDetector` 偵測檔案類型，並可選擇性地提取串流以進一步處理——全部過程皆不會將整個壓縮檔載入記憶體。
 
 ### 直接答案
-建立 `Parser` 實例，使用 `Container.openAsStream()` 開啟 ZIP，然後遍歷回傳的 `ContainerItem` 集合。對每個項目，您可以讀取其名稱、大小，使用 `FileTypeDetector` 偵測檔案類型，並可選擇抽取串流以進一步處理——整個過程從不將整個壓縮檔載入記憶體。
+建立 `Parser` 實例，使用 `Container.openAsStream()` 開啟 ZIP，然後遍歷回傳的 `ContainerItem` 集合。對於每個項目，您可以讀取其名稱、大小，使用 `FileTypeDetector` 偵測檔案類型，並可選擇性地提取串流以進一步處理——全部過程皆不會將整個壓縮檔載入記憶體。
 
-### 步驟 1：設定 Parser 配置
-`Parser` 類別是所有操作的入口點。  
-`Parser` 為頂層物件，載入函式庫設定並為容器處理準備環境。實例化後，指向 ZIP 檔案路徑即可。
+## 步驟 1：設定 parser 配置
+`Parser` 是載入函式庫配置並為容器處理準備環境的最高層級物件。實例化它，然後指向 ZIP 檔案路徑。
 
-### 步驟 2：以串流方式開啟容器
-`Container` 代表通用壓縮檔（ZIP、PDF 投資組、EML 等）。  
-`Container.openAsStream()` 以串流模式開啟壓縮檔，並回傳可安全遍歷的 `Iterable<ContainerItem>`。
+## 步驟 2：以串流方式開啟容器
+`Container` 是支援 ZIP、PDF 投資組、EML 等多種壓縮檔的通用封裝。`Container.openAsStream()` 以串流模式開啟壓縮檔，並回傳可安全遍歷的 `Iterable<ContainerItem>`。
 
-### 步驟 3：遍歷每個項目
-`ContainerItem` 描述壓縮檔內的單一檔案或資料夾，提供其名稱、大小與內容串流。  
-`ContainerItem` 描述壓縮檔內的單一檔案或資料夾。  
-在遍歷過程中，您可以對每個項目呼叫 `getName()`、`getSize()` 與 `getStream()`。使用 `FileTypeDetector.detectFileType(stream)` 以辨識精確格式——可避免手動檢查副檔名。
+## 步驟 3：遍歷每個條目
+`ContainerItem` 代表壓縮檔內的單一檔案或資料夾，提供其名稱、大小與內容串流。在遍歷過程中，您可以對每個項目呼叫 `getName()`、`getSize()` 與 `getStream()`。使用 `FileTypeDetector.detectFileType(stream)` 以辨識精確格式——可避免手動檢查副檔名。
 
-### 步驟 4：依檔案類型套用自訂邏輯
-根據偵測到的類型您可能：
+## 步驟 4：依檔案類型套用自訂邏輯
+根據偵測到的類型，您可能：
 - 對影像檔執行 OCR。  
-- 從 PDF 抽取文字。  
-- 解析 EML 檔的郵件內容。  
+- 從 PDF 提取文字。  
+- 解析 EML 檔的電子郵件內容。  
 
-### 步驟 5：清理資源
-務必關閉容器串流（或使用 Java 的 *try‑with‑resources* 語句）以即時釋放檔案句柄。
+## 步驟 5：清理資源
+務必關閉容器串流（或使用 Java 的 *try‑with‑resources* 陳述式）以即時釋放檔案句柄。
 
-> **小技巧：** 將迭代器與如 SLF4J 等日誌框架結合，記錄每個項目的名稱、大小與偵測類型。這可讓大型批次作業的除錯更加輕鬆。
+> **專業提示：** 結合迭代器與如 SLF4J 等日誌框架，以記錄每個條目的名稱、大小與偵測到的類型。這可讓大型批次作業的除錯變得更簡單。
 
-## 偵測壓縮檔內的 ZIP 檔案類型
-`FileTypeDetector` 是一個讀取檔案魔術位元以判斷其格式與 MIME 類型的工具。  
-辨識每個項目的精確檔案類型有助於決定正確的處理流程。GroupDocs.Parser 內建的偵測器會讀取檔案的魔術位元，無需自行檢查。對當前 `ContainerItem` 的串流呼叫 `detectFileType()`，即可取得包含 MIME 類型與格式名稱的 `FileType` 物件。
+## 如何在 Java 中讀取 zip 串流？
+`Container.openAsStream()` 以串流模式開啟壓縮檔，回傳其條目的可遍歷集合。以串流方式讀取 ZIP 可讓您在不將整個壓縮檔載入記憶體的情況下處理每個條目，這對大型或記憶體受限的環境至關重要。使用 `Container.openAsStream()` 取得 `Iterable<ContainerItem>`，然後透過 `getStream()` 讀取每個條目的 `InputStream`。此方法以小區塊處理資料，即使是多吉位元組的壓縮檔，也能保持 JVM 堆積佔用受控。
+
+## 如何在 Java 中處理受密碼保護的 zip？
+`Container.openAsStream(password)` 是一個重載方法，可在串流模式下開啟受密碼保護的壓縮檔，提供對已解密條目的存取。開啟壓縮檔時，直接將密碼傳入 `Container.openAsStream(password)` 重載。GroupDocs.Parser 會即時解密每個條目，使您能像處理未受保護的 ZIP 一樣遍歷與提取檔案。請確保密碼以安全方式儲存（例如環境變數或密鑰管理服務），絕不要在原始檔案中硬編碼。
+
+## 偵測壓縮檔中的 ZIP 檔案類型
+`FileTypeDetector` 讀取檔案的魔術位元組以判斷其格式與 MIME 類型。辨識每個條目的精確檔案類型有助於決定正確的處理流程。GroupDocs.Parser 內建的偵測器會讀取檔案的魔術位元組，無需自訂檢查。對目前 `ContainerItem` 的串流呼叫 `detectFileType()`，即可取得包含 MIME 類型與格式名稱的 `FileType` 物件。
 
 ## 可用教學
-
-### [使用 GroupDocs.Parser for Java 偵測 ZIP 壓縮檔內檔案類型](./detect-file-types-zip-groupdocs-parser-java/)
-了解如何使用 GroupDocs.Parser for Java 高效偵測 ZIP 壓縮檔內的檔案類型。透過此實用指南簡化文件管理流程。
-
-### [使用 GroupDocs.Parser 在 Java 中抽取 PDF 附件&#58; 完整指南](./extract-attachments-pdf-groupdocs-parser-java/)
-了解如何使用 GroupDocs.Parser for Java 輕鬆抽取 PDF 投資組中的嵌入檔案。透過此步驟式教學提升文件管理工作流程。
-
-### [使用 GroupDocs.Parser Java 從 ZIP 檔案抽取文字與中繼資料&#58; 開發者完整指南](./extract-text-metadata-zip-files-groupdocs-parser-java/)
-了解如何使用 GroupDocs.Parser for Java 高效抽取 ZIP 檔案的文字與中繼資料。透過此完整指南簡化您的工作流程。
-
-### [使用 GroupDocs.Parser 在 Java 中抽取 ZIP 檔案文字&#58; 完整指南](./extract-text-zip-files-groupdocs-parser-java/)
-了解如何使用 GroupDocs.Parser for Java 高效抽取 ZIP 檔案的文字。本教學涵蓋設定、程式碼範例與實務應用。
-
-### [如何使用 GroupDocs.Parser for Java 從文件抽取容器項目](./extract-container-items-groupdocs-parser-java/)
-了解如何使用 GroupDocs.Parser for Java 高效抽取 PDF、電子郵件等文件中的附件與嵌入文件。請依照我們的步驟式指南操作。
-
-### [使用 GroupDocs.Parser Java 遍歷 ZIP 壓縮檔&#58; 完整指南](./iterate-zip-archive-groupdocs-parser-java/)
-了解如何使用 GroupDocs.Parser for Java 自動抽取 ZIP 壓縮檔的檔名與大小。透過步驟式說明簡化您的工作流程。
+- [使用 GroupDocs.Parser for Java 偵測 ZIP 壓縮檔中的檔案類型](./detect-file-types-zip-groupdocs-parser-java/)
+- [使用 GroupDocs.Parser 在 Java 中提取 PDF 附件：完整指南](./extract-attachments-pdf-groupdocs-parser-java/)
+- [使用 GroupDocs.Parser Java 從 ZIP 檔案提取文字與中繼資料&#58; 開發者完整指南](./extract-text-metadata-zip-files-groupdocs-parser-java/)
+- [使用 GroupDocs.Parser 在 Java 中從 ZIP 檔案提取文字&#58; 完整指南](./extract-text-zip-files-groupdocs-parser-java/)
+- [如何使用 GroupDocs.Parser for Java 從文件中提取容器項目](./extract-container-items-groupdocs-parser-java/)
+- [使用 GroupDocs.Parser Java 遍歷 ZIP 壓縮檔&#58; 完整指南](./iterate-zip-archive-groupdocs-parser-java/)
 
 ## 其他資源
 - [GroupDocs.Parser for Java 文件說明](https://docs.groupdocs.com/parser/java/)
@@ -158,32 +148,34 @@ GroupDocs.Parser 以串流方式讀取壓縮檔，將記憶體消耗限制在每
 - [臨時授權](https://purchase.groupdocs.com/temporary-license/)
 
 ## 常見問題與解決方案
-- **大型壓縮檔發生 OutOfMemoryError：** 確認使用串流 API（`Container.openAsStream()`）而非載入整個檔案。  
-- **不支援的檔案類型偵測：** 請確認檔案的魔術位元完整；損毀的檔案可能被誤判。  
-- **受密碼保護的 ZIP 無法開啟：** 在建立串流時將密碼傳遞給 `Container.openAsStream(password)`。
+- **大型壓縮檔的 OutOfMemoryError：** 確認您使用的是串流 API（`Container.openAsStream()`），而非載入整個檔案。  
+- **不支援的檔案類型偵測：** 檢查檔案的魔術位元組是否完整；損毀的檔案可能被誤判。  
+- **受密碼保護的 ZIP 無法開啟：** 在建立串流時將密碼傳入 `Container.openAsStream(password)`。  
 
 ## 常見問答
 
 **Q: 我能處理大於 2 GB 的 ZIP 檔案嗎？**  
-A: 可以。串流方式會以小區塊讀取資料，故壓縮檔大小不受限制。
+A: 可以。串流方式以小區塊讀取資料，故壓縮檔大小不受限制。
 
-**Q: GroupDocs.Parser 支援對 ZIP 壓縮檔的增量更新嗎？**  
-A: 此函式庫專注於唯讀抽取與偵測。若需修改，請搭配專門的 ZIP 操作函式庫使用。
+**Q: GroupDocs.Parser 是否支援對 ZIP 壓縮檔的增量更新？**  
+A: 此函式庫專注於唯讀的提取與偵測。若需修改，請搭配專門的 ZIP 操作函式庫使用。
 
-**Q: 我該如何記錄每個項目的處理狀態？**  
-A: 在迭代迴圈內加入日誌呼叫（例如 SLF4J），記錄項目名稱、大小與偵測類型。
+**Q: 我該如何記錄每個條目的處理狀態？**  
+A: 在遍歷迴圈內加入日誌呼叫（例如 SLF4J），以記錄條目名稱、大小與偵測到的類型。
 
-**Q: 在迭代時能只過濾特定檔案類型嗎？**  
-A: 可以。偵測檔案類型後，若不符合需求的類型即可跳過該項目。
+**Q: 是否有辦法在遍歷時僅過濾特定檔案類型？**  
+A: 有。偵測到檔案類型後，若不符合需求的類型即可跳過該條目。
 
-**Q: 需要什麼 Maven 相依性？**  
+**Q: 我需要哪個 Maven 依賴？**  
 A: 在 `pom.xml` 中加入 `com.groupdocs:groupdocs-parser` 並指定相應版本。
 
-**最後更新：** 2026-10-12  
-**測試版本：** GroupDocs.Parser for Java 23.10  
+---
+
+**最後更新：** 2026-12-28  
+**測試環境：** GroupDocs.Parser for Java 23.10  
 **作者：** GroupDocs
 
 ## 相關教學
-- [使用 GroupDocs.Parser for Java 在 ZIP 壓縮檔中偵測檔案類型](/parser/java/container-formats/detect-file-types-zip-groupdocs-parser-java/)
-- [使用 GroupDocs.Parser 在 Java 中抽取 ZIP 檔案文字](/parser/java/container-formats/extract-text-zip-files-groupdocs-parser-java/)
-- [java parse zip – 抽取 ZIP 檔案的文字與中繼資料](/parser/java/container-formats/extract-text-metadata-zip-files-groupdocs-parser-java/)
+- [使用 GroupDocs.Parser for Java 在 ZIP 壓縮檔中偵測 Java 檔案類型](/parser/java/container-formats/detect-file-types-zip-groupdocs-parser-java/)
+- [使用 GroupDocs.Parser 在 Java 中從 ZIP 檔案提取文字](/parser/java/container-formats/extract-text-zip-files-groupdocs-parser-java/)
+- [java parse zip – 從 ZIP 檔案提取文字與中繼資料](/parser/java/container-formats/extract-text-metadata-zip-files-groupdocs-parser-java/)

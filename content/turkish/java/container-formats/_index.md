@@ -1,29 +1,30 @@
 ---
-date: 2026-10-12
-description: Java'da GroupDocs.Parser kullanarak zip dosyalarını verimli bir şekilde
-  çıkarmak için nasıl yineleyeceğinizi öğrenin; şifre korumalı arşivler ve büyük dosya
-  işleme dahil.
+date: 2026-12-28
+description: GroupDocs.Parser kullanarak Java'da zip dosyalarını verimli bir şekilde
+  çıkarmayı, şifre korumalı arşivler ve büyük dosya işleme dahil olmak üzere öğrenin.
+images:
+- /java/container-formats/og-image.png
 keywords:
-- how to iterate zip
-- java zip extraction
+- how to extract zip
+- how to read zip
 - password protected zip java
-- extract files zip java
-lastmod: 2026-10-12
-og_description: Java'da GroupDocs.Parser kullanarak zip dosyalarını nasıl yineleyeceğinizi
-  öğrenin. Bellek‑verimli çıkarma, şifre korumalı ZIP desteği ve büyük arşiv yönetimini
-  keşfedin.
-og_image_alt: Guide to iterating ZIP archives in Java with GroupDocs.Parser
-og_title: Java'da GroupDocs.Parser ile zip dosalarını yinelemek nasıl yapılır
+- read zip stream java
+lastmod: 2026-12-28
+og_description: Java'da zip dosyalarını GroupDocs.Parser ile nasıl çıkarabilirsiniz.
+  Bu kılavuz, bellek‑verimli akış çıkarma, şifre korumalı ZIP desteği ve büyük arşivlerin
+  işlenmesini gösterir.
+og_image_alt: 'Developer guide: extract zip files in Java using GroupDocs.Parser'
+og_title: Java'da zip dosyalarını GroupDocs.Parser ile nasıl çıkarabilirsiniz
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-12'
-  description: Learn how to iterate zip files in Java using GroupDocs.Parser for efficient
+  dateModified: '2026-12-28'
+  description: Learn how to extract zip files in Java using GroupDocs.Parser for efficient
     zip extraction, including password‑protected archives and large file handling.
-  headline: How to iterate zip files in Java with GroupDocs.Parser
+  headline: How to extract zip files in Java with GroupDocs.Parser
   type: TechArticle
-- description: Learn how to iterate zip files in Java using GroupDocs.Parser for efficient
+- description: Learn how to extract zip files in Java using GroupDocs.Parser for efficient
     zip extraction, including password‑protected archives and large file handling.
-  name: How to iterate zip files in Java with GroupDocs.Parser
+  name: How to extract zip files in Java with GroupDocs.Parser
   steps:
   - name: set up the parser configuration
     text: The `Parser` class is the entry point for all operations. `Parser` is a
@@ -65,145 +66,121 @@ schemas:
     question: What Maven dependency do I need?
   type: FAQPage
 tags:
-- iterate zip
+- how to extract zip
 - GroupDocs.Parser
 - Java zip processing
 - container formats
-title: Java'da GroupDocs.Parser ile zip dosyalarını yinelemek nasıl yapılır
+title: Java'da zip dosyalarını GroupDocs.Parser ile nasıl çıkarabilirsiniz
 type: docs
 url: /tr/java/container-formats/
 weight: 16
 ---
 
-# Java'da GroupDocs.Parser ile zip dosalarını yineleme
+# Java'da GroupDocs.Parser ile zip dosalarını çıkarmak
 
-Processing ZIP archives is a frequent requirement for Java developers who need to read, extract, or analyse large or nested documents. In this tutorial you’ll learn **Java'da zip dosyalarını nasıl yineleyebileceğinizi** using GroupDocs.Parser’s streaming API, extract each entry on‑the‑fly, and handle password‑protected archives without loading the whole file into memory. Whether you are building a document‑management system, an indexing service, or a batch‑processing pipeline, this approach keeps memory usage low and performance high.
+ZIP arşivlerini işlemek, büyük veya iç içe belgeleri okumak, çıkarmak veya analiz etmek isteyen Java geliştiricileri için sık bir gereksinimdir. Bu öğreticide **zip dosyalarını nasıl çıkartılır** konusunu, GroupDocs.Parser’ın akış API’sını kullanarak Java’da, her bir girdiyi anında çıkararak ve bütün dosyayı belleğe yüklemeden şifre korumalı arşivleri nasıl yöneteceğinizi öğreneceksiniz. İster bir belge yönetim sistemi, bir indeksleme servisi, ister toplu işleme hattı oluşturuyor olun, bu yaklaşım bellek kullanımını düşük tutar ve performansı yüksek tutar.
 
 ## Hızlı cevaplar
-- **“iterate zip files java” ne anlama geliyor?** ZIP arşivindeki her bir girişi Java kodu ile sırasıyla okuyarak, bir seferde bir dosyayı işlemek anlamına gelir.  
-- **Neden GroupDocs.Parser kullanılmalı?** Akış API'sı, yerleşik tip algılama ve şifre korumalı arşiv desteği sunar.  
-- **Bir lisansa ihtiyacım var mı?** Test için geçici bir lisans çalışır; üretim dağıtımları için ticari lisans gereklidir.  
-- **Şifre korumalı ZIP'leri işleyebilir miyim?** Evet – konteyner akışını açarken şifreyi sağlarsınız.  
+- **“iterate zip files java” ne anlama geliyor?** Bir ZIP arşivi içindeki her bir girdiyi sırasıyla Java kodu ile okuyup, bir seferde bir dosyayı işlemek anlamına gelir.  
+- **GroupDocs.Parser neden kullanılmalı?** Akış API’sı, yerleşik tip algılama ve şifre korumalı arşiv desteği sunar.  
+- **Lisans gerekli mi?** Test için geçici bir lisans yeterlidir; üretim ortamları için ticari lisans gerekir.  
+- **Şifre korumalı ZIP’leri işleyebilir miyim?** Evet – konteyner akışını açarken şifreyi sağlarsınız.  
 - **Hangi Java sürümü gerekiyor?** Java 8 veya üzeri tam olarak desteklenir.  
 
-## Zip nasıl yineleme nedir?
-`How to iterate zip` bir ZIP konteynerindeki girdileri tek tek dolaşma, her dosyanın meta verilerini ve içeriğini tüm arşivi RAM'e yüklemeden okuma tekniğini tanımlar. Bu yöntem, çok gigabaytlık arşivleri veya derin iç içe klasör yapılarını verimli bir şekilde işlemek için esastır.
+## Zip dosyalarını yinelemek nedir?
+Zip dosyalarını yinelemek, bir ZIP konteynerindeki girdileri tek tek dolaşmak, her dosyanın meta verilerini ve içeriğini bütün arşivi RAM’e yüklemeden okumak demektir. Bu yaklaşım, geliştiricilerin her boyutta arşivi işleyebilmesini, iç içe dizinleri yönetebilmesini ve tip algılama ya da dönüşüm gibi dosya bazlı mantıkları uygulayabilmesini sağlar; bellek kullanımı düşük ve performans yüksek kalır.
 
 ## Java ZIP işleme için GroupDocs.Parser neden kullanılmalı?
-GroupDocs.Parser, arşivleri akış biçiminde okur, bu da bellek tüketimini her giriş için birkaç kilobayta sınırlar. Kütüphane ayrıca 70'ten fazla dosya formatını otomatik olarak algılar, bozuk öğeleri sorunsuz bir şekilde atlar ve şifre korumalı ZIP'leri kutudan çıkar çıkmaz destekler. Benchmark testlerinde, parser standart bir 8 çekirdekli sunucuda 5 GB'lik bir arşivi 10 000 girişle 30 saniyenin altında yineleyebilir.
+GroupDocs.Parser, arşivleri akış biçiminde okur, böylece bellek tüketimini her bir giriş için birkaç kilobayta sınırlar. Kütüphane ayrıca **70+** dosya formatını otomatik olarak algılar, bozuk öğeleri sorunsuz atlar ve şifre korumalı ZIP’leri kutudan çıkarır. Benchmark testlerinde parser, **5 GB** bir arşivi **10 000** girişle **30 saniyenin** altında işleyebilmektedir; bu test standart 8‑çekirdekli bir sunucuda gerçekleştirilmiştir.
 
 ## Önkoşullar
-- Geliştirme makinenizde yüklü Java 8 veya daha yeni bir sürüm.  
-- Maven veya Gradle aracılığıyla projeye GroupDocs.Parser for Java eklenmiş.  
-- GroupDocs portalından alınan geçici veya tam lisans anahtarı.  
+- Geliştirme makinenizde Java 8 veya daha yenisi kurulu olmalı.  
+- Maven veya Gradle üzerinden projeye GroupDocs.Parser for Java eklenmiş olmalı.  
+- GroupDocs portalından alınmış geçici ya da tam lisans anahtarı bulunmalı.  
 
-## GroupDocs.Parser ile Java'da zip dosalarını nasıl yineleyebilirsiniz
-`Parser` sınıfı, tüm GroupDocs.Parser işlemleri için giriş noktasıdır, yapılandırma ve kaynak yönetimini ele alır.  
-`Container` sınıfı, genel bir arşivi temsil eder ve öğelerine akış erişimi sağlar.  
-Java'da GroupDocs.Parser ile ZIP dosyalarını yinelemek için bir `Parser` örneği oluşturun, arşivi `Container.openAsStream()` ile açın ve ardından döndürülen `ContainerItem` nesnelerini enumerate edin. Her bir öğe için adını, boyutunu okuyabilir, dosya tipini algılayabilir ve isteğe bağlı olarak akışını çıkarabilirsiniz; tüm bunlar tam arşivi belleğe yüklemeden yapılır.
+## Java'da GroupDocs.Parser ile zip dosalarını nasıl çıkartılır
+ZIP dosyanızı `Parser` ile yükleyin, akış olarak açın ve dönen `ContainerItem` nesneleri üzerinde döngü kurun. Her bir öğe için adını, boyutunu okuyabilir, `FileTypeDetector` ile dosya tipini algılayabilir ve isteğe bağlı olarak akışı daha fazla işleme için çıkarabilirsiniz — tüm bunlar arşivin tamamını belleğe yüklemeden gerçekleşir.
 
 ### Doğrudan cevap
-`Parser` örneği oluşturun, ZIP'i `Container.openAsStream()` ile açın, ardından döndürülen `ContainerItem` koleksiyonunda döngü yapın. Her bir öğe için adını, boyutunu okuyabilir, `FileTypeDetector` ile dosya tipini algılayabilir ve isteğe bağlı olarak akışı daha fazla işleme için çıkarabilirsiniz — tüm bunlar arşivin tamamını belleğe yüklemeden yapılır.
+Bir `Parser` örneği oluşturun, ZIP’i `Container.openAsStream()` ile açın ve dönen `ContainerItem` koleksiyonunu döngüyle işleyin. Her bir öğe için adını, boyutunu okuyabilir, `FileTypeDetector` ile dosya tipini algılayabilir ve isteğe bağlı olarak akışı daha fazla işleme için çıkarabilirsiniz — tüm bunlar arşivin tamamını belleğe yüklemeden gerçekleşir.
 
-### Adım 1: parser yapılandırmasını ayarlama
-`Parser` sınıfı tüm işlemler için giriş noktasıdır.  
-`Parser`, kütüphane yapılandırmasını yükleyen ve konteyner işlemleri için ortamı hazırlayan üst‑seviye bir nesnedir. Örneği oluşturun ve ardından ZIP dosya yolunu ona gösterin.
+## Adım 1: parser yapılandırmasını ayarlama
+`Parser`, kütüphane yapılandırmasını yükleyen ve konteyner işleme ortamını hazırlayan üst‑seviye nesnedir. Bunu örnekleyin ve ZIP dosya yolunu ona gösterin.
 
-### Adım 2: konteyneri akış olarak açma
-`Container`, genel bir arşivi (ZIP, PDF portföyü, EML vb.) temsil eder.  
-`Container.openAsStream()` arşivi akış modunda açar ve güvenle dolaşabileceğiniz bir `Iterable<ContainerItem>` döndürür.
+## Adım 2: konteyneri akış olarak açma
+`Container`, ZIP, PDF portföyleri, EML ve daha fazlasını destekleyen genel bir arşiv sarmalayıcısıdır. `Container.openAsStream()` arşivi akış modunda açar ve güvenli bir şekilde dolaşabileceğiniz bir `Iterable<ContainerItem>` döndürür.
 
-### Adım 3: her girişi döngüyle işleme
-`ContainerItem`, arşiv içinde tek bir dosya veya klasörü tanımlar, adını, boyutunu ve içerik akışını ortaya çıkarır.  
-`ContainerItem`, arşiv içinde tek bir dosya veya klasörü tanımlar.  
-İterasyon sırasında her öğe üzerinde `getName()`, `getSize()` ve `getStream()` metodlarını çağırabilirsiniz. Tam formatı belirlemek için `FileTypeDetector.detectFileType(stream)` kullanın — bu, manuel uzantı kontrollerinden kaçınır.
+## Adım 3: her bir girdiyi döngüyle işleme
+`ContainerItem`, arşiv içindeki tek bir dosya ya da klasörü temsil eder; adı, boyutu ve içerik akışını sunar. Döngü sırasında her öğe için `getName()`, `getSize()` ve `getStream()` metodlarını çağırabilirsiniz. `FileTypeDetector.detectFileType(stream)` ile kesin formatı belirleyin — bu, manuel uzantı kontrollerini ortadan kaldırır.
 
-### Adım 4: dosya tipine göre özel mantık uygulama
+## Adım 4: dosya tipine göre özel mantık uygulama
 Algılanan tipe göre şunları yapabilirsiniz:
 - Görüntü dosyalarında OCR çalıştırma.  
-- PDF'lerden metin çıkarma.  
-- EML dosyalarından e-posta gövdelerini ayrıştırma.  
+- PDF’lerden metin çıkarma.  
+- EML dosyalarından e‑posta gövdelerini ayrıştırma.  
 
-### Adım 5: kaynakları temizleme
-Konteyner akışını her zaman kapatın (veya Java'nın *try‑with‑resources* ifadesini kullanın) böylece dosya tutamaçları hızlıca serbest bırakılır.
+## Adım 5: kaynakları temizleme
+Konteyner akışını her zaman kapatın (veya Java’nın *try‑with‑resources* ifadesini kullanın) böylece dosya tutamaçları zamanında serbest bırakılır.
 
-> **Pro ipucu:** İteratörü SLF4J gibi bir kayıt çerçevesiyle birleştirerek her girişin adını, boyutunu ve algılanan tipini kaydedin. Bu, büyük toplu işleri sorun giderme sürecini çok daha kolaylaştırır.
+> **Pro tip:** İteratörü SLF4J gibi bir günlükleme çerçevesiyle birleştirerek her girişin adını, boyutunu ve algılanan tipini kaydedin. Bu, büyük toplu işlerin sorun giderilmesini çok kolaylaştırır.
 
-## Arşivlerde ZIP dosya tipini algıla
-`FileTypeDetector`, bir dosyanın sihirli baytlarını okuyarak formatını ve MIME tipini belirleyen bir yardımcı programdır.  
-Her girişin tam dosya tipini belirlemek, doğru işleme yolunu seçmenize yardımcı olur. GroupDocs.Parser'ın yerleşik algılayıcıları dosyanın sihirli baytlarını okur, bu yüzden özel kontroller yapmanıza gerek yoktur. Mevcut `ContainerItem` akışında `detectFileType()` çağırarak MIME tipi ve format adını içeren bir `FileType` nesnesi elde edebilirsiniz.
+## Java'da zip akışlarını nasıl okursunuz?
+`Container.openAsStream()` arşivi akış modunda açar ve öğelerinin yinelemeli bir koleksiyonunu döndürür. ZIP’i akış olarak okumak, her bir girdiyi bütün arşivi belleğe yüklemeden işlemeyi sağlar; bu, büyük ya da bellek kısıtlı ortamlar için kritiktir. `Container.openAsStream()` ile bir `Iterable<ContainerItem>` elde edin ve ardından `getStream()` üzerinden her girişin `InputStream`’ini okuyun. Bu yaklaşım, veriyi küçük parçalar halinde işler ve JVM yığın ayak izini çok‑gigabaytlık arşivlerde bile kontrol altında tutar.
+
+## Java'da şifre korumalı zip nasıl işlenir?
+`Container.openAsStream(password)` aşırı yüklemesi, şifre korumalı bir arşivi akış modunda açar ve şifrelenmiş girdilere erişim sağlar. Arşivi açarken şifreyi doğrudan `Container.openAsStream(password)` aşırı yüklemesine geçirin. GroupDocs.Parser, her bir girdiyi anında çözer; böylece şifresiz bir ZIP gibi yineleyip dosyaları çıkarabilirsiniz. Şifrenin güvenli bir şekilde (örneğin ortam değişkeni ya da gizli yönetici aracılığıyla) saklandığından ve kaynak kodda sabitlenmediğinden emin olun.
+
+## Arşivlerde ZIP dosya tipini tespit etme
+`FileTypeDetector`, bir dosyanın sihirli baytlarını okuyarak formatını ve MIME tipini belirler. Her bir girişin kesin dosya tipini bilmek, doğru işleme yolunu seçmenize yardımcı olur. GroupDocs.Parser’ın yerleşik dedektörleri dosyanın sihirli baytlarını okur, bu yüzden özel kontroller eklemenize gerek kalmaz. Mevcut `ContainerItem` akışı üzerinde `detectFileType()` çağırarak MIME tipi ve format adını içeren bir `FileType` nesnesi elde edin.
 
 ## Mevcut öğreticiler
 
-### [Java için GroupDocs.Parser Kullanarak ZIP Arşivlerinde Dosya Tiplerini Algıla](./detect-file-types-zip-groupdocs-parser-java/)
-Learn how to efficiently detect file types within ZIP archives using GroupDocs.Parser for Java. Streamline your document management with this practical guide.
-
-Java için GroupDocs.Parser kullanarak ZIP arşivlerinde dosya tiplerini verimli bir şekilde nasıl algılayacağınızı öğrenin. Bu pratik kılavuzla belge yönetiminizi sadeleştirin.
-
-### [Java'da GroupDocs.Parser ile PDF Eklerini Çıkarma: Kapsamlı Bir Kılavuz](./extract-attachments-pdf-groupdocs-parser-java/)
-Learn how to effortlessly extract embedded files from PDF portfolios using GroupDocs.Parser for Java. Enhance your document management workflows with this step‑by‑step tutorial.
-
-Java için GroupDocs.Parser kullanarak PDF portföylerinden gömülü dosyaları zahmetsizce nasıl çıkaracağınızı öğrenin. Bu adım adım öğreticiyle belge yönetimi iş akışlarınızı geliştirin.
-
-### [Java için GroupDocs.Parser Kullanarak ZIP Dosyalarından Metin ve Üst Verileri Çıkarma: Geliştiriciler İçin Tam Kılavuz](./extract-text-metadata-zip-files-groupdocs-parser-java/)
-Learn how to efficiently extract text and metadata from ZIP files using GroupDocs.Parser in Java. Streamline your workflow with this comprehensive guide.
-
-Java'da GroupDocs.Parser kullanarak ZIP dosyalarından metin ve üst verileri verimli bir şekilde nasıl çıkaracağınızı öğrenin. Bu kapsamlı kılavuzla iş akışınızı sadeleştirin.
-
-### [Java'da GroupDocs.Parser Kullanarak ZIP Dosyalarından Metin Çıkarma: Kapsamlı Bir Kılavuz](./extract-text-zip-files-groupdocs-parser-java/)
-Learn how to efficiently extract text from ZIP files using GroupDocs.Parser for Java. This tutorial covers setup, code examples, and practical applications.
-
-Java için GroupDocs.Parser kullanarak ZIP dosyalarından metni verimli bir şekilde nasıl çıkaracağınızı öğrenin. Bu öğretici kurulum, kod örnekleri ve pratik uygulamaları kapsar.
-
-### [Java için GroupDocs.Parser Kullanarak Belgelerden Konteyner Öğelerini Nasıl Çıkarabilirsiniz](./extract-container-items-groupdocs-parser-java/)
-Learn how to efficiently extract attachments and embedded documents from PDFs, emails, and more using GroupDocs.Parser in Java. Follow our step‑by‑step guide.
-
-Java'da GroupDocs.Parser kullanarak PDF'lerden, e-postalardan ve daha fazlasından ekleri ve gömülü belgeleri verimli bir şekilde nasıl çıkaracağınızı öğrenin. Adım adım rehberimizi izleyin.
-
-### [GroupDocs.Parser Java Kullanarak ZIP Arşivlerinde Döngü: Kapsamlı Bir Kılavuz](./iterate-zip-archive-groupdocs-parser-java/)
-Learn how to automate the extraction of file names and sizes from ZIP archives using GroupDocs.Parser for Java. Streamline your workflow with step‑by‑step instructions.
-
-Java için GroupDocs.Parser kullanarak ZIP arşivlerinden dosya adlarını ve boyutlarını otomatik olarak çıkarmayı öğrenin. Adım adım talimatlarla iş akışınızı sadeleştirin.
+- [Java için GroupDocs.Parser ile ZIP Arşivlerindeki Dosya Tiplerini Algıla](./detect-file-types-zip-groupdocs-parser-java/)
+- [Java'da GroupDocs.Parser ile PDF Eklerini Çıkarma&#58; Kapsamlı Rehber](./extract-attachments-pdf-groupdocs-parser-java/)
+- [GroupDocs.Parser Java ile ZIP Dosyalarından Metin ve Meta Verileri Çıkarma&#58; Geliştiriciler İçin Tam Rehber](./extract-text-metadata-zip-files-groupdocs-parser-java/)
+- [Java'da GroupDocs.Parser ile ZIP Dosyalarından Metin Çıkarma&#58; Kapsamlı Rehber](./extract-text-zip-files-groupdocs-parser-java/)
+- [Java için GroupDocs.Parser ile Belgelerden Konteyner Öğelerini Çıkarma](./extract-container-items-groupdocs-parser-java/)
+- [GroupDocs.Parser Java ile ZIP Arşivlerini Döngüyle İşleme&#58; Kapsamlı Rehber](./iterate-zip-archive-groupdocs-parser-java/)
 
 ## Ek kaynaklar
 
-- [GroupDocs.Parser for Java Dokümantasyonu](https://docs.groupdocs.com/parser/java/)
-- [GroupDocs.Parser for Java API Referansı](https://reference.groupdocs.com/parser/java/)
-- [GroupDocs.Parser for Java'ı İndir](https://releases.groupdocs.com/parser/java/)
+- [Java için GroupDocs.Parser Belgeleri](https://docs.groupdocs.com/parser/java/)
+- [Java için GroupDocs.Parser API Referansı](https://reference.groupdocs.com/parser/java/)
+- [Java için GroupDocs.Parser'ı İndir](https://releases.groupdocs.com/parser/java/)
 - [GroupDocs.Parser Forum](https://forum.groupdocs.com/c/parser)
 - [Ücretsiz Destek](https://forum.groupdocs.com/)
 - [Geçici Lisans](https://purchase.groupdocs.com/temporary-license/)
 
 ## Yaygın sorunlar ve çözümler
-- **Büyük arşivlerde OutOfMemoryError:** Tüm dosyayı yüklemek yerine akış API'sını (`Container.openAsStream()`) kullandığınızdan emin olun.  
-- **Desteklenmeyen dosya tipi algılama:** Dosyanın sihirli baytlarının sağlam olduğunu doğrulayın; bozuk dosyalar yanlış tanımlanabilir.  
-- **Şifre korumalı ZIP açılamıyor:** Akışı oluştururken şifreyi `Container.openAsStream(password)` metoduna iletin.
+- **OutOfMemoryError on large archives:** Akış API’sını (`Container.openAsStream()`) kullandığınızdan emin olun; bütün dosyayı yüklemeyin.  
+- **Unsupported file type detection:** Dosyanın sihirli baytlarının sağlam olduğunu doğrulayın; bozuk dosyalar hatalı tanımlanabilir.  
+- **Password‑protected ZIP fails to open:** Akışı oluştururken şifreyi `Container.openAsStream(password)` metoduna geçirin.  
 
 ## Sıkça Sorulan Sorular
 
-**S: 2 GB'den büyük ZIP dosyalarını işleyebilir miyim?**  
-C: Evet. Akış yaklaşımı verileri küçük parçalar halinde okur, bu yüzden arşiv boyutu bir sınırlama değildir.
+**S: 2 GB’dan büyük ZIP dosyalarını işleyebilir miyim?**  
+C: Evet. Akış yaklaşımı veriyi küçük parçalar halinde okur, bu yüzden arşiv boyutu bir sınırlama oluşturmaz.
 
 **S: GroupDocs.Parser ZIP arşivine artımlı güncellemeleri destekliyor mu?**  
-C: Kütüphane yalnızca okuma‑sadece çıkarma ve algılamaya odaklanır. Değişiklikler için ayrı bir ZIP manipülasyon kütüphanesiyle birlikte kullanın.
+C: Kütüphane yalnızca okuma‑yazma dışı çıkarma ve algılamaya odaklanır. Değişiklikler için ayrı bir ZIP manipülasyon kütüphanesiyle birlikte kullanılmalıdır.
 
 **S: Her girişin işleme durumunu nasıl kaydederim?**  
-C: İterasyon döngüsü içinde bir logger çağrısı ekleyin (ör. SLF4J) böylece girişin adı, boyutu ve algılanan tipi kaydedilir.
+C: Döngü içinde bir logger çağrısı ekleyin (ör. SLF4J) ve giriş adını, boyutunu ve algılanan tipini kaydedin.
 
-**S: İterasyon sırasında yalnızca belirli dosya tiplerini filtrelemenin bir yolu var mı?**  
-C: Evet. Dosya tipini algıladıktan sonra, ihtiyacınız olan tiplerle eşleşmiyorsa girişi atlayabilirsiniz.
+**S: Yineleme sırasında sadece belirli dosya tiplerini filtreleyebilir miyim?**  
+C: Evet. Dosya tipini algıladıktan sonra ihtiyacınız olmayan tipleri atlayabilirsiniz.
 
 **S: Hangi Maven bağımlılığına ihtiyacım var?**  
 C: `pom.xml` dosyanıza uygun sürümle birlikte `com.groupdocs:groupdocs-parser` ekleyin.
 
 ---
 
-**Son Güncelleme:** 2026-10-12  
+**Son Güncelleme:** 2026-12-28  
 **Test Edilen Versiyon:** GroupDocs.Parser for Java 23.10  
 **Yazar:** GroupDocs
 
-## İlgili Öğreticiler
+## İlgili öğreticiler
 
-- [Java için GroupDocs.Parser Kullanarak ZIP Arşivlerinde Dosya Tipi Algılama](/parser/java/container-formats/detect-file-types-zip-groupdocs-parser-java/)
-- [Java'da GroupDocs.Parser Kullanarak ZIP Dosyalarından Metin Çıkarma](/parser/java/container-formats/extract-text-zip-files-groupdocs-parser-java/)
-- [java parse zip – ZIP Dosyalarından Metin ve Üst Verileri Çıkarma](/parser/java/container-formats/extract-text-metadata-zip-files-groupdocs-parser-java/)
+- [Java için GroupDocs.Parser ile ZIP Arşivlerinde Dosya Tipi Algılama](/parser/java/container-formats/detect-file-types-zip-groupdocs-parser-java/)
+- [Java'da GroupDocs.Parser ile ZIP Dosyalarından Metin Çıkarma](/parser/java/container-formats/extract-text-zip-files-groupdocs-parser-java/)
+- [java parse zip – ZIP Dosyalarından Metin ve Meta Verileri Çıkarma](/parser/java/container-formats/extract-text-metadata-zip-files-groupdocs-parser-java/)
